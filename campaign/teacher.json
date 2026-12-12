@@ -7,6 +7,7 @@
   },
   "train": ["--steps", "40000", "--every", "2000", "--seed", "113", "--lr", "0.0015"],
   "candidates": ["B2", "B2s", "B30p", "B31p", "B32p", "B33p"],
+  "crop_control": ["B2","B2c"],
   "student": ["--steps", "10000", "--every", "1000", "--stories", "--hard",
               "--average", "480", "--lr", "0.00022"],
   "seeds": [311, 337],

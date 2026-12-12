@@ -29,7 +29,7 @@ def main():
                        check=True, timeout=remaining)
 
     job = json.loads(args.spec.read_text())
-    for name in [job['teacher'],job['name'],*job['candidates']]:
+    for name in [job['teacher'],job['name'],*job['candidates'],*job.get('crop_control',[])]:
         if not re.fullmatch('[A-Za-z][A-Za-z0-9_]*', name):
             raise ValueError('Invalid trial name')
     size = (args.calibration/'decoder.bin').stat().st_size
@@ -46,6 +46,17 @@ def main():
         raise ValueError('Changed distillation plan or parent')
     manifest.write_text(json.dumps(plan,indent=2))
     print('Student parent', choice, flush=True)
+    if 'crop_control' in job:
+        origin, control = (args.root/t for t in job['crop_control'])
+        shape = json.loads((origin/'plan.json').read_text())['config']
+        if not (control/'done.json').exists():
+            run('night_train.py','--out',control,'--data',args.data,'--seed',187,
+                '--parent',origin/'best.pt','--config',json.dumps(shape),
+                '--steps',5000,'--hard','--lr',0.00018,'--every',1000)
+        if not (control/'dev.json').exists():
+            run('night_score.py',control,'--data',args.calibration)
+        if not (control/'paged.json').exists():
+            run('night_select.py',control,'--data',args.calibration,'--mode','paged')
     if not (teacher/'done.json').exists():
         run('night_train.py','--family','teacher','--out',teacher,'--data',args.data,
             '--config',json.dumps(job['config']),*job['train'])
