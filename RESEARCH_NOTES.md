@@ -26,3 +26,9 @@ These notes record the two Neon reviews of the byte pilot and the follow-up hard
 Keep the official user region at **10 mm²**. A 10 × 10 mm die would be 100 mm². Test denser wide-word ROMs, near-memory dot products, bit-serial arithmetic and sequential state updates with the same workload and ports. More stored bits also increase the cost of scanning weights. Evaluate bank cooldown, data movement, fan-out and voltage drop before exchanging nominal area savings for model width.
 
 A MacroGen result needs matching capacity, width, clock, load, supply, PVT corners and measured periphery. A small benchmark cell can inform a new experiment. It does not establish the density of a full-size memory. Treat hypothetical area changes separately from the fixed-budget leaderboard.
+
+## Direct results from the follow-up experiments
+
+- [Hash tables](byte_hash/README.md) reduced mean development BPC from 1.907 to 1.798 in a two-seed pilot at the same bank count. The 32 KiB version reached 1.612 using two more banks. These are small byte predictors.
+- [A trit decoder, a bit-serial projection and a two-lane shift recurrence](rtl/variants/README.md) passed functional RTL and gate simulations. The packed ternary pilot saved two ROM banks. The serial implementation loses its area advantage if replicated to match the parallel engine at 16-bit activation precision.
+- [MacroGen density analysis](macrogen/README.md) shows why sustained word bandwidth matters. With 100,000 cycles reserved for other work, a single 32-bit consumer could stream only about 20 KiB above the reference ROM capacity at the deadline. A hypothetical 20% density gain would add 224 KiB. That gap could favor sparse lookups or another consumer.

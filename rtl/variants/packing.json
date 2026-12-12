@@ -1,0 +1,20 @@
+{
+  "design": {
+    "width": 256,
+    "depth": 4,
+    "bits": 2,
+    "dilated": true
+  },
+  "original": {
+    "size_bytes": 262400,
+    "banks": 17,
+    "sha256": "4e86f1490a8366fef47ff11519ff860a4ec8725f871a9036cba1d35c0752cf67"
+  },
+  "trit5": {
+    "size_bytes": 237824,
+    "banks": 15,
+    "sha256": "bd3425a29168bb624edcbb1a863d8fdd77c2b21bc8955a713092b4f3bd4d77e7"
+  },
+  "unchanged_bytes": 131328,
+  "identical_after_unpack": true
+}

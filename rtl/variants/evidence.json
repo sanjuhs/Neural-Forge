@@ -1,0 +1,37 @@
+{
+  "scope": "Isolated standard cells, ideal clocks, no extracted parasitics",
+  "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+  "period_ns": 25,
+  "rtl_and_gates": "PASS 8455 cycles, 7891 trit words and EMA pairs, 256 W2 sums",
+  "shift_pair_sat": "SAT proof finished - no model found: SUCCESS!",
+  "proof_sha256": "013efccd9f2b3ef44f94543f193db9164ccb14209d67a0805001f2d1ca15d76d",
+  "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "rtl_sha256": "098e698771ee15ecbf133f68627e963d14cc3d0ce6cb7984f41f1b4698d57363",
+  "vectors_sha256": "252bf19753737291754c59b3d163466ba3ab150b588e04802e082928fb60899f",
+  "units": {
+    "nf_trit_x32": {
+      "cell_count": 1608,
+      "area_um2": 9719.3216,
+      "sequential_um2": 900.864,
+      "setup_slack_ns": 20.3583,
+      "hold_slack_ns": 2.0628,
+      "netlist_sha256": "23abd33249443a8e4692761868c550262849b6c0112681fd8a4f0ff9bce9b39c"
+    },
+    "nf_shift_pair": {
+      "cell_count": 700,
+      "area_um2": 5753.0176,
+      "sequential_um2": 1301.248,
+      "setup_slack_ns": 13.4399,
+      "hold_slack_ns": 2.0611,
+      "netlist_sha256": "e046fe339897a7355bea76c883710d511a7b07d51ef55a7f3b7e9b648bcfaacd"
+    },
+    "nf_serial_w2": {
+      "cell_count": 661,
+      "area_um2": 7140.5984,
+      "sequential_um2": 2682.5728,
+      "setup_slack_ns": 14.996,
+      "hold_slack_ns": 0.4331,
+      "netlist_sha256": "1e370e30e09f2f3c6c2a4c38a344a0b60dad347bb6a8d39b9237b9df94fca3f4"
+    }
+  }
+}

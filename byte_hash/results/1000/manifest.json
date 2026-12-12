@@ -1,0 +1,34 @@
+{
+  "source": {
+    "byte_hash/pilot.py": "f4ca8602d844c7f9f2d6ea7af70d0bbcc83c0bcf6b866d23a2b23363e1a4a19a",
+    "model.py": "a2da3e6eaeb7c0149045c392fe3facffeca6a6b02eeedb10192d7cdfcbda0019",
+    "forge.py": "906f51a17bd4cfc6a1d5932da03482154539770f29287468973749982a0835aa",
+    "budget.py": "68ca47a3c9c13485442c06d436db95a6f1b389fab950121af72edbcd9b0bb0dc",
+    "replay.py": "339842d2060c98ad6af285193db8924d0794ecacb845da5ba4d668c19ba4fdef",
+    "stories.py": "60a2270fde474daf4ca4b89505088d40e91951f18db238479aa880ce1711bf5a"
+  },
+  "torch_version": "2.8.0+cpu",
+  "cpu_threads": 1,
+  "steps": 1000,
+  "design": {
+    "width": 64,
+    "depth": 4,
+    "bits": 4,
+    "dilated": true,
+    "legacy": false,
+    "tied": false,
+    "layer_shifts": []
+  },
+  "train_sha256": "be954879bd8f0d0540cdeb971a568e686e333577dc48d880999beb9d96a7f3c5",
+  "dev_sha256": "8c789a2b18e80b27ed69d538d697e274def717cc8cb78f82a68990b75bf91b66",
+  "seeds": [
+    17,
+    23
+  ],
+  "table_rows": [
+    0,
+    128,
+    1024
+  ],
+  "protocol": "V2-GPT4-dev6200-byte-v1"
+}
