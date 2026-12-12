@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 810" width="1000" height="810">
+<title>Memory macro placement and potential standard-cell rows</title>
+<rect width="1000" height="810" fill="#f8faf9"/>
+<g font-family="sans-serif" fill="#172e3c">
+<text x="36" y="46" font-size="24" font-weight="bold">SKY130  /  Memory floorplan</text>
+<text x="36" y="71" font-size="15">2,920 × 3,424.655 µm   •   Abstract outlines only</text>
+<g transform="translate(36 776) scale(0.000196 -0.000196)">
+<rect x="0" y="0" width="2920000" height="3424655" fill="#263e4d"/>
+<rect x="20000" y="20000" width="1420000" height="1672325" fill="#d4dde1"/>
+<rect x="1480000" y="20000" width="1420000" height="1672325" fill="#d4dde1"/>
+<rect x="20000" y="1732325" width="1420000" height="1672330" fill="#d4dde1"/>
+<rect x="1480000" y="1732325" width="1420000" height="1672330" fill="#d4dde1"/>
+<rect x="20240" y="1292000" width="1419560" height="399840" fill="#b7e8d6"/>
+<rect x="20240" y="1732640" width="1419560" height="399840" fill="#b7e8d6"/>
+<rect x="828000" y="965600" width="611800" height="326400" fill="#b7e8d6"/>
+<rect x="828000" y="2132480" width="611800" height="326400" fill="#b7e8d6"/>
+<rect x="1480280" y="965600" width="611800" height="326400" fill="#b7e8d6"/>
+<rect x="1480280" y="2132480" width="611800" height="326400" fill="#b7e8d6"/>
+<rect x="1480280" y="1292000" width="1419560" height="399840" fill="#b7e8d6"/>
+<rect x="1480280" y="1732640" width="1419560" height="399840" fill="#b7e8d6"/>
+<rect x="28000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="264000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="500000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="736000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="972000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1208000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="28000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="264000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="500000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="736000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="972000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1208000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="28000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="264000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="500000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="736000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="972000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1208000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="28000" y="975000" width="387870" height="306775" fill="#c27722"/>
+<rect x="431870" y="975000" width="387870" height="306775" fill="#c27722"/>
+<rect x="2672000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2436000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2200000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1964000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1728000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1492000" y="30000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2672000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2436000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2200000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1964000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1728000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1492000" y="345000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2672000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2436000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2200000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1964000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1728000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1492000" y="660000" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2504130" y="975000" width="387870" height="306775" fill="#c27722"/>
+<rect x="2100260" y="975000" width="387870" height="306775" fill="#c27722"/>
+<rect x="28000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="264000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="500000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="736000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="972000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1208000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="28000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="264000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="500000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="736000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="972000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1208000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="28000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="264000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="500000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="736000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="972000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1208000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="28000" y="2142880" width="387870" height="306775" fill="#c27722"/>
+<rect x="431870" y="2142880" width="387870" height="306775" fill="#c27722"/>
+<rect x="2672000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2436000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2200000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1964000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1728000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1492000" y="3099655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2672000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2436000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2200000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1964000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1728000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1492000" y="2784655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2672000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2436000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2200000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1964000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1728000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="1492000" y="2469655" width="220000" height="295000" fill="#235fa5"/>
+<rect x="2504130" y="2142880" width="387870" height="306775" fill="#c27722"/>
+<rect x="2100260" y="2142880" width="387870" height="306775" fill="#c27722"/>
+</g>
+<rect x="652" y="123" width="17" height="17" fill="#235fa5"/><text x="682" y="138" font-size="17">ROM banks</text><text x="964" y="138" text-anchor="end" font-size="17">72</text>
+<rect x="652" y="163" width="17" height="17" fill="#c27722"/><text x="682" y="178" font-size="17">SRAM banks</text><text x="964" y="178" text-anchor="end" font-size="17">8</text>
+<rect x="652" y="203" width="17" height="17" fill="#b7e8d6"/><text x="682" y="218" font-size="17">Cell rows</text><text x="964" y="218" text-anchor="end" font-size="17">3.069 mm²</text>
+<rect x="652" y="243" width="17" height="17" fill="#d4dde1"/><text x="682" y="258" font-size="17">Halos and gaps</text><text x="964" y="258" text-anchor="end" font-size="17"></text>
+<rect x="652" y="283" width="17" height="17" fill="#263e4d"/><text x="682" y="298" font-size="17">Edge and power cross</text><text x="964" y="298" text-anchor="end" font-size="17"></text>
+<text x="652" y="377" font-size="17">Memory area   5.625 mm²</text>
+<text x="652" y="411" font-size="17">Halo per side   8 µm X, 10 µm Y</text>
+<text x="652" y="445" font-size="17">Power cross   40 µm</text>
+<text x="652" y="479" font-size="17">Edge clearance   20 µm</text>
+<text x="652" y="565" font-size="17">Logic budget at 65% occupancy</text>
+<text x="652" y="610" font-size="34">1.995 mm²</text>
+<text x="652" y="727" font-size="17">Pin access, routing, voltage drop</text>
+<text x="652" y="751" font-size="17">and timing remain untested.</text>
+</g></svg>

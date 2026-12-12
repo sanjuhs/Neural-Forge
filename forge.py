@@ -1,6 +1,6 @@
 """Bounded, score-driven architecture search on cold-start TinyStories."""
 import argparse
-from dataclasses import asdict, replace
+from dataclasses import replace
 import hashlib
 import json
 import math
@@ -22,12 +22,33 @@ def sequences(stories):
     return [torch.tensor([BOS, *s.encode("utf-8")], dtype=torch.long) for s in stories]
 
 
-def minibatch(rows, rng, batch, length):
-    pieces = []
+def minibatch(rows, rng, batch, length, history=None):
+    """Return aligned inputs and targets. None reproduces original cold crops."""
+    inputs, targets = [], []
     for row in rng.choices(rows, k=batch):
-        start = rng.randrange(max(1, len(row) - length))
-        pieces.append(row[start:start+length+1])
-    return torch.nn.utils.rnn.pad_sequence(pieces, batch_first=True, padding_value=PAD)
+        last = len(row) - length - 1
+        if history is None:
+            start = rng.randrange(max(1, last + 1))
+            left = start
+        else:
+            start = 0 if last <= 0 or rng.random() < 0.125 else rng.randint(1, last)
+            left = max(0, start - history)
+        piece = row[left:start+length+1]
+        inputs.append(piece[:-1])
+        y = piece[1:].clone()
+        y[:start-left] = PAD
+        targets.append(y)
+    pad = torch.nn.utils.rnn.pad_sequence
+    return pad(inputs, batch_first=True), pad(targets, batch_first=True, padding_value=PAD)
+
+
+def learning_rate(step, total, peak):
+    """Zero-based updates. Linear warmup, then cosine decay to 10% of peak."""
+    warm = max(1, total // 10)
+    if step < warm:
+        return peak * (step + 1) / warm
+    progress = (step + 1 - warm) / (total - warm)
+    return peak * (0.55 + 0.45 * math.cos(math.pi * progress))
 
 
 def scores(nats, stories):
@@ -60,12 +81,14 @@ def trial(design, args, train, dev, path):
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     start = time.monotonic()
     count = 0
-    for _ in range(args.steps):
-        batch = minibatch(train, stream, args.batch, args.length)
-        count += int((batch[:, 1:] != PAD).sum())
-        batch = batch.to(args.device)
-        logits = model(batch[:, :-1].clamp_min(0))
-        loss = F.cross_entropy(logits.flatten(0, 1), batch[:, 1:].flatten())
+    history = None if design.legacy else sum(design.delays)
+    for step in range(args.steps):
+        x, y = minibatch(train, stream, args.batch, args.length, history)
+        count += int((y != PAD).sum())
+        if not design.legacy:
+            optimizer.param_groups[0]["lr"] = learning_rate(step, args.steps, args.lr)
+        logits = model(x.to(args.device))
+        loss = F.cross_entropy(logits.flatten(0, 1), y.to(args.device).flatten())
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
@@ -74,7 +97,7 @@ def trial(design, args, train, dev, path):
         torch.cuda.synchronize()
     elapsed = time.monotonic() - start
     metrics = evaluate(model, dev, args.device)
-    torch.save(dict(design=asdict(design), weights=model.state_dict()), path)
+    torch.save(dict(design=design.record(), weights=model.state_dict()), path)
     return dict(metrics, train_seconds=elapsed, train_bytes=count)
 
 
@@ -84,24 +107,32 @@ def neighbors(d):
             yield replace(d, width=width)
     for depth in (d.depth-1, d.depth+1):
         if 1 <= depth <= 8:
-            yield replace(d, depth=depth)
+            shifts = (d.layer_shifts + (0,))[:depth] if d.layer_shifts else ()
+            yield replace(d, depth=depth, layer_shifts=shifts)
     yield replace(d, bits=6-d.bits)
     yield replace(d, dilated=not d.dilated)
+    if not d.legacy:
+        yield replace(d, tied=not d.tied)
 
 
-def frontier(rows):
-    keys = ("bpc", "rom_bytes", "sram_bytes")
+def frontier(rows, legacy=False):
+    keys = ("bpc", "rom_bytes", "sram_bytes") if legacy else ("bpc", "rom_banks", "sram_banks")
     def dominates(a, b):
         return all(a[k] <= b[k] for k in keys) and any(a[k] < b[k] for k in keys)
     return [b for b in rows if not any(dominates(a, b) for a in rows)]
 
 
-def proposals(rows, seen, count, rng):
+def feasible(d):
+    cost = d.estimate()
+    return cost["memory_ok"] and (d.legacy or cost["cycles_ok"])
+
+
+def proposals(rows, seen, count, rng, legacy=False):
     """Expand a diverse frontier and give the lowest BPC parent first choice."""
-    parents = sorted(frontier(rows), key=lambda x: x["bpc"])
+    parents = sorted(frontier(rows, legacy), key=lambda x: x["bpc"])
     queues = []
     for parent in parents:
-        options = list(neighbors(Design(**parent["design"])))
+        options = list(neighbors(Design.from_record(parent["design"])))
         rng.shuffle(options)
         queues.append((parent["id"], options))
     result = []
@@ -109,7 +140,7 @@ def proposals(rows, seen, count, rng):
         for pid, q in queues:
             while q:
                 d = q.pop()
-                if d not in seen and d.estimate()["memory_ok"]:
+                if d not in seen and feasible(d):
                     result.append((pid, d))
                     seen.add(d)
                     break
@@ -135,25 +166,26 @@ def run(args):
     rng = random.Random(args.seed)
     seen, rows = set(), []
     # Same width, depth, training samples and seed for the two precision controls.
-    todo = [(None, Design(args.width, args.depth, b, True)) for b in (2, 4)]
+    todo = [(None, Design(args.width, args.depth, b, True, args.legacy, args.tied,
+                          tuple(args.layer_shifts))) for b in (2, 4)]
     for generation in range(args.rounds):
         for parent, design in todo:
             estimate = design.estimate()
-            if not estimate["memory_ok"]:
-                raise ValueError(f"seed exceeds memory limit: {design}")
+            if not feasible(design):
+                raise ValueError(f"seed exceeds memory or cycle limit: {design}")
             seen.add(design)
             label = f"trial-{len(rows):03d}"
             metrics = trial(design, args, train, dev, args.out / (label + ".pt"))
-            row = dict(id=label, generation=generation, parent=parent, design=asdict(design),
+            row = dict(id=label, generation=generation, parent=parent, design=design.record(),
                        **estimate, **metrics)
             rows.append(row)
             with (args.out / "trials.jsonl").open("a") as f:
                 print(json.dumps(row, allow_nan=False), file=f)
             print(label, design, f'{row["bpc"]:.5f} BPC, {row["bpb"]:.5f} BPB', flush=True)
-        todo = proposals(rows, seen, args.children, rng)
+        todo = proposals(rows, seen, args.children, rng, args.legacy)
         if not todo:
             break
-    winners = sorted(frontier(rows), key=lambda r: r["bpc"])
+    winners = sorted(frontier(rows, args.legacy), key=lambda r: r["bpc"])
     (args.out / "frontier.json").write_text(json.dumps(winners, indent=2))
     return winners
 
@@ -165,6 +197,10 @@ def main():
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     p.add_argument("--lr", type=float, default=0.004)
     p.add_argument("--seed", type=int, default=17)
+    p.add_argument("--legacy", action="store_true", help="reproduce the original CPU pilot")
+    p.add_argument("--tied", action="store_true", help="tie embedding and readout in seed designs")
+    p.add_argument("--layer-shifts", type=int, nargs="+", default=[],
+                   help="power-of-two down-projection offsets, one per layer in [-2, 2]")
     for key, default in dict(train_count=4096, dev_count=192, width=64, depth=4,
                              batch=16, length=128, steps=200, rounds=2, children=2).items():
         p.add_argument("--"+key.replace("_", "-"), type=int, default=default)
@@ -173,6 +209,10 @@ def main():
         p.error("search sizes and learning rate must be positive")
     if args.device == "cuda" and not torch.cuda.is_available():
         p.error("CUDA is unavailable")
+    if args.legacy and (args.tied or args.layer_shifts):
+        p.error("--legacy cannot use tying or layer shifts")
+    if args.layer_shifts and (len(args.layer_shifts) != args.depth or max(map(abs, args.layer_shifts)) > 2):
+        p.error("supply one shift in [-2, 2] per layer")
     torch.backends.cuda.matmul.allow_tf32 = False
     run(args)
 

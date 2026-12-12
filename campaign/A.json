@@ -1,0 +1,71 @@
+{
+  "name": "Asearch",
+  "configs": {
+    "A30": {
+      "width": 224,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 800,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "A31": {
+      "width": 256,
+      "depth": 5,
+      "heads": 12,
+      "context": 128,
+      "ff": 928,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "A32": {
+      "width": 192,
+      "depth": 6,
+      "heads": 12,
+      "context": 120,
+      "ff": 800,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "A33": {
+      "width": 192,
+      "depth": 6,
+      "heads": 12,
+      "context": 120,
+      "ff": 960,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002"
+  ],
+  "promote": 1,
+  "restart": true,
+  "continue": [
+    "--steps",
+    "55000",
+    "--every",
+    "2500",
+    "--lr",
+    "0.0018",
+    "--seed",
+    "91",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40"
+  ]
+}

@@ -2,6 +2,8 @@
 
 Explore how much text prediction quality fits into a small SKY130 inference design. The first experiment trains byte predictors, keeps the designs with the best trade-offs between bits per character, ROM and SRAM, and mutates those designs. Training runs on a host CPU or GPU. The chip budget applies to inference.
 
+[Overnight campaign](OVERNIGHT.md) · [Design notes](RESEARCH_NOTES.md) · [Revised byte model](DELAY.md) · [Hardware](rtl/README.md) · [Floorplan](physical/README.md)
+
 ## First experiment
 
 [Six CPU trials](results/cpu-pilot/trials.jsonl) on TinyStoriesV2-GPT4, 400 updates and 819,200 scored training bytes per trial, seed 17. Lower is better. ROM is packed parameter storage. SRAM is estimated working storage.
@@ -27,7 +29,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m unittest -v
 python stories.py --data data
-OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 python forge.py --out runs/pilot --steps 400 --rounds 3 --children 2
+OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 python forge.py --legacy --out runs/pilot --steps 400 --rounds 3 --children 2
 python replay.py runs/pilot/trial-004.pt --write runs/pilot/trial-004.bin
 ```
 
@@ -52,7 +54,3 @@ python budget.py --rom-bytes 262400 --sram-bytes 6400
 The exploratory profile reserves at most 72 × 16 KiB ROM banks, 8 × 4 KiB SRAM banks and 5.65 mm² of macro outlines in a 10 mm² user region. These are project limits. The screen assumes ideal packing. SRAM includes the delay rings, two byte vectors, an int32 scratch vector and 256 int32 logits. The count excludes sampling, control and I/O. An optional whole-token cycle count can be tested against 400,000 cycles at 40 MHz. Unknown timing stays null. This model predicts one byte per token.
 
 Before promoting a candidate, measure the complete schedule including the head, render the integer datapath in RTL, check bit parity and measure mapped logic, placement, timing and power. No physical feasibility or energy savings have been established.
-
-## SKY130 overnight search
-
-[Experiment protocol, reproduction and hardware checks](OVERNIGHT.md)

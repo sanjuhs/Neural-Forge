@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 
 from budget import screen
-from night_model import Student, Config, pack
+import night_model
 from night_data import docs
 
 
@@ -38,9 +38,33 @@ def proxy(m, rows, device):
     return nats / math.log(2) / sum(r['chars'] for r in rows)
 
 
+def sample_stories(tokens, starts, batch, idx, rng, burn):
+    """Keep every scored transition inside one story. Sample starts and interior crops."""
+    n = idx.numel()-1
+    which = torch.randint(len(starts)-1, (batch, 1), device=tokens.device, generator=rng)
+    first = starts[which]
+    end = starts[which+1]
+    # Full short stories. For long ones, reserve a third of draws for true BOS.
+    excess = (end - first - 1 - n).clamp_min(0)
+    offset = (torch.rand((batch, 1), device=tokens.device, generator=rng)*(excess+1)).long()
+    offset[:batch//3] = 0
+    pos = first + offset + idx
+    seq = tokens[torch.minimum(pos, end-1)].long()
+    invalid = (pos[:,1:] >= end) | ((offset != 0) & (idx[:-1] < burn))
+    return seq[:,:-1], seq[:,1:].masked_fill(invalid, -100)
+
+
 def train(a):
     start = time.time()
-    cfg = Config(**json.loads(a.config))
+    family = night_model
+    if a.family == 'ema':
+        import ema_model
+        family = ema_model
+    if not a.hard and (a.ramp <= 0 or a.burn < 0 or a.burn + a.ramp > 1):
+        raise ValueError("QAT schedule must finish with hard weights")
+    if min(a.steps, a.batch_tokens, a.every) < 1:
+        raise ValueError("Empty training plan")
+    cfg = family.Config(**json.loads(a.config))
     meta = json.loads((a.data/'metadata.json').read_text())
     memory = cfg.budget(meta['tokenizer_bytes'])
     cost = screen(memory['rom_bytes'], memory['sram_bytes'])
@@ -49,11 +73,17 @@ def train(a):
     a.out.mkdir(parents=True, exist_ok=False)
     torch.manual_seed(a.seed)
     gpu = a.device == 'cuda'
-    net = Student(cfg).to(a.device)
+    net = family.Student(cfg).to(a.device)
     if a.parent:
         net.load_state_dict(torch.load(a.parent, weights_only=True, map_location=a.device))
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=.04, betas=(.9,.95), fused=gpu)
-    tokens = torch.from_numpy(np.fromfile(a.data/'train.bin', dtype='<u2').astype('int32')).to(a.device)
+    raw = np.fromfile(a.data/'train.bin', dtype='<u2')
+    if len(raw) != meta['train_tokens'] or raw[0] != 0:
+        raise ValueError('Incomplete token stream')
+    if a.stories:
+        starts = torch.from_numpy(np.append(np.flatnonzero(raw == 0), len(raw))).to(a.device)
+    tokens = torch.from_numpy(raw.astype('int32')).to(a.device)
+    del raw
     n = cfg.context
     batch = max(1, a.batch_tokens//n)
     idx = torch.arange(n+1, device=a.device)
@@ -62,23 +92,30 @@ def train(a):
     plan = dict(vars(a), config=asdict(cfg), device_name=torch.cuda.get_device_name() if gpu else 'cpu',
                 torch=torch.__version__, data_hash=meta['sha256']['train.bin'], budget=cost, memory=memory,
                 source={f: hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest()
-                        for f in ['night_model.py','night_train.py']})
+                        for f in ['night_model.py','night_train.py'] + (['ema_model.py'] if a.family == 'ema' else [])})
     write(a.out/'plan.json', json.dumps(plan, default=str, indent=2).encode())
     print(a.out, cfg, cost, flush=True)
     best = float('inf')
     warm = min(300, max(1, a.steps//20))
+    scored = torch.zeros((), dtype=torch.long, device=a.device)
     step_start = time.monotonic()
     for i in range(1,a.steps+1):
         p = i/a.steps
         net.q = 1. if a.hard else min(1.,max(0.,(p-a.burn)/a.ramp))
         lr = a.lr * min(1.,i/warm) * (.1 + .9 * (.5+.5*math.cos(math.pi*p)))
         opt.param_groups[0]['lr'] = lr
-        indices = torch.randint(len(tokens)-n, (batch,1), generator=rng, device=a.device)
-        seq = tokens[indices+idx].long()
+        if a.stories:
+            inputs, targets = sample_stories(tokens, starts, batch, idx, rng, min(32,n//4))
+            scored += (targets != -100).sum()
+        else:
+            indices = torch.randint(len(tokens)-n, (batch,1), generator=rng, device=a.device)
+            seq = tokens[indices+idx].long()
+            inputs, targets = seq[:,:-1], seq[:,1:]
+            scored += batch*n
         opt.zero_grad(set_to_none=True)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=gpu):
-            logits = net(seq[:,:-1])
-            loss = F.cross_entropy(logits.flatten(0,1),seq[:,1:].flatten())
+            logits = net(inputs)
+            loss = F.cross_entropy(logits.flatten(0,1),targets.flatten())
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
         opt.step()
@@ -92,7 +129,7 @@ def train(a):
             net.q = q
             if not math.isfinite(score):
                 raise ValueError('non-finite validation loss')
-            row = dict(step=i, tokens=i*batch*n, q=round(q,4), loss=round(loss_value,6),
+            row = dict(step=i, tokens=i*batch*n, scored_targets=scored.item(), q=round(q,4), loss=round(loss_value,6),
                        grad_norm=round(norm.item(),4), proxy_bpc=round(score,7),
                        elapsed=round(time.time()-start,2),
                        effective_tps=round(i*batch*n/(time.monotonic()-step_start)))
@@ -101,7 +138,7 @@ def train(a):
                 tmp = a.out/'checkpoint.tmp'
                 torch.save(net.state_dict(),tmp)
                 tmp.replace(a.out/'best.pt')
-                write(a.out/'model.bin',pack(net))
+                write(a.out/'model.bin',family.pack(net))
                 write(a.out/'best.json',json.dumps(row).encode())
             print(a.out.name,json.dumps(row),flush=True)
             with (a.out/'curve.jsonl').open('a') as f:
@@ -111,6 +148,8 @@ def train(a):
 
 def parser():
     p = argparse.ArgumentParser()
+    p.add_argument('--family',choices=['mqa','ema'],default='mqa')
+    p.add_argument('--stories',action='store_true',help="Sample a single story per crop, masking missing history")
     p.add_argument('--config',default='{}')
     p.add_argument('--data',type=Path,default=Path('data'))
     p.add_argument('--out',type=Path,required=True)

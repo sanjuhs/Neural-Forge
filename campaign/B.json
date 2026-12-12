@@ -1,0 +1,71 @@
+{
+  "name": "Bsearch",
+  "configs": {
+    "B30": {
+      "width": 192,
+      "depth": 6,
+      "heads": 12,
+      "context": 120,
+      "ff": 608,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "B31": {
+      "width": 224,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 576,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "B32": {
+      "width": 256,
+      "depth": 5,
+      "heads": 12,
+      "context": 128,
+      "ff": 448,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "B33": {
+      "width": 224,
+      "depth": 6,
+      "heads": 8,
+      "context": 120,
+      "ff": 512,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002"
+  ],
+  "promote": 1,
+  "restart": true,
+  "continue": [
+    "--steps",
+    "55000",
+    "--every",
+    "2500",
+    "--lr",
+    "0.0018",
+    "--seed",
+    "91",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40"
+  ]
+}

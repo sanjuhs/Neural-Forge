@@ -1,0 +1,71 @@
+{
+  "name": "Csearch",
+  "configs": {
+    "C30": {
+      "width": 160,
+      "depth": 8,
+      "heads": 8,
+      "context": 96,
+      "ff": 608,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "C31": {
+      "width": 160,
+      "depth": 7,
+      "heads": 12,
+      "context": 96,
+      "ff": 640,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "C32": {
+      "width": 192,
+      "depth": 6,
+      "heads": 8,
+      "context": 128,
+      "ff": 544,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "C33": {
+      "width": 192,
+      "depth": 6,
+      "heads": 8,
+      "context": 128,
+      "ff": 448,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002"
+  ],
+  "promote": 1,
+  "restart": true,
+  "continue": [
+    "--steps",
+    "55000",
+    "--every",
+    "2500",
+    "--lr",
+    "0.0018",
+    "--seed",
+    "91",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40"
+  ]
+}

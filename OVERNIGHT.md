@@ -31,3 +31,17 @@ Predict every text token exactly once, including the first after BOS. Start with
 The tied vocabulary uses one table. Each packed matrix has one binary16 scale per row. Two-bit codes represent four signed levels, and four-bit weights use symmetric signed quantization. K/V use one signed byte per channel and an independent binary16 scale per token and vector. Norms and rotary constants are binary16. The 2,048-entry packed byte-decoder table, phase pages, aligned temperature and optional copy table consume ROM. The copy ring costs 256 SRAM bytes. A token step uses the existing cache. It never recomputes the full prefix.
 
 [Projection RTL and isolated cell mapping](rtl/README.md) exercise the two low-bit formats. [The analytical schedule](night_cost.py) accounts for ROM cooldown, separate SRAM service and readout. It assumes register staging, packed layout and parallel arithmetic. Physical fit depends on the complete logic, routing and power delivery. No whole-chip signoff is implied.
+
+## Branching and promotion
+
+The archived A0 through D1 screening runs and A2 through D2 scale runs use contiguous token draws from packed stories. The second phase compares each longer-trained candidate against a separate fully quantized continuation with `--stories`. In that mode a third of draws start at BOS, no loss crosses into the next document, padding is ignored and the first quarter of an interior crop (up to 32 tokens) supplies history without contributing loss. Compare scored targets separately from tokens drawn.
+
+For each campaign spec, run from this directory, for example:
+
+```sh
+python night_search.py campaign/B.json --root runs/search --data data/full --calibration data/night --wall-seconds 9500
+```
+
+A bounded search uses independent short trials, filters candidates with the integer-activation schedule, records their trade-offs over BPC, whole banks, engines and cycles, and promotes the strongest viable branch. Each provided spec restarts its winner with a longer schedule. The wall limit only controls local training subprocesses. It cannot release cloud resources. An external provider deadline is necessary to bound cloud charges. `night_window.py` can also resize a trained window without changing any learned weights.
+
+The initial screen in `night_select.py` estimates float-reference cycles. The promotion and final gates charge additional activation conversion work through `night_integer.schedule`. Their engine counts can differ. The latter takes precedence for hardware conclusions.

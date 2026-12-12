@@ -18,8 +18,12 @@ class Config:
     context: int = 128
     bits: int = 2
     embed_bits: int = 4
+    attention_bits: int | None = None
+    down_bits: int | None = None
 
     def __post_init__(self):
+        if any(b not in (None, 2, 4) for b in (self.attention_bits, self.down_bits)):
+            raise ValueError("Unsupported mixed precision")
         if self.bits not in (2, 4) or self.embed_bits not in (2, 4, 8):
             raise ValueError("Invalid weight precision")
         if min(self.vocab, self.width, self.depth, self.heads, self.kv_dim, self.ff, self.context) < 1:
@@ -31,10 +35,10 @@ class Config:
         """Row-major matrices in deployment order, with the tied table stored once."""
         yield "table", self.vocab, self.width, self.embed_bits
         for i in range(self.depth):
-            yield f"blocks.{i}.qkv", (self.heads+2)*self.kv_dim, self.width, self.bits
-            yield f"blocks.{i}.out", self.width, self.heads*self.kv_dim, self.bits
+            yield f"blocks.{i}.qkv", (self.heads+2)*self.kv_dim, self.width, self.attention_bits or self.bits
+            yield f"blocks.{i}.out", self.width, self.heads*self.kv_dim, self.attention_bits or self.bits
             yield f"blocks.{i}.up", self.ff, self.width, self.bits
-            yield f"blocks.{i}.down", self.width, self.ff, self.bits
+            yield f"blocks.{i}.down", self.width, self.ff, self.down_bits or self.bits
 
     def budget(self, tokenizer_bytes):
         if not isinstance(tokenizer_bytes, int) or tokenizer_bytes < 0:
@@ -108,7 +112,7 @@ class Block(nn.Module):
         cfg = self.cfg
         b, t, _ = x.shape
         h, d = cfg.heads, cfg.kv_dim
-        z = F.linear(self.pre(x), quant(self.qkv, cfg.bits, wq))
+        z = F.linear(self.pre(x), quant(self.qkv, cfg.attention_bits or cfg.bits, wq))
         z = z.view(b, t, h+2, d).transpose(1, 2)
         query, k, v = z.split((h, 1, 1), dim=1)
         phase = phase.to(z.dtype)
@@ -116,9 +120,9 @@ class Block(nn.Module):
         k = quant(rope(k, phase), 8, q)
         v = quant(v, 8, q)
         y = F.scaled_dot_product_attention(query, k, v, is_causal=True, enable_gqa=True)
-        x = x + F.linear(y.transpose(1, 2).reshape(b, t, h*d), quant(self.out, cfg.bits, wq))
+        x = x + F.linear(y.transpose(1, 2).reshape(b, t, h*d), quant(self.out, cfg.attention_bits or cfg.bits, wq))
         z = F.linear(self.post(x), quant(self.up, cfg.bits, wq))
-        return x + F.linear(F.relu(z), quant(self.down, cfg.bits, wq))
+        return x + F.linear(F.relu(z), quant(self.down, cfg.down_bits or cfg.bits, wq))
 
 
 class Student(nn.Module):
