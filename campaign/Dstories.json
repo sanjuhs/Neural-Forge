@@ -1,0 +1,95 @@
+{
+  "name": "Dstories",
+  "configs": {
+    "D60": {
+      "width": 256,
+      "depth": 4,
+      "heads": 16,
+      "context": 176,
+      "ff": 576,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "D61": {
+      "width": 256,
+      "depth": 4,
+      "heads": 16,
+      "context": 160,
+      "ff": 1152,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "D62": {
+      "width": 288,
+      "depth": 4,
+      "heads": 16,
+      "context": 160,
+      "ff": 896,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "D63": {
+      "width": 224,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 1184,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "D64": {
+      "width": 256,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 928,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "D65": {
+      "width": 256,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 608,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 4
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002",
+    "--stories"
+  ],
+  "restart": true,
+  "promote": 1,
+  "continue": [
+    "--steps",
+    "85000",
+    "--every",
+    "2500",
+    "--seed",
+    "91",
+    "--lr",
+    "0.0018",
+    "--stories",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40",
+    "--average",
+    "750"
+  ]
+}

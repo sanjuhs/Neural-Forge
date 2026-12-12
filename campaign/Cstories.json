@@ -1,0 +1,85 @@
+{
+  "name": "Cstories",
+  "configs": {
+    "C60": {
+      "width": 192,
+      "depth": 6,
+      "heads": 12,
+      "context": 120,
+      "ff": 1184,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "C61": {
+      "width": 224,
+      "depth": 6,
+      "heads": 12,
+      "context": 120,
+      "ff": 928,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "C62": {
+      "width": 256,
+      "depth": 6,
+      "heads": 12,
+      "context": 112,
+      "ff": 704,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "C63": {
+      "width": 192,
+      "depth": 7,
+      "heads": 8,
+      "context": 96,
+      "ff": 736,
+      "bits": 2,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "C64": {
+      "width": 224,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 576,
+      "bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002",
+    "--stories"
+  ],
+  "restart": true,
+  "promote": 1,
+  "continue": [
+    "--steps",
+    "70000",
+    "--every",
+    "2500",
+    "--seed",
+    "91",
+    "--lr",
+    "0.0018",
+    "--stories",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40",
+    "--average",
+    "750"
+  ]
+}

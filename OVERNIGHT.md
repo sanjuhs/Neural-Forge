@@ -58,3 +58,9 @@ python night_distill.py campaign/teacher.json --root runs/search \
 ```
 
 The parent must have its original `best.pt` training checkpoint in the search directory. A packed model alone cannot restore the training parameters. See the [frozen scorer](FINAL_EVAL.md) and [generation demo](GENERATE.md) for inference without a training checkpoint.
+
+## Follow-up comparisons
+
+After the 60k-step phase, `night_refine.py` takes a completed training directory or a single-promotion `.result.json`. It resumes from the chosen training checkpoint with hard quantization, story-aligned batches and a separate moving-average export. Each is recalibrated on the reserved calibration stories. Run `night_score.py` and `night_select.py --mode paged` separately for any averaged checkpoint created by `night_search.py`.
+
+The Cstories and Dstories specs train from the beginning with one story per crop and screen designs near the stronger dense and mixed-precision branches. The B2c continuation in `campaign/teacher.json` controls for extra training in B2s. They share a starting checkpoint, update count, peak learning rate, seed and number of sampled positions. B2s masks unavailable history and padding, so the number of scored tokens differs. `night_effect.py BEFORE.json AFTER.json` computes a paired whole-story bootstrap of the change in integer BPC. Negative values favor the second model. Compare runs with the same original stories, trimming rules and ordering.
