@@ -1,0 +1,16 @@
+{
+  "scope": "One x32 projection engine, isolated ideal clock, no wires",
+  "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+  "lib_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "rtl_sha256": "840309aa385779af08980369d0b39e1f8ef851e1bdd62b8978ea6900ff58e0f9",
+  "vectors_sha256": "8b4b834d0f9763467155cf068dd861b3ccae3e86c1fbfe26e58d9e7b0f606a61",
+  "mapped_sha256": "a3b6f0e26de341a1e52216184567a598b7eacea973161f0bb78a5622177493fc",
+  "rtl_and_mapped_pass_cycles": 7519,
+  "verified_row_completions": 802,
+  "cell_count": 7351,
+  "cell_area_um2": 67631.1136,
+  "sequential_um2": 30239.0016,
+  "period_ns": 25,
+  "setup_slack_ns": 14.9641,
+  "hold_slack_ns": 0.3156
+}

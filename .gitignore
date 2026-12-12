@@ -8,3 +8,5 @@ runs/
 .env*
 *.pt
 *.bin
+night-cache/
+*.partial

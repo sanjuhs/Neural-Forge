@@ -52,3 +52,7 @@ python budget.py --rom-bytes 262400 --sram-bytes 6400
 The exploratory profile reserves at most 72 × 16 KiB ROM banks, 8 × 4 KiB SRAM banks and 5.65 mm² of macro outlines in a 10 mm² user region. These are project limits. The screen assumes ideal packing. SRAM includes the delay rings, two byte vectors, an int32 scratch vector and 256 int32 logits. The count excludes sampling, control and I/O. An optional whole-token cycle count can be tested against 400,000 cycles at 40 MHz. Unknown timing stays null. This model predicts one byte per token.
 
 Before promoting a candidate, measure the complete schedule including the head, render the integer datapath in RTL, check bit parity and measure mapped logic, placement, timing and power. No physical feasibility or energy savings have been established.
+
+## SKY130 overnight search
+
+[Experiment protocol, reproduction and hardware checks](OVERNIGHT.md)
