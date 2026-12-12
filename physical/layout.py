@@ -53,13 +53,13 @@ def quadrants(edge, channel):
     return areas
 
 
-def pack(rom, sram, quadrants, hx, hy):
+def pack(rom, sram, quadrants, hx, hy, *, shapes=SHAPES):
     """Balance each type of bank across quadrants. No macro rotations."""
     macros = {}
     for qid, q in enumerate(quadrants):
         y = q.bottom
         for kind, count in (("ROM", rom), ("SRAM", sram)):
-            width, height = SHAPES[kind]
+            width, height = shapes[kind]
             x = q.left
             for i in range(qid, count, 4):
                 if x + width + 2*hx > q.right:
@@ -80,11 +80,11 @@ def pack(rom, sram, quadrants, hx, hy):
     return macros
 
 
-def check_boxes(macros, quadrants, hx, hy):
+def check_boxes(macros, quadrants, hx, hy, *, shapes=SHAPES):
     """Verify every outline, including its independent routing halo."""
     for name, box in macros.items():
         kind = name.split("_")[0]
-        if (box.right - box.left, box.top - box.bottom) != SHAPES[kind]:
+        if (box.right - box.left, box.top - box.bottom) != shapes[kind]:
             raise ValueError(f"wrong size for {name}")
         if not any(q.contains(box.expand(hx, hy)) for q in quadrants):
             raise ValueError(f"{name} invades edge or power corridor")

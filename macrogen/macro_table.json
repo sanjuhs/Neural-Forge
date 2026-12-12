@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "process": "sky130A",
+  "banks": [
+    {
+      "id": "rom-base",
+      "kind": "rom",
+      "depth": 4096, "word_bits": 32,
+      "width_nm": 220000, "height_nm": 295000,
+      "halo_x_nm": 8000, "halo_y_nm": 10000,
+      "fmax_hz": 40000000, "issue_cycles": 10, "latency_cycles": 10,
+      "banks_per_group": 1, "ports_per_group": 1,
+      "evidence": {"geometry": "reference", "timing": "speculative", "placement": "speculative"},
+      "source": "Project ROM planning outline and nominal clock schedule",
+      "receipt_sha256": null
+    },
+    {
+      "id": "rom-density-10",
+      "kind": "rom",
+      "depth": 4096, "word_bits": 32,
+      "width_nm": 200000, "height_nm": 295000,
+      "halo_x_nm": 8000, "halo_y_nm": 10000,
+      "fmax_hz": 40000000, "issue_cycles": 10, "latency_cycles": 10,
+      "banks_per_group": 1, "ports_per_group": 1,
+      "evidence": {"geometry": "speculative", "timing": "speculative", "placement": "speculative"},
+      "source": "Sensitivity only. ROM width divided by 1.10",
+      "receipt_sha256": null
+    },
+    {
+      "id": "rom-density-20",
+      "kind": "rom",
+      "depth": 4096, "word_bits": 32,
+      "width_nm": 183335, "height_nm": 295000,
+      "halo_x_nm": 8000, "halo_y_nm": 10000,
+      "fmax_hz": 40000000, "issue_cycles": 10, "latency_cycles": 10,
+      "banks_per_group": 1, "ports_per_group": 1,
+      "evidence": {"geometry": "speculative", "timing": "speculative", "placement": "speculative"},
+      "source": "Sensitivity only. ROM width divided by 1.20 and rounded up to the next 5 nm",
+      "receipt_sha256": null
+    },
+    {
+      "id": "sram-base",
+      "kind": "sram",
+      "depth": 1024, "word_bits": 32,
+      "width_nm": 387870, "height_nm": 306775,
+      "halo_x_nm": 8000, "halo_y_nm": 10000,
+      "fmax_hz": 40000000, "issue_cycles": 1, "latency_cycles": 1,
+      "banks_per_group": 1, "ports_per_group": 1,
+      "evidence": {"geometry": "reference", "timing": "speculative", "placement": "speculative"},
+      "source": "Single-port 4 KiB SRAM outline in the physical screen",
+      "receipt_sha256": null
+    }
+  ]
+}
