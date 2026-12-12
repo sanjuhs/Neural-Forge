@@ -1,0 +1,83 @@
+{
+  "scope": "Isolated cells with ideal clocks and no extracted routing",
+  "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+  "period_ns": 25,
+  "rtl_and_gates": "PASS 24022 cycles, 11752 products, 716 QK dots, 592 PV reads, 376 normalized, 718 scores, 1718 masses",
+  "stimulus": {
+    "model": {
+      "rom_sha256": "29ac55435da1f4b73bde0db90182bbea12f309ad49749ada5cdbcc70f08adb78",
+      "decoder_sha256": "b3ba211e34dcb2ee4594dbc96ad4eb1097454f08435319d18cbb29ed1796c94f",
+      "synthetic_ids_sha256": "d3fc62e0c59c5464d095867e51191617817b6512dcc760dd2dcb08ba1031aa4e",
+      "masses_sha256": "d180af78108d0122590b23cb22e334851ab7c8e6a82a382d427247451457a9c4",
+      "unchanged_mass_fields": 531,
+      "input_position": 176,
+      "layer": 3,
+      "heads": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "row_products": 7552,
+      "qk_dots": 704,
+      "pv_sums_and_quotients": 64,
+      "signed_low_limb_carries": 365
+    },
+    "quotients": 376,
+    "remainder_increments": 53
+  },
+  "liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+  "vectors_sha256": "ef83809720b76bd338b48c9dec2bb6db54b328e322c7ee8cd3bff98d9cd5c3c3",
+  "table_sha256": "d9605a1d7d4c339f9c8e19636d6cc18e091a5f51c45847f1cfe26c6e19ca35eb",
+  "source_sha256": {
+    "helpers.sv": "6180978d4b892b814d2af5aae6ef715d17805dd9f94dca1dc4fa115f926944dc",
+    "check_tb.sv": "4f9e0a879205629dc39b3991e5f18b444656e3f60f708b4c4b99960ea58d041a",
+    "fanout.py": "1c9448df5205baeb4a5e7631fbb07cf0515df94953fb3fad7ecdd90b0b9ad5af",
+    "map.sh": "b154da57fc3fc012b1f72e21d188f3941aa964a0204baaeaea184259c5fc642b",
+    "timing.tcl": "2063e5f39c086ea062a37a5f3b6f553bf90a52d36a0f475fa29b211a1c0e0281",
+    "capture.py": "e6db7797960203b127fe0bce7c5e787c73ea83d15f753826febed4e93fb85357",
+    "vectors.py": "4771e48d1b754e09c77ec9e58ff0e302a8463d3acbe4e232941bae0d82c636d0"
+  },
+  "units": {
+    "nf_mul32x18": {
+      "cell_count": 3449,
+      "area_um2": 27090.9824,
+      "sequential_um2": 4444.2624,
+      "setup_slack_ns": 17.1869,
+      "hold_slack_ns": 0.3156,
+      "netlist_sha256": "ca61b81ed4122165fd0b0b4866d63c9d3af99678e2a2a72aaa15a9c7f0413fbd",
+      "inserted_buffers": 203,
+      "max_internal_pin_loads_excluding_clock": 8
+    },
+    "nf_helper": {
+      "cell_count": 5416,
+      "area_um2": 41332.1408,
+      "sequential_um2": 9499.1104,
+      "setup_slack_ns": 10.7261,
+      "hold_slack_ns": 0.3156,
+      "netlist_sha256": "2b5532e0dd3d5af169e116dba39f8c537c8b6b3004d7195856a7eae73beeec16",
+      "inserted_buffers": 340,
+      "max_internal_pin_loads_excluding_clock": 8
+    },
+    "nf_attention": {
+      "cell_count": 21612,
+      "area_um2": 263211.1904,
+      "sequential_um2": 148772.6848,
+      "setup_slack_ns": 13.4597,
+      "hold_slack_ns": 0.3156,
+      "netlist_sha256": "899b6bc5b7d7c4c4b8bca02a83ae66d6180f9d34e3f900818e03d22657770ea3",
+      "inserted_buffers": 2323,
+      "max_internal_pin_loads_excluding_clock": 8
+    },
+    "nf_attention_post": {
+      "cell_count": 1396,
+      "area_um2": 15479.8464,
+      "sequential_um2": 7126.8352,
+      "setup_slack_ns": 14.36,
+      "hold_slack_ns": 0.3156,
+      "netlist_sha256": "1935efd067e40c4aa7a0cc799d6bf67b49d1fd998abade00fb1c428ad7e0921a",
+      "inserted_buffers": 122,
+      "max_internal_pin_loads_excluding_clock": 8
+    }
+  }
+}

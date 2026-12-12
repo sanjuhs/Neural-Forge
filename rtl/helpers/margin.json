@@ -1,0 +1,68 @@
+{
+  "scope": "Illustrative sensitivity, not a full schedule or floorplan",
+  "rom_sha256": "29ac55435da1f4b73bde0db90182bbea12f309ad49749ada5cdbcc70f08adb78",
+  "clock_hz": 40000000,
+  "cycle_limit": 400000,
+  "macro_mm2": 5.624710554,
+  "non_macro_mm2": 4.375289446,
+  "projection_slabs": 236,
+  "head_tiles": 16,
+  "tile_positions": 2816,
+  "schedules": [
+    {
+      "engines": 1,
+      "mapped_subset_mm2": 0.38765429,
+      "residual_cell_mm2": {
+        "40": 1.36246149,
+        "50": 1.79999043,
+        "60": 2.23751938
+      },
+      "base": 583924,
+      "with_drains": 586064,
+      "plus_one_stall_per_tile_position": 588880,
+      "stressed_margin_cycles": -188880
+    },
+    {
+      "engines": 2,
+      "mapped_subset_mm2": 0.4552854,
+      "residual_cell_mm2": {
+        "40": 1.29483037,
+        "50": 1.73235932,
+        "60": 2.16988826
+      },
+      "base": 440132,
+      "with_drains": 442272,
+      "plus_one_stall_per_tile_position": 445088,
+      "stressed_margin_cycles": -45088
+    },
+    {
+      "engines": 3,
+      "mapped_subset_mm2": 0.52291652,
+      "residual_cell_mm2": {
+        "40": 1.22719926,
+        "50": 1.6647282,
+        "60": 2.10225715
+      },
+      "base": 395307,
+      "with_drains": 397447,
+      "plus_one_stall_per_tile_position": 400263,
+      "stressed_margin_cycles": -263
+    },
+    {
+      "engines": 4,
+      "mapped_subset_mm2": 0.59054763,
+      "residual_cell_mm2": {
+        "40": 1.15956815,
+        "50": 1.59709709,
+        "60": 2.03462604
+      },
+      "base": 368236,
+      "with_drains": 370376,
+      "plus_one_stall_per_tile_position": 373192,
+      "stressed_margin_cycles": 26808
+    }
+  ],
+  "margin_source_sha256": "b0107d6e3393cf24cf6bff55d839f1645389d22541424b683bc452290098cf88",
+  "helper_receipt_sha256": "c2b9e13960c0479bcbe1c9ba1a31d9fac8c316aa5104c2463206ef76f80fd4a6",
+  "projection_receipt_sha256": "eb92e5014845eaaf24a029a32394bba1e98aa67e4301ef6c445363d4c65dff9c"
+}
