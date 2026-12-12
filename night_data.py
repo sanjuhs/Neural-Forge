@@ -63,16 +63,18 @@ def records(path):
         yield raw.decode("utf-8").strip()
 
 
-def train_bpe(texts):
+def train_bpe(texts, vocab=VOCAB):
+    if not 257 <= vocab <= 65536:
+        raise ValueError("Vocabulary must cover BOS and 256 bytes and fit uint16 indices")
     from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
     tok = Tokenizer(models.BPE())
     tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     tok.decoder = decoders.ByteLevel()
-    trainer = trainers.BpeTrainer(vocab_size=VOCAB, special_tokens=["<|endoftext|>"],
+    trainer = trainers.BpeTrainer(vocab_size=vocab, special_tokens=["<|endoftext|>"],
                                   initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
                                   show_progress=False)
     tok.train_from_iterator(texts, trainer=trainer, length=len(texts))
-    if tok.get_vocab_size() != VOCAB or tok.token_to_id("<|endoftext|>") != BOS:
+    if tok.get_vocab_size() != vocab or tok.token_to_id("<|endoftext|>") != BOS:
         raise ValueError("Unexpected vocabulary")
     return tok
 
@@ -91,6 +93,8 @@ def packed_decoder(pieces):
     offsets = [0]
     for item in pieces:
         offsets.append(offsets[-1] + len(item))
+    if offsets[-1] > 65535:
+        raise ValueError("Token decoder exceeds uint16 byte offsets")
     return struct.pack(f"<{len(offsets)}H", *offsets) + b"".join(pieces)
 
 
@@ -122,12 +126,12 @@ def docs(data_dir, split="dev"):
         return [json.loads(line) for line in src]
 
 
-def prepare(data):
+def prepare(data, vocab=VOCAB):
     import tokenizers
     data.mkdir(parents=True, exist_ok=True)
     if (data / "metadata.json").exists():
         meta = json.loads((data / "metadata.json").read_text())
-        if meta["inputs"] != HASH or any(digest(data / p) != h for p, h in meta["sha256"].items()):
+        if meta["vocab"] != vocab or meta["inputs"] != HASH or any(digest(data / p) != h for p, h in meta["sha256"].items()):
             raise ValueError("Data manifest mismatch")
         return meta
     # Split offsets count nonempty stories. Raw record 11403 is empty.
@@ -146,13 +150,13 @@ def prepare(data):
             continue
         train.append(text)
     print(f"Training BPE on 8192 of {len(train)} complete training stories", flush=True)
-    tok = train_bpe(train[:8192])
+    tok = train_bpe(train[:8192], vocab)
     tok.save(str(data / "tokenizer.json"))
     pieces = table(tok)
     rom = packed_decoder(pieces)
     (data / "decoder.bin").write_bytes(rom)
     stats = {s: write_split(data, s, texts, tok, pieces) for s, texts in selections.items()}
-    meta = dict(inputs=HASH, revision=REV, vocab=VOCAB, tokenizer_bytes=len(rom),
+    meta = dict(inputs=HASH, revision=REV, vocab=vocab, tokenizer_bytes=len(rom),
                 tokenizers_version=tokenizers.__version__, train_stories=len(train),
                 dropped_empty_or_validation_match=skipped, splits=stats)
     print(f"Encoding stream with {len(rom)} decoder bytes", flush=True)
@@ -178,4 +182,6 @@ def prepare(data):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data/night"))
-    print(json.dumps(prepare(parser.parse_args().data), indent=2))
+    parser.add_argument("--vocab", type=int, default=VOCAB)
+    args = parser.parse_args()
+    print(json.dumps(prepare(args.data, args.vocab), indent=2))

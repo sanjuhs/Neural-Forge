@@ -15,6 +15,15 @@ class NightDataTests(unittest.TestCase):
             path.write_bytes(nd.DELIM.join([b" \nA", b"  ", b" B\n", b"\xc3"]))
             self.assertEqual(list(nd.records(path)), ["A", "", "B"])
 
+    def test_sizes(self):
+        for n in (256,65537):
+            with self.assertRaises(ValueError):
+                nd.train_bpe([], n)
+        with self.assertRaises(ValueError):
+            nd.packed_decoder([b"",b"x"*65536])
+        pieces = nd.table(nd.train_bpe([f"a word {x}" for x in range(4000)],1024))
+        self.assertEqual(len(pieces),1024)
+
     def test_table(self):
         table = [b"", b"hello", b"\xc3", b"\xa8"]
         packed = nd.packed_decoder(table)

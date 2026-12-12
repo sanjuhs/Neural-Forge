@@ -68,7 +68,10 @@ def train(a):
     meta = json.loads((a.data/'metadata.json').read_text())
     memory = cfg.budget(meta['tokenizer_bytes'])
     cost = screen(memory['rom_bytes'], memory['sram_bytes'])
-    if not cost['memory_ok'] or cfg.vocab != meta['vocab']:
+    reference = a.family == 'teacher'
+    if reference and (a.hard or a.teacher):
+        raise ValueError('Teacher is a floating-point training reference')
+    if (not reference and not cost['memory_ok']) or cfg.vocab != meta['vocab']:
         raise ValueError((cfg, cost))
     a.out.mkdir(parents=True, exist_ok=False)
     torch.manual_seed(a.seed)
@@ -76,6 +79,10 @@ def train(a):
     net = family.Student(cfg).to(a.device)
     if a.parent:
         net.load_state_dict(torch.load(a.parent, weights_only=True, map_location=a.device))
+    teacher = None
+    if a.teacher:
+        from night_teacher import load_teacher, distill
+        teacher = load_teacher(a.teacher, a.device, cfg, meta['sha256']['train.bin'])
     opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=.04, betas=(.9,.95), fused=gpu)
     raw = np.fromfile(a.data/'train.bin', dtype='<u2')
     if len(raw) != meta['train_tokens'] or raw[0] != 0:
@@ -92,16 +99,21 @@ def train(a):
     plan = dict(vars(a), config=asdict(cfg), device_name=torch.cuda.get_device_name() if gpu else 'cpu',
                 torch=torch.__version__, data_hash=meta['sha256']['train.bin'], budget=cost, memory=memory,
                 source={f: hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest()
-                        for f in ['night_model.py','night_train.py'] + (['ema_model.py'] if a.family == 'ema' else [])})
+                        for f in ['night_model.py','night_train.py'] + (['ema_model.py'] if a.family == 'ema' else []) + (['night_teacher.py'] if a.teacher else [])})
+    if reference:
+        plan.update(deployment_eligible=False, budget=None, memory=None,
+                    parameters=sum(p.numel() for p in net.parameters()))
+    if a.teacher:
+        plan['teacher_sha256'] = hashlib.sha256((a.teacher/'best.pt').read_bytes()).hexdigest()
     write(a.out/'plan.json', json.dumps(plan, default=str, indent=2).encode())
-    print(a.out, cfg, cost, flush=True)
+    print(a.out, cfg, 'training-only teacher' if reference else cost, flush=True)
     best = float('inf')
     warm = min(300, max(1, a.steps//20))
     scored = torch.zeros((), dtype=torch.long, device=a.device)
     step_start = time.monotonic()
     for i in range(1,a.steps+1):
         p = i/a.steps
-        net.q = 1. if a.hard else min(1.,max(0.,(p-a.burn)/a.ramp))
+        net.q = 0. if reference else 1. if a.hard else min(1.,max(0.,(p-a.burn)/a.ramp))
         lr = a.lr * min(1.,i/warm) * (.1 + .9 * (.5+.5*math.cos(math.pi*p)))
         opt.param_groups[0]['lr'] = lr
         if a.stories:
@@ -115,7 +127,13 @@ def train(a):
         opt.zero_grad(set_to_none=True)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=gpu):
             logits = net(inputs)
-            loss = F.cross_entropy(logits.flatten(0,1),targets.flatten())
+            if teacher is None:
+                loss = F.cross_entropy(logits.flatten(0,1),targets.flatten())
+            else:
+                with torch.no_grad():
+                    guidance = teacher(inputs)
+                loss = distill(logits, guidance, targets, a.alpha, a.temperature)
+                del guidance
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
         opt.step()
@@ -124,7 +142,7 @@ def train(a):
             if not math.isfinite(loss_value):
                 raise ValueError('non-finite training loss')
             q = net.q
-            net.q = 1.
+            net.q = 0. if reference else 1.
             score = proxy(net,dev,a.device)
             net.q = q
             if not math.isfinite(score):
@@ -133,12 +151,13 @@ def train(a):
                        grad_norm=round(norm.item(),4), proxy_bpc=round(score,7),
                        elapsed=round(time.time()-start,2),
                        effective_tps=round(i*batch*n/(time.monotonic()-step_start)))
-            if score < best and q == 1.:
+            if score < best and (reference or q == 1.):
                 best = score
                 tmp = a.out/'checkpoint.tmp'
                 torch.save(net.state_dict(),tmp)
                 tmp.replace(a.out/'best.pt')
-                write(a.out/'model.bin',family.pack(net))
+                if not reference:
+                    write(a.out/'model.bin',family.pack(net))
                 write(a.out/'best.json',json.dumps(row).encode())
             print(a.out.name,json.dumps(row),flush=True)
             with (a.out/'curve.jsonl').open('a') as f:
@@ -148,7 +167,10 @@ def train(a):
 
 def parser():
     p = argparse.ArgumentParser()
-    p.add_argument('--family',choices=['mqa','ema'],default='mqa')
+    p.add_argument('--family',choices=['mqa','ema','teacher'],default='mqa')
+    p.add_argument('--teacher',type=Path)
+    p.add_argument('--alpha',type=float,default=.5)
+    p.add_argument('--temperature',type=float,default=1.)
     p.add_argument('--stories',action='store_true',help="Sample a single story per crop, masking missing history")
     p.add_argument('--config',default='{}')
     p.add_argument('--data',type=Path,default=Path('data'))
