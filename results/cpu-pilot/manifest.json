@@ -1,0 +1,27 @@
+{
+  "data": "data",
+  "out": "runs/pilot",
+  "device": "cpu",
+  "lr": 0.004,
+  "seed": 17,
+  "train_count": 4096,
+  "dev_count": 192,
+  "width": 64,
+  "depth": 4,
+  "batch": 16,
+  "length": 128,
+  "steps": 400,
+  "rounds": 3,
+  "children": 2,
+  "torch_version": "2.8.0+cpu",
+  "train_sha256": "be954879bd8f0d0540cdeb971a568e686e333577dc48d880999beb9d96a7f3c5",
+  "dev_sha256": "8c789a2b18e80b27ed69d538d697e274def717cc8cb78f82a68990b75bf91b66",
+  "protocol": "V2-GPT4-dev6200-byte-v1",
+  "device_name": "cpu",
+  "source": {
+    "forge.py": "58e71e6ef0dd854ac1236b604215dc3b7a6c6acd0ddc87ad474be0cd054e169b",
+    "model.py": "87eb0eb4042266b0ed867274236c126721800dcc97cec5121e732aff4a9f9f6b",
+    "stories.py": "60a2270fde474daf4ca4b89505088d40e91951f18db238479aa880ce1711bf5a",
+    "budget.py": "68ca47a3c9c13485442c06d436db95a6f1b389fab950121af72edbcd9b0bb0dc"
+  }
+}
