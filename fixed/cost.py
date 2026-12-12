@@ -50,7 +50,7 @@ def schedule(cfg, decoder_bytes, copy=True):
         # QK scale multiply, shift/add, extra exp stage, V peak multiply,
         # then two extra passes of 8 lanes for the upper half of alpha.
         attention=l*h*t*6,
-        # 47-bit reciprocal and 11 cycles for each corrected 46x24 multiply,
+        # 47-bit reciprocal and 11 cycles for each corrected 46x25 multiply,
         # subtracting the base reciprocal and vector scaling allowance.
         normalize_values=l*h*(47+11*D-32-D),
         # Store raw logits, scale in place, read twice; two integer exp

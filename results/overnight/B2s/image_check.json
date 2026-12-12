@@ -1,0 +1,52 @@
+{
+  "model_sha256": "da57a236d2f465759c5131fba7944d44cad806222c62d0f2cde62a8f0a258d24",
+  "rows": 7552,
+  "all_rows": true,
+  "trace": {
+    "image_sha256": "da57a236d2f465759c5131fba7944d44cad806222c62d0f2cde62a8f0a258d24",
+    "fixed_sha256": "29ac55435da1f4b73bde0db90182bbea12f309ad49749ada5cdbcc70f08adb78",
+    "executable_sha256": "9ba6f2e198a3ad15f2da234e07ca9604b5d35565992645860557166954522802",
+    "selection_sha256": "1954c2eef6b65bc39bd1b32153198714711bd3341c3a3425ba648fd9bfef6c40",
+    "dev_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+    "dev_index": 0,
+    "nonempty_story_index": 6200,
+    "input_position": 176,
+    "input_token": 1241,
+    "cache_slot": 0,
+    "anchor": false,
+    "paged": true,
+    "arithmetic": "signed int16 Q10 projection input, unscaled signed int32 sum",
+    "prefix_parity": {
+      "inputs": 177,
+      "wraps": 1,
+      "kv_bytes": 25488,
+      "logits": 362496,
+      "mass_fields": 531,
+      "unequal": {
+        "codes": 0,
+        "peaks": 0,
+        "logits": 0,
+        "masses": 0
+      },
+      "passed": true
+    },
+    "diagnostics": {
+      "clipped": {
+        "residual": 0,
+        "norm": 0,
+        "qkv": 0,
+        "rotation": 0,
+        "score": 0,
+        "attended": 0,
+        "relu": 0,
+        "logit": 0
+      },
+      "zero_mass_targets_floored": 0
+    },
+    "matrices": 17,
+    "rows": 7552
+  },
+  "vectors_sha256": "fa5e8b9bfaaec4abeed6205ed3dad7cffd26919f05d07288b2d2957d5836b208",
+  "scope": "unscaled dot product, one vector per matrix",
+  "result": "PASS 282631 cycles and 7552 row completions"
+}

@@ -1,0 +1,93 @@
+{
+  "image_sha256": "da57a236d2f465759c5131fba7944d44cad806222c62d0f2cde62a8f0a258d24",
+  "calibration_bpc": 0.5650863242308716,
+  "mode": "paged",
+  "plain_bpc": 0.5713099873012408,
+  "policy": {
+    "q08": [
+      1,
+      4,
+      10,
+      20,
+      1,
+      1,
+      5,
+      11,
+      46,
+      38,
+      5,
+      6,
+      4,
+      8,
+      0,
+      12,
+      12,
+      0,
+      1,
+      11,
+      0,
+      0,
+      0,
+      0,
+      14,
+      39,
+      0,
+      22,
+      0,
+      0
+    ],
+    "temperature": 0.9846153846153847,
+    "calibration_range": [
+      6500,
+      6596
+    ],
+    "calibration_targets": 20768,
+    "calibration_sha256": "239276542bfd92bb398909921ea62c48622e1f5510133369e14dff21a96b8ff7"
+  },
+  "page_bytes": 1024,
+  "decoder_bytes": 12489,
+  "candidates": [
+    {
+      "copy": false,
+      "engines": 2,
+      "rom_bytes": 1169357,
+      "sram_bytes": 30272,
+      "cycles": 397978,
+      "rom_banks": 72,
+      "sram_banks": 8,
+      "macro_mm2": 5.624710554,
+      "memory_ok": true,
+      "cycles_ok": true,
+      "bpc": 0.5713502734709442,
+      "bpb": 0.5711673340589785
+    },
+    {
+      "copy": true,
+      "engines": 2,
+      "rom_bytes": 1169389,
+      "sram_bytes": 30528,
+      "cycles": 399524,
+      "rom_banks": 72,
+      "sram_banks": 8,
+      "macro_mm2": 5.624710554,
+      "memory_ok": true,
+      "cycles_ok": true,
+      "bpc": 0.5692995914147476,
+      "bpb": 0.5691173086062473
+    }
+  ],
+  "selected": {
+    "copy": true,
+    "engines": 2,
+    "rom_bytes": 1169389,
+    "sram_bytes": 30528,
+    "cycles": 399524,
+    "rom_banks": 72,
+    "sram_banks": 8,
+    "macro_mm2": 5.624710554,
+    "memory_ok": true,
+    "cycles_ok": true,
+    "bpc": 0.5692995914147476,
+    "bpb": 0.5691173086062473
+  }
+}
