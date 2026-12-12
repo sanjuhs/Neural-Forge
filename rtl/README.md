@@ -11,7 +11,7 @@
 
 Lane zero occupies the least significant bits. In W4 mode the upper 128 activation bits are ignored. W4 splits each nibble into two 2-bit selectors and computes `4 × (high − 2) + low`. Both modes share the reduction tree. Each engine keeps 16 independent signed 32-bit running sums. A synchronous reset flushes the valid pipeline. Assert `first_word` on the first word of a row, hold the precision constant for that slot and assert `last_word` on the final word. A single-word row asserts both. For short tails, zero-pad unused activation lanes. Keep the maximum absolute **partial** sum below 2³¹. At 1,024 columns the worst W4 bound is 268,435,456.
 
-The RTL stops at the integer sum. The host reference model uses floating-point activations. Matching an exported weight image on artificial integer vectors leaves activation quantization and its effect on language quality untested. Also outside this block are physical ROM and SRAM, banking and scheduling, scale application, sampling, normalization, attention and I/O.
+The RTL stops at the integer sum. The ordinary host reference uses floating-point activations. The integer evaluation below measures the separate effect of input quantization on language quality. Also outside this block are physical ROM and SRAM, banking and scheduling, scale application, sampling, normalization, attention and I/O.
 
 ## Verification and mapping
 
@@ -46,3 +46,23 @@ python rtl/image_check.py runs/trial runs/image-replay --all
 ```
 
 This reorders each packed matrix into 16-row slabs, feeds one deterministic int16 input vector per matrix and checks all raw signed sums against the PyTorch unpacker. Removing `--all` checks the first 16 rows of each matrix. W8 and unsupported model formats are excluded. The receipt records the image SHA-256 and verified row count. An initialization-only test with the default student exercised 10,528 rows over 252,423 clocks. These clocks count the arithmetic stimulus alone.
+
+### Replay activations from a language-model pass
+
+Use a trial containing its frozen paged sampler or substitute `selection.json` for the BOS-retaining policy. Omit `--selection` and use `--anchor` to measure the BOS-retaining model without copy or calibration.
+
+```sh
+python night_integer.py runs/trial --data data/night --selection runs/trial/paged.json \
+  --out runs/arithmetic.json --vectors runs/activations.pt
+python rtl/image_check.py runs/trial runs/trace-replay --all --vectors runs/activations.pt
+```
+
+The arithmetic comparison scores every development target with the same sampler and reports three variants.
+
+- **baseline** uses the normal packed weights and int8 KV cache.
+- **int16** converts every input to a learned projection, including the tied readout. One FP32 scale per vector is the peak absolute value divided by 32,767, with a unit scale for the zero vector. Codes round to nearest even. The reference widens both operands to signed int32 for the dot product, then applies the row and activation scales in FP32. W2 has an extra factor of ½.
+- **int16_fp16_sram** additionally rounds stored residuals, normalized inputs, rotated queries, attention scores, probabilities, attention outputs and ReLU outputs to binary16. RMS normalization, attention arithmetic, softmax and output rescaling still use floating point. KV storage stays int8 with binary16 scales.
+
+The trace selects the first development story long enough to reach the first context wrap. It captures that input position's real projection operands from the third variant. The RTL check compares raw sums with both the direct integer results and an independent packed-weight decode. It validates one position per replay. The full-corpus BPC scores come from software.
+
+The report charges serial conversion cycles on top of the standard estimate. It assumes two reads and one write per activation pair in existing scratch storage, two compute passes per vector, 32 clocks per reciprocal and one additional scaling cycle per row. A schedule that met its target without these costs can require another engine.
