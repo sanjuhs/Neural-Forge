@@ -71,6 +71,9 @@ def train(a):
     reference = a.family == 'teacher'
     if reference and (a.hard or a.teacher):
         raise ValueError('Teacher is a floating-point training reference')
+    if a.average and (a.family != 'mqa' or a.average < 1 or
+                      a.out.with_name(a.out.name+'avg').exists()):
+        raise ValueError('Averaging needs a positive horizon and a new sibling directory')
     if (not reference and not cost['memory_ok']) or cfg.vocab != meta['vocab']:
         raise ValueError((cfg, cost))
     a.out.mkdir(parents=True, exist_ok=False)
@@ -108,6 +111,8 @@ def train(a):
     write(a.out/'plan.json', json.dumps(plan, default=str, indent=2).encode())
     print(a.out, cfg, 'training-only teacher' if reference else cost, flush=True)
     best = float('inf')
+    averaged = None
+    samples = 0
     warm = min(300, max(1, a.steps//20))
     scored = torch.zeros((), dtype=torch.long, device=a.device)
     step_start = time.monotonic()
@@ -137,6 +142,16 @@ def train(a):
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
         opt.step()
+        if a.average and net.q == 1. and (i % 16 == 0 or i == a.steps):
+            # Smooth the latent float weights, then quantize once at export.
+            # Only sample hard-QAT steps. The ordinary checkpoint is untouched.
+            with torch.no_grad():
+                if averaged is None:
+                    averaged = [p.detach().clone() for p in net.parameters()]
+                else:
+                    torch._foreach_lerp_(averaged, list(net.parameters()), 1.-math.exp(-(i-last_average)/a.average))
+                samples += 1
+                last_average = i
         if i in (1, 50) or i%a.every==0 or i==a.steps:
             loss_value = loss.item()
             if not math.isfinite(loss_value):
@@ -162,6 +177,20 @@ def train(a):
             print(a.out.name,json.dumps(row),flush=True)
             with (a.out/'curve.jsonl').open('a') as f:
                 print(json.dumps(row),file=f)
+    if averaged is not None:
+        sibling = a.out.with_name(a.out.name+'avg')
+        sibling.mkdir(exist_ok=False)
+        with torch.no_grad():
+            for param, value in zip(net.parameters(), averaged, strict=True):
+                param.copy_(value)
+        avg_score = proxy(net,dev,a.device)
+        result = dict(plan, out=sibling, average_parent=a.out.name,
+                      average_samples=samples, average_stride=16)
+        write(sibling/'plan.json',json.dumps(result,default=str,indent=2).encode())
+        torch.save(net.state_dict(),sibling/'best.pt')
+        write(sibling/'model.bin',family.pack(net))
+        write(sibling/'best.json',json.dumps(dict(row,proxy_bpc=avg_score)).encode())
+        write(sibling/'done.json',json.dumps({'best_proxy_bpc':avg_score}).encode())
     write(a.out/'done.json',json.dumps({'best_proxy_bpc':best}).encode())
 
 
@@ -171,6 +200,7 @@ def parser():
     p.add_argument('--teacher',type=Path)
     p.add_argument('--alpha',type=float,default=.5)
     p.add_argument('--temperature',type=float,default=1.)
+    p.add_argument('--average',type=int,default=0,help="EMA horizon in updates, zero disables export")
     p.add_argument('--stories',action='store_true',help="Sample a single story per crop, masking missing history")
     p.add_argument('--config',default='{}')
     p.add_argument('--data',type=Path,default=Path('data'))

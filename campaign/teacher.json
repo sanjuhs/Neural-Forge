@@ -1,0 +1,15 @@
+{
+  "name": "B4",
+  "teacher": "Bteacher",
+  "config": {
+    "width": 384, "depth": 8, "ff": 1152, "heads": 8,
+    "kv_dim": 48, "context": 256
+  },
+  "train": ["--steps", "40000", "--every", "2000", "--seed", "113", "--lr", "0.0015"],
+  "candidates": ["B2", "B2s", "B30p", "B31p", "B32p", "B33p"],
+  "student": ["--steps", "10000", "--every", "1000", "--stories", "--hard",
+              "--average", "480", "--lr", "0.00022"],
+  "seeds": [311, 337],
+  "alpha": 0.5,
+  "temperature": 1.0
+}

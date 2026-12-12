@@ -45,3 +45,16 @@ python night_search.py campaign/B.json --root runs/search --data data/full --cal
 A bounded search uses independent short trials, filters candidates with the integer-activation schedule, records their trade-offs over BPC, whole banks, engines and cycles, and promotes the strongest viable branch. Each provided spec restarts its winner with a longer schedule. The wall limit only controls local training subprocesses. It cannot release cloud resources. An external provider deadline is necessary to bound cloud charges. `night_window.py` can also resize a trained window without changing any learned weights.
 
 The initial screen in `night_select.py` estimates float-reference cycles. The promotion and final gates charge additional activation conversion work through `night_integer.schedule`. Their engine counts can differ. The latter takes precedence for hardware conclusions.
+
+## Vocabulary and training interventions
+
+Run `night_data.py` with `--vocab 1024` or `--vocab 4096` in its own data directory, then run `night_expand.py` on the resulting prefix. The tokenizer fitting subset and original train and evaluation stories remain fixed. Run `night_search.py` with the matching Dmicro (1,024) or Amicro (4,096) spec and its own data and calibration paths. The models use different output heads and feedforward widths to pay for vocabulary storage. Matching token budgets across vocabularies does not match the number of original characters.
+
+The teacher experiment chooses the best eligible student in a predeclared pool and keeps starting weights, minibatch sampling and inference format fixed within each seed. The 10,525,056-parameter teacher trains without weight or cache quantization. It never enters a hardware ranking. For each of two seeds the control fits hard targets. Its paired student also learns the teacher's token distribution, with equal weighting. This changes training work and leaves inference unchanged. A second export exponentially averages the underlying float parameters at intervals of 16 hard training updates, then quantizes the final average. Compare each export to its own control.
+
+```sh
+python night_distill.py campaign/teacher.json --root runs/search \
+  --data data/full --calibration data/night --wall-seconds 8500
+```
+
+The parent must have its original `best.pt` training checkpoint in the search directory. A packed model alone cannot restore the training parameters. See the [frozen scorer](FINAL_EVAL.md) and [generation demo](GENERATE.md) for inference without a training checkpoint.

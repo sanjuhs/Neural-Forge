@@ -1,0 +1,81 @@
+{
+  "name": "Amicro",
+  "configs": {
+    "A40": {
+      "vocab": 4096,
+      "width": 192,
+      "depth": 6,
+      "heads": 8,
+      "context": 128,
+      "ff": 480,
+      "bits": 4,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "A41": {
+      "vocab": 4096,
+      "width": 224,
+      "depth": 5,
+      "heads": 12,
+      "context": 144,
+      "ff": 384,
+      "bits": 4,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "A42": {
+      "vocab": 4096,
+      "width": 192,
+      "depth": 6,
+      "heads": 8,
+      "context": 128,
+      "ff": 640,
+      "bits": 2,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "A43": {
+      "vocab": 4096,
+      "width": 192,
+      "depth": 6,
+      "heads": 8,
+      "context": 128,
+      "ff": 640,
+      "bits": 4,
+      "embed_bits": 2,
+      "attention_bits": 4,
+      "down_bits": 4
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002"
+  ],
+  "promote": 1,
+  "restart": true,
+  "continue": [
+    "--steps",
+    "55000",
+    "--every",
+    "2500",
+    "--lr",
+    "0.0018",
+    "--seed",
+    "91",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40",
+    "--average",
+    "1000"
+  ]
+}
