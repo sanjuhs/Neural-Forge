@@ -113,6 +113,13 @@ def candidate(record, table_row):
                 sha=study["fixed_sha256"], **metrics)
 
 
+def check_frozen_report(report, decision, split):
+    require(report['split_sha256'] == decision['holdout_sha256'][split],
+            f'Unexpected {split} corpus digest')
+    require(report['execution']['executable_sha256'] == decision['executable_sha256'],
+            f'Unexpected {split} decoder executable')
+
+
 def campaign(root, *, winner=None, canonical=None, fresh=None, spend=None):
     """Bind the optional post-freeze reports only after development ranking."""
     root = Path(root)
@@ -133,7 +140,7 @@ def campaign(root, *, winner=None, canonical=None, fresh=None, spend=None):
                   key=lambda x: (x["bpc"], x["id"]))
     require(winner is None or winner in fixed, "Choose a winner with an integer development study")
     require(spend is None or number(spend) and spend >= 0, "Expected a nonnegative USD spend")
-    final = {}
+    final, reports = {}, {}
     for split, path in (("canonical", canonical), ("fresh", fresh)):
         if path is None:
             continue
@@ -144,7 +151,37 @@ def campaign(root, *, winner=None, canonical=None, fresh=None, spend=None):
         require(all(report[k] == ref[k] for k in IDENTITY) and report["config"] == ref["config"],
                 f"Wrong fixed model or selection for {split}")
         final[split] = stats
+        reports[split] = report
+    chosen = {}
+    economy = None
+    if winner is not None and (root/'freeze.json').exists():
+        lock = json.loads((root/'freeze.json').read_text())
+        require(lock['ledger_sha256'] == hashlib.sha256(ledger).hexdigest()
+                and lock['primary']['id'] == winner, 'Decision differs from the frozen ranking')
+        for label in ('primary','economy'):
+            decision = lock.get(label)
+            if not decision:
+                continue
+            key = decision['id']
+            ref = fixed[key]['fixed']
+            require(all(decision[k]==ref[k] for k in IDENTITY),'Frozen asset identity mismatch')
+            picked = dict(engines=decision['engines'],cycles=decision['stress_cycles'],role=label)
+            if label == 'primary':
+                for split, report in reports.items():
+                    check_frozen_report(report, decision, split)
+            if label == 'economy':
+                economy = key
+                for split in final:
+                    path = root/'economy'/(split+'.json')
+                    require(path.exists(), f'Missing economy report for {split}')
+                    other = json.loads(path.read_text())
+                    require(all(other[k] == ref[k] for k in IDENTITY) and other['config'] == ref['config'],
+                            'Mismatched alternative model')
+                    check_frozen_report(other, decision, split)
+                    picked[split] = score(other, split)['bpc']
+            chosen[key] = picked
     return dict(rows=rows, winner=winner, final=final, spend=spend, records=len(records),
+                chosen=chosen, economy=economy,
                 trainings=sum(r["relation"] == "train" for r in records),
                 ledger=hashlib.sha256(ledger).hexdigest(),
                 clock=CLOCK, limit=CYCLES, romMax=ROM_MAX, ramMax=SRAM_MAX,
@@ -507,7 +544,7 @@ const cols=[
  ['engines','Engines'],['cycles','Cycles/token'],['tps','Tokens/s'],['context','Context'],
  ['width','Layers × width'],['vocab','Vocab'],['relation','Variant']
 ];
-let current=initial, other=null, xkey='ram', order='bpc', direction=1, view=[], frontier=[], activeRows=[];
+let current=initial, other=D.economy, xkey='ram', order='bpc', direction=1, view=[], frontier=[], activeRows=[];
 function cheaper(a){
  const rest=view.filter(r=>r.id!==a.id);
  return rest.find(r=>r.engines<a.engines) || rest.find(r=>r.ramBanks<a.ramBanks) ||
@@ -575,6 +612,7 @@ function drawDetails(r){
  <div class="sched header"><span>Engines</span><span>Cycles</span><span>Tokens/s</span><span>Margin</span></div>
  ${schedule}
  <p class="foot">Margin is the number of cycles left in the 400,000-cycle budget. Negative values fall below 100 tokens/s.</p></div>
+ ${D.chosen?.[r.id]?`<p class="foot"><b>Frozen ${D.chosen[r.id].role} design</b> · ${D.chosen[r.id].engines} engines and ${fmt(D.chosen[r.id].cycles)} clocks including extra pipeline and memory stalls.${D.chosen[r.id].fresh && D.chosen[r.id].canonical ? ' Held-out BPC '+f(D.chosen[r.id].canonical)+' canonical, '+f(D.chosen[r.id].fresh)+' fresh.':''}</p>`:''}
  <details id="more" ${open?'open':''}><summary>Architecture and evidence</summary>
  <p>${rel[r.relation]}${r.parent?' from '+r.parent:''} · Seed ${r.seed}. ${cfg.heads} query heads, shared key/value width ${cfg.kv_dim}, feed-forward width ${cfg.ff}.</p>
  <p>Bit widths for attention, up, down and embedding weights are ${r.bits.join(' / ')}. Key/value cache uses ${fmt(r.cache)} SRAM bytes.</p>
@@ -758,7 +796,7 @@ for(const b of document.querySelectorAll('[data-axis]')){
 }
 $('reset').onclick=()=>{
  $('branch').value='';$('engines').value='0';$('only').checked=false;$('near').checked=false;$('search').value='';
- current=initial;other=null;order='bpc';direction=1;xkey='ram';filtered();
+ current=initial;other=D.economy;order='bpc';direction=1;xkey='ram';filtered();
 };
 filtered();
 let frame;

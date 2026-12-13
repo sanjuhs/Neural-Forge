@@ -24,9 +24,23 @@ class ReportTests(unittest.TestCase):
         self.assertEqual({r["id"] for r in rows}, {r["id"] for r in self.records if r.get("fixed")})
         self.assertFalse(self.data["final"])
         self.assertTrue(all(r["stories"] == 192 for r in rows))
-        chosen = nr.campaign(nr.ROOT, winner="B2s")
+        lock = nr.ROOT / 'freeze.json'
+        winner = json.loads(lock.read_text())['primary']['id'] if lock.exists() else 'B2s'
+        chosen = nr.campaign(nr.ROOT, winner=winner)
         self.assertEqual(rows, chosen["rows"])
-        self.assertEqual(chosen["winner"], "B2s")
+        self.assertEqual(chosen["winner"], winner)
+        if lock.exists():
+            with self.assertRaisesRegex(ValueError, 'frozen ranking'):
+                nr.campaign(nr.ROOT, winner=next(r['id'] for r in rows if r['id'] != winner))
+
+    def test_holdout_identities(self):
+        decision = dict(holdout_sha256={'fresh': 'a'*64}, executable_sha256='b'*64)
+        report = dict(split_sha256='a'*64, execution={'executable_sha256': 'b'*64})
+        nr.check_frozen_report(report, decision, 'fresh')
+        with self.assertRaisesRegex(ValueError, 'corpus'):
+            nr.check_frozen_report(dict(report, split_sha256='c'*64), decision, 'fresh')
+        with self.assertRaisesRegex(ValueError, 'executable'):
+            nr.check_frozen_report(report, dict(decision, executable_sha256='c'*64), 'fresh')
 
     def test_cost_and_scores(self):
         fixed = json.loads(self.example.read_text())

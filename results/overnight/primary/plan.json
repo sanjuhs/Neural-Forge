@@ -1,0 +1,61 @@
+{
+  "family": "mqa",
+  "teacher": null,
+  "alpha": 0.5,
+  "temperature": 1.0,
+  "average": 600,
+  "stories": true,
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 144,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "data": "full",
+  "out": "D82",
+  "parent": "D80avg/best.pt",
+  "device": "cuda",
+  "steps": 25000,
+  "every": 1000,
+  "seed": 991,
+  "batch_tokens": 16384,
+  "burn": 0.25,
+  "ramp": 0.42,
+  "hard": true,
+  "lr": 9e-05,
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu128",
+  "data_hash": "723aa18148e11d416b331561b7b2ad3a0758800011c7ed358ffd6b69f3fe2c11",
+  "budget": {
+    "rom_bytes": 1170057,
+    "sram_bytes": 31552,
+    "cycles": null,
+    "rom_banks": 72,
+    "sram_banks": 8,
+    "macro_mm2": 5.624710554,
+    "memory_ok": true,
+    "cycles_ok": null
+  },
+  "memory": {
+    "rom_bytes": 1170057,
+    "sram_bytes": 31552,
+    "weight_bytes": 1125376,
+    "scale_bytes": 22656,
+    "norm_bytes": 4928,
+    "rotary_bytes": 4608,
+    "tokenizer_bytes": 12489,
+    "cache_bytes": 25920,
+    "scratch_bytes": 5632
+  },
+  "source": {
+    "night_model.py": "650de4c8e8e79c6f8c5a9d508599566210a67633d1b83a9a31f49e04cdeb65fc",
+    "night_train.py": "d2338897ae45a405301406f00d11964fa3b5c6fbe7ab6556e611c7c55ce1a721"
+  }
+}

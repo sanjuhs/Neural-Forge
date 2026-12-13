@@ -1,0 +1,54 @@
+{
+  "eligible": 156,
+  "primary": {
+    "id": "D82",
+    "dev_bpc": 0.5449216332826794,
+    "rom_banks": 72,
+    "sram_banks": 8,
+    "rom_bytes": 1171401,
+    "sram_bytes": 30976,
+    "engines": 3,
+    "scheduled_cycles": 385957,
+    "stress_cycles": 391318,
+    "outline_proxy_mm2": 6.104710554,
+    "fixed_sha256": "b175b83569d1f4fee4d43ea3e2fafe14476011057686b307abd6c989c76d0e46",
+    "image_sha256": "f65e3bbec014fa96b39b5aae4fec81c4ac1bb72a79c699812f661ba7bc0731fd",
+    "selection_sha256": "964973c585f33627a9b7644a520d977782b3386cb8dbe600f275612c5eab3181",
+    "decoder_sha256": "c03217256d53f2277ebc98c7dc79d3e46330e7a5342e106a0466b1ea03a4a524",
+    "executable_sha256": "9ba6f2e198a3ad15f2da234e07ca9604b5d35565992645860557166954522802",
+    "clips": 0,
+    "vocab": 2048,
+    "holdout_sha256": {
+      "canonical": "57f796e328a1ccd9f14daa5d68adde95ddceb5f5b8eeef713dedb6c5e71d2942",
+      "fresh": "decbf76229e5acae3bd7c8ba6da36278d7b7b6fdab4a8af6e50a44136760a8b0"
+    }
+  },
+  "economy": {
+    "id": "D82w108",
+    "dev_bpc": 0.5494378181174046,
+    "rom_banks": 72,
+    "sram_banks": 6,
+    "rom_bytes": 1170249,
+    "sram_bytes": 24496,
+    "engines": 3,
+    "scheduled_cycles": 352477,
+    "stress_cycles": 357298,
+    "outline_proxy_mm2": 5.866732916,
+    "fixed_sha256": "553ddd249ff9b42f0f4f0333f0f083faf1b7ac3bda1c7ae103bd85939e3cc104",
+    "image_sha256": "46ce469a75c6516305b765cf232228867d7b955a06c272a1b470c52a258db791",
+    "selection_sha256": "82f9aa3726fca387a377d3e0ca4e02d79e0265bf366db4185de51b395572bcfc",
+    "decoder_sha256": "c03217256d53f2277ebc98c7dc79d3e46330e7a5342e106a0466b1ea03a4a524",
+    "executable_sha256": "9ba6f2e198a3ad15f2da234e07ca9604b5d35565992645860557166954522802",
+    "clips": 0,
+    "vocab": 2048,
+    "holdout_sha256": {
+      "canonical": "57f796e328a1ccd9f14daa5d68adde95ddceb5f5b8eeef713dedb6c5e71d2942",
+      "fresh": "decbf76229e5acae3bd7c8ba6da36278d7b7b6fdab4a8af6e50a44136760a8b0"
+    }
+  },
+  "max_dev_gap": 0.005,
+  "engine_outline_mm2": 0.16,
+  "policy": "Rank by integer development BPC. Within the gap, minimize macro plus engine outlines. No reranking on test data.",
+  "ledger_sha256": "063015c7f83db40859b4762677faab1a77ea584e29e8c474c68d1ca4c1f13045",
+  "frozen_utc": "2026-12-13T02:49:39.839831+00:00"
+}

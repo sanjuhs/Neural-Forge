@@ -1,0 +1,43 @@
+{
+  "family": "mqa",
+  "teacher": null,
+  "alpha": 0.5,
+  "temperature": 1.0,
+  "average": 600,
+  "stories": true,
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 108,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "data": "full",
+  "out": "D82w108",
+  "parent": "D80avg/best.pt",
+  "device": "cuda",
+  "steps": 25000,
+  "every": 1000,
+  "seed": 991,
+  "batch_tokens": 16384,
+  "burn": 0.25,
+  "ramp": 0.42,
+  "hard": true,
+  "lr": 9e-05,
+  "device_name": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu128",
+  "data_hash": "723aa18148e11d416b331561b7b2ad3a0758800011c7ed358ffd6b69f3fe2c11",
+  "source": {
+    "night_model.py": "650de4c8e8e79c6f8c5a9d508599566210a67633d1b83a9a31f49e04cdeb65fc",
+    "night_train.py": "d2338897ae45a405301406f00d11964fa3b5c6fbe7ab6556e611c7c55ce1a721"
+  },
+  "trained_context": 144,
+  "resize_parent": "D82",
+  "original_sha256": "f65e3bbec014fa96b39b5aae4fec81c4ac1bb72a79c699812f661ba7bc0731fd"
+}
