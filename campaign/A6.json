@@ -1,0 +1,139 @@
+{
+  "name": "A6branch",
+  "cohort": {
+    "A40": 0.6052853785169439,
+    "A41": 0.6086437041594744,
+    "A42": 0.6145339588292513
+  },
+  "parent": "A40",
+  "mutations": {
+    "wide": {
+      "config": {
+        "vocab": 4096,
+        "width": 224,
+        "depth": 6,
+        "heads": 8,
+        "kv_dim": 16,
+        "ff": 320,
+        "context": 104,
+        "bits": 4,
+        "embed_bits": 4,
+        "attention_bits": 4,
+        "down_bits": 4
+      },
+      "engines": 2,
+      "rom_banks": 70,
+      "sram_banks": 8,
+      "cycles_four": 296220
+    },
+    "feedforward": {
+      "config": {
+        "vocab": 4096,
+        "width": 192,
+        "depth": 6,
+        "heads": 8,
+        "kv_dim": 16,
+        "ff": 960,
+        "context": 104,
+        "bits": 2,
+        "embed_bits": 4,
+        "attention_bits": 4,
+        "down_bits": 2
+      },
+      "engines": 2,
+      "rom_banks": 72,
+      "sram_banks": 8,
+      "cycles_four": 322336
+    },
+    "deep": {
+      "config": {
+        "vocab": 4096,
+        "width": 192,
+        "depth": 7,
+        "heads": 8,
+        "kv_dim": 16,
+        "ff": 384,
+        "context": 88,
+        "bits": 4,
+        "embed_bits": 4,
+        "attention_bits": 4,
+        "down_bits": 4
+      },
+      "engines": 2,
+      "rom_banks": 71,
+      "sram_banks": 8,
+      "cycles_four": 303086
+    }
+  },
+  "configs": {
+    "A60": {
+      "vocab": 4096,
+      "width": 224,
+      "depth": 6,
+      "heads": 8,
+      "kv_dim": 16,
+      "ff": 320,
+      "context": 104,
+      "bits": 4,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "A61": {
+      "vocab": 4096,
+      "width": 192,
+      "depth": 6,
+      "heads": 8,
+      "kv_dim": 16,
+      "ff": 960,
+      "context": 104,
+      "bits": 2,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "A62": {
+      "vocab": 4096,
+      "width": 192,
+      "depth": 7,
+      "heads": 8,
+      "kv_dim": 16,
+      "ff": 384,
+      "context": 88,
+      "bits": 4,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002",
+    "--stories"
+  ],
+  "restart": true,
+  "promote": 1,
+  "continue": [
+    "--steps",
+    "60000",
+    "--every",
+    "2500",
+    "--seed",
+    "91",
+    "--lr",
+    "0.0018",
+    "--stories",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40",
+    "--average",
+    "750"
+  ]
+}

@@ -64,3 +64,16 @@ The parent must have its original `best.pt` training checkpoint in the search di
 After the 60k-step phase, `night_refine.py` takes a completed training directory or a single-promotion `.result.json`. It resumes from the chosen training checkpoint with hard quantization, story-aligned batches and a separate moving-average export. Each is recalibrated on the reserved calibration stories. Run `night_score.py` and `night_select.py --mode paged` separately for any averaged checkpoint created by `night_search.py`.
 
 The Cstories and Dstories specs train from the beginning with one story per crop and screen designs near the stronger dense and mixed-precision branches. The B2c continuation in `campaign/teacher.json` controls for extra training in B2s. They share a starting checkpoint, update count, peak learning rate, seed and number of sampled positions. B2s masks unavailable history and padding, so the number of scored tokens differs. `night_effect.py BEFORE.json AFTER.json` computes a paired whole-story bootstrap of the change in integer BPC. Negative values favor the second model. Compare runs with the same original stories, trimming rules and ordering.
+
+## Model and hardware branching
+
+`night_branch.py` reads a completed short-run cohort, selects its lowest eligible paged development BPC, and changes a main dimension or the feed-forward quantization. Each proposed model also has its feed-forward width and context sized to fit both the training-time memory screen and the fixed-point schedule. The generator keeps new designs below 390,000 analytical clocks with four projection engines, supports an exclusion set for other active experiments, and writes a search specification for `night_search.py`. Its parent score uses the regular paged measurement because integer replay can finish later. Only integer replay can qualify a final MQA deployment.
+
+```sh
+python night_branch.py results/overnight/ledger.jsonl A4 A6 --steps 60000
+python night_branch.py results/overnight/ledger.jsonl D6 D7 --steps 60000 --exclude-spec campaign/Cstories.json
+```
+
+The [A6 search](campaign/A6.json) uses 4,096 entries and the [D7 search](campaign/D7.json) uses 2,048. The narrow D7 neighbor trades width for a larger feed-forward block. Duplicate screen configurations are skipped. All generated designs use an aligned crop per story and a longer restart with a moving-average export. The same optimization seed controls each screen. This heuristic samples a local neighborhood and cannot establish a global optimum.
+
+For a teacher-only comparison, `python night_reference.py runs/search/Bteacher --data data/full` reports all development targets under a rolling causal mask. The teacher does not participate in promotion. Trial B60 repeats B2's initialization, sampler and schedule with teacher guidance throughout and saves an additional moving-average checkpoint.

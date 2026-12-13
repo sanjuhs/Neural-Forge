@@ -53,6 +53,7 @@ def row(trial, fixed_dir):
             raise ValueError(f'Partial training trace for {name}')
         record['curve'] = curve
     if family == 'teacher':
+        record['reference'] = read(trial/'reference.json')
         return record
     if packed:
         record['paged'] = packed

@@ -1,0 +1,142 @@
+{
+  "name": "D7branch",
+  "cohort": {
+    "D60": 0.6216959394077473,
+    "D61": 0.614411030972968,
+    "D62": 0.6169556966533848,
+    "D63": 0.6122485499735596,
+    "D64": 0.6130431408916704,
+    "D65": 0.6247182181688035
+  },
+  "parent": "D63",
+  "mutations": {
+    "narrow": {
+      "config": {
+        "vocab": 2048,
+        "width": 192,
+        "depth": 5,
+        "heads": 12,
+        "kv_dim": 16,
+        "ff": 1152,
+        "context": 144,
+        "bits": 2,
+        "embed_bits": 4,
+        "attention_bits": 4,
+        "down_bits": 2
+      },
+      "engines": 2,
+      "rom_banks": 61,
+      "sram_banks": 8,
+      "cycles_four": 334982
+    },
+    "feedforward": {
+      "config": {
+        "vocab": 2048,
+        "width": 224,
+        "depth": 5,
+        "heads": 12,
+        "kv_dim": 16,
+        "ff": 576,
+        "context": 152,
+        "bits": 4,
+        "embed_bits": 4,
+        "attention_bits": 4,
+        "down_bits": 4
+      },
+      "engines": 3,
+      "rom_banks": 71,
+      "sram_banks": 8,
+      "cycles_four": 335818
+    },
+    "heads": {
+      "config": {
+        "vocab": 2048,
+        "width": 224,
+        "depth": 5,
+        "heads": 16,
+        "kv_dim": 16,
+        "ff": 1056,
+        "context": 128,
+        "bits": 2,
+        "embed_bits": 4,
+        "attention_bits": 4,
+        "down_bits": 2
+      },
+      "engines": 4,
+      "rom_banks": 72,
+      "sram_banks": 7,
+      "cycles_four": 386858
+    }
+  },
+  "configs": {
+    "D70": {
+      "vocab": 2048,
+      "width": 192,
+      "depth": 5,
+      "heads": 12,
+      "kv_dim": 16,
+      "ff": 1152,
+      "context": 144,
+      "bits": 2,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 2
+    },
+    "D71": {
+      "vocab": 2048,
+      "width": 224,
+      "depth": 5,
+      "heads": 12,
+      "kv_dim": 16,
+      "ff": 576,
+      "context": 152,
+      "bits": 4,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 4
+    },
+    "D72": {
+      "vocab": 2048,
+      "width": 224,
+      "depth": 5,
+      "heads": 16,
+      "kv_dim": 16,
+      "ff": 1056,
+      "context": 128,
+      "bits": 2,
+      "embed_bits": 4,
+      "attention_bits": 4,
+      "down_bits": 2
+    }
+  },
+  "screen": [
+    "--steps",
+    "10000",
+    "--every",
+    "1000",
+    "--seed",
+    "47",
+    "--lr",
+    "0.002",
+    "--stories"
+  ],
+  "restart": true,
+  "promote": 1,
+  "continue": [
+    "--steps",
+    "60000",
+    "--every",
+    "2500",
+    "--seed",
+    "91",
+    "--lr",
+    "0.0018",
+    "--stories",
+    "--burn",
+    "0.26",
+    "--ramp",
+    "0.40",
+    "--average",
+    "750"
+  ]
+}
