@@ -74,3 +74,5 @@ cmp runs/fixed/model.bin runs/fixed/readback.bin
 ```
 
 The exporter uses the [x32 slab layout](../ROM.md) for the packed integer matrices and replays each matrix word against actual bank files. Matrix storage comes first, followed by norms and local phases. The 32-byte descriptor moves here so the matrix read trace starts at word zero. The remaining logical sections follow unchanged. The manifest records offsets, hashes, word counts and the minimum bank issue interval. For B2 the 286,400 matrix words had a minimum same-bank interval of 24 clocks, exceeding the ten-clock requirement. This replay covers matrix ROM requests only. All other cycle costs are estimates. Verification reconstructs the original logical ROM byte for byte. Supply a previously trusted digest with `--manifest-sha256` to authenticate the manifest itself.
+
+For a faster CPU run, pass `--workers 2` to `fixed.study`. Each worker scores a contiguous group of complete stories from cold starts. Their integer probability numerators are joined in source order before the host computes losses. This parallelism only changes evaluation on the host. One chip still emits one stream.

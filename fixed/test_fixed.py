@@ -79,7 +79,11 @@ class Native(unittest.TestCase):
                 # Exercise suffix tickets, cache wrap and reuse of page zero.
                 ids = [0]+[v-1,18,64,18,64,77,18]*19+[13]
                 records = [dict(ids=ids),dict(ids=ids[:9])]
-                _,masses = execute(self.exe,self.root,rom,v,records,trace=True)
+                from fixed.study import execute_groups
+                diag,masses = execute(self.exe,self.root,rom,v,records,trace=True)
+                check,parallel = execute_groups(self.exe,self.root,rom,v,records,2)
+                np.testing.assert_array_equal(parallel,masses)
+                self.assertEqual(diag,check)
                 result = parity(cfg,rom,ids,self.root/"trace.bin",masses)
                 self.assertGreaterEqual(result["wraps"],32)
                 np.testing.assert_array_equal(masses[:8],masses[-8:])

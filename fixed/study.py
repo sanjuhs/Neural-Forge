@@ -157,6 +157,25 @@ def execute(exe, tmp, rom, vocab, records, *, trace=False):
     return diagnostics, masses
 
 
+def execute_groups(exe, tmp, rom, vocab, records, workers=1):
+    """Partition only at story boundaries. Merge in the original source order."""
+    from concurrent.futures import ThreadPoolExecutor
+    if not 1 <= workers <= 32 or not records:
+        raise ValueError("Need one to 32 workers and at least one story")
+    if workers == 1:
+        return execute(exe, tmp, rom, vocab, records)
+    def shard(chunk):
+        with tempfile.TemporaryDirectory(dir=tmp) as folder:
+            return execute(exe, Path(folder), rom, vocab, chunk)
+    size = (len(records)+workers-1)//workers
+    chunks = [records[i:i+size] for i in range(0,len(records),size)]
+    with ThreadPoolExecutor(workers) as pool:
+        batches = list(pool.map(shard, chunks))
+    counts = {stage:sum(d["clipped"][stage] for d,_ in batches) for stage in STAGES}
+    floors = sum(d["zero_mass_targets_floored"] for d,_ in batches)
+    return dict(clipped=counts, zero_mass_targets_floored=floors), np.concatenate([m for _,m in batches])
+
+
 def per_story(records, masses):
     """The host takes logs only after the integer probability path has returned."""
     loss = -np.log(masses.astype(np.float64)/DENOM.astype(np.float64))
@@ -174,7 +193,7 @@ def per_story(records, masses):
 
 
 def evaluate(trial, data, exe, workdir, *, split="dev", selection=None, frozen=None,
-             draws=10000, seed=731):
+             draws=10000, seed=731, workers=1):
     if split not in SPLITS or (split != "dev" and frozen is None):
         raise ValueError("For a held-out split, pass the ROM frozen at development time")
     if draws < 1 or seed < 0:
@@ -195,7 +214,7 @@ def evaluate(trial, data, exe, workdir, *, split="dev", selection=None, frozen=N
         check["example"] = "synthetic"
         records = load_split(data,split,meta)
         start = time.monotonic()
-        diag, masses = execute(exe,tmp,rom,cfg.vocab,records)
+        diag, masses = execute_groups(exe,tmp,rom,cfg.vocab,records,workers)
         elapsed = time.monotonic()-start
         if split == "dev":
             index = next(i for i,r in enumerate(records) if len(r["ids"]) > 2*cfg.context+1)
@@ -216,7 +235,7 @@ def evaluate(trial, data, exe, workdir, *, split="dev", selection=None, frozen=N
                   decoder_sha256=meta["sha256"]["decoder.bin"], split_sha256=meta["sha256"][split+".jsonl"],
                   source=source, decision=dict(cost=cost, copy=sel["selected"]["copy"],
                       temperature=sel["policy"]["temperature"], policy=sel["policy"]),
-                  execution=dict(executable_sha256=digest(exe), numpy_version=np.__version__,
+                  execution=dict(workers=workers, executable_sha256=digest(exe), numpy_version=np.__version__,
                       scoring_seconds=elapsed, total_seconds=time.monotonic()-started),
                   arithmetic="integer through all three probability numerators",
                   scale_fraction_bits=18-rom[30],
@@ -239,6 +258,7 @@ def main():
     p.add_argument("--rom", type=Path, help="New ROM output path on development")
     p.add_argument("--frozen", type=Path, help="Existing ROM to verify byte for byte")
     p.add_argument("--draws", type=int, default=10000)
+    p.add_argument("--workers",type=int,default=1)
     p.add_argument("--seed", type=int, default=731)
     a = p.parse_args()
     if a.split != "dev" and (a.frozen is None or a.rom is not None):
@@ -249,7 +269,7 @@ def main():
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
     report, rom = evaluate(a.trial,a.data,a.exe,a.out.parent,split=a.split,selection=a.selection,
-                           frozen=a.frozen,draws=a.draws,seed=a.seed)
+                           frozen=a.frozen,draws=a.draws,seed=a.seed,workers=a.workers)
     if a.rom:
         with a.rom.open("xb") as f:
             f.write(rom)
