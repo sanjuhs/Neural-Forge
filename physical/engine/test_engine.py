@@ -101,6 +101,31 @@ class EngineChecks(unittest.TestCase):
         self.assertEqual([len(v) for v in inputs.values()], [1, 1])
         self.assertNotEqual(inputs["broadcast_16"], inputs["row_major"])
 
+    def test_mixed_precision_finalist(self):
+        primary = HERE.parents[1] / "results/overnight/primary"
+        proof = json.loads((primary / "image_check.json").read_text())
+        guide = json.loads((HERE / "eco_guides.json").read_text())
+        reports = []
+        for schedule in ("row_major", "broadcast_16"):
+            report = json.loads((HERE / "traces" / f"d82_{schedule}.json").read_text())
+            self.assertEqual(report["schedule"], schedule)
+            self.assertEqual(report["fixed_sha256"], proof["trace"]["fixed_sha256"])
+            self.assertEqual(report["vectors_sha256"], proof["vectors_sha256"])
+            self.assertEqual(report["input_position"], 144)
+            self.assertEqual(report["grt_odb_sha256"], guide["sha256"]["grt.odb"])
+            self.assertEqual(report["placed_v_sha256"], guide["sha256"]["placed.v"])
+            self.assertEqual(report["gate_rows"], 16 * proof["trace"]["matrices"])
+            estimate = report["trace_estimate"]
+            self.assertEqual(estimate["annotated_pins"], guide["trace_estimate"]["annotated_pins"])
+            self.assertEqual((estimate["w2_words"], estimate["w4_words"]), (7040, 4608))
+            issued = estimate["w2_words"] + estimate["w4_words"]
+            self.assertEqual(report["gate_cycles"], issued + 7)
+            energy = estimate["total_w"] * 25000 * report["gate_cycles"] / issued
+            self.assertEqual(estimate["pj_per_issued_word_including_idle"], round(energy, 3))
+            reports.append(report)
+        self.assertEqual(reports[0]["word_result_sha256"], reports[1]["word_result_sha256"])
+        self.assertNotEqual(reports[0]["stimulus_sha256"], reports[1]["stimulus_sha256"])
+
     def test_input_only_waveforms_fail(self):
         with tempfile.TemporaryDirectory() as folder, chdir(folder):
             Path("routed.v").write_text(" cell g (.A(a), .B(b));\n")

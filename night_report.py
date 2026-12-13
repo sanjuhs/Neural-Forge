@@ -99,6 +99,13 @@ def candidate(record, table_row):
     bits = [cfg.get("attention_bits") or cfg["bits"], cfg["bits"],
             cfg.get("down_bits") or cfg["bits"], cfg["embed_bits"]]
     require(all(v in (2, 4) for v in bits), "Unexpected weight format")
+    # Recreate the fixed promotion allowance from matrix row counts, keeping
+    # this offline renderer independent of PyTorch and the training code.
+    width, depth, heads = cfg["width"], cfg["depth"], cfg["heads"]
+    output_rows = ((heads+2)*cfg["kv_dim"], width, cfg["ff"], width)
+    slabs = (cfg["vocab"]+31)//32 + depth*sum((n+31)//32 for n in output_rows)
+    extra = 9*slabs + (heads//4)*depth*(1+cfg["context"])
+    stressed = {k:n+extra for k,n in timings.items()} if heads%4==0 and cfg["kv_dim"]==16 else {}
     parent = table_row["parent"]
     require(not parent or re.fullmatch(r"[A-Za-z0-9_.-]+", parent), "Invalid parent label")
     require(record["relation"] in ("train", "average", "resize"), "Unknown trial relation")
@@ -109,7 +116,7 @@ def candidate(record, table_row):
                 seed=seed, shape=shape, bits=bits, rom=cost["rom_bytes"], ram=cost["sram_bytes"],
                 romBanks=cost["rom_banks"], ramBanks=cost["sram_banks"],
                 area=cost["macro_mm2"], cache=cost["sram"]["cache"], min=engines,
-                schedule=timings, plain=plain, copy=study["decision"]["copy"] is True,
+                schedule=timings, stressed=stressed, plain=plain, copy=study["decision"]["copy"] is True,
                 sha=study["fixed_sha256"], **metrics)
 
 
@@ -166,6 +173,10 @@ def campaign(root, *, winner=None, canonical=None, fresh=None, spend=None):
             ref = fixed[key]['fixed']
             require(all(decision[k]==ref[k] for k in IDENTITY),'Frozen asset identity mismatch')
             picked = dict(engines=decision['engines'],cycles=decision['stress_cycles'],role=label)
+            row = next(r for r in rows if r['id'] == key)
+            n = next((k for k,c in row['stressed'].items() if c<=CYCLES),None)
+            require(n==picked['engines'] and row['stressed'][n]==picked['cycles'],
+                    'Stall allowance differs from frozen choice')
             if label == 'primary':
                 for split, report in reports.items():
                     check_frozen_report(report, decision, split)
@@ -428,7 +439,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid #d9e0df;padding-to
  <section class="flex toolbox" id="explore" aria-label="Development filters">
   <input type="search" id="search" aria-label="Find trial by ID or parent" placeholder="Find a trial or parent">
   <label>Branch <select id="branch"><option value="">All</option></select></label>
-  <label>Engines <select id="engines"><option value="0">Min. passing</option></select></label>
+  <label>Schedule <select id="engines"><option value="-1">Stall test</option><option value="0">Nominal</option></select></label>
   <div class="flags flex">
    <label><input type="checkbox" id="only"> Frontier only</label>
    <label title="At most 0.01 BPC above the best overall integer development score"><input type="checkbox" id="near"> Within 0.01 of best</label>
@@ -488,7 +499,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid #d9e0df;padding-to
   <div><h3>Memory screen</h3>
    <p>Up to 72 ROM banks of 16 KiB and 8 SRAM banks of 4 KiB can occupy 5.65 mm² of macro outlines. ROM includes the decoder and sampler. SRAM includes cache, copy history and scratch space.</p></div>
   <div><h3>Speed assumptions</h3>
-   <p>Choose an engine count to apply that schedule across trials. Only schedules at or below 400,000 cycles per token pass. The estimates exclude boot, unplanned stalls, routing and power. Physical fit and clock speed remain unverified.</p></div>
+   <p>The stall test charges nine clocks per projection slab and one per head tile and tile position. Nominal schedules omit these allowances. All estimates exclude boot, unplanned stalls, routing and power. Physical fit and clock speed remain unverified.</p></div>
  </section>
  <footer id="provenance"></footer>
 </main>
@@ -509,7 +520,7 @@ const rel = {train:'Training',average:'Weight average',resize:'Cache resize'};
 const sumStats = [
  ['Best dev BPC',f(leader.bpc),leader.id],
  ['Integer trials',D.rows.length,`of ${D.records} records`],
- ['Goal gap',signed(leader.bpc-.40,4),'0.40 BPC goal']
+ [D.final.canonical?'Holdout gap':'Dev gap',signed((D.final.canonical?.bpc??leader.bpc)-.40,4),'0.40 BPC goal']
 ];
 $('stats').innerHTML = sumStats.map(([a,b,c])=>`<div class="stat"><div class="eyebrow">${a}</div><strong>${b}</strong><small>${c}</small></div>`).join('');
 if(D.spend!==null){
@@ -519,9 +530,11 @@ if(D.spend!==null){
 if(D.winner){
  const reports = ['canonical','fresh'].map(k=>{
   const s=D.final[k];
+  const alternative=D.chosen?.[D.economy]?.[k];
   const heading=k==='canonical'?'Canonical':'Fresh';
   return `<section><h3>${heading}</h3>${s?
-   `<div><b>${f(s.bpc)}</b>BPC</div><small>${fmt(s.stories)} stories · 95% CI ${fmt(s.ci[0],4)}–${fmt(s.ci[1],4)}</small>`:
+   `<div><b>${f(s.bpc)}</b>BPC</div><small>${fmt(s.stories)} stories · 95% CI ${fmt(s.ci[0],4)}–${fmt(s.ci[1],4)}</small>
+    ${alternative?`<div><small>${D.economy} · ${f(alternative)} BPC</small></div>`:''}`:
    '<small>No report supplied</small>'}</section>`;
  });
  $('final').innerHTML=`<section><div class="eyebrow">Held-out evaluation</div><h2>Frozen design · ${D.winner}</h2>
@@ -538,7 +551,7 @@ const axis = {
 const branches=[...new Set(D.rows.map(r=>r.branch))].sort();
 $('branch').innerHTML+=branches.map(k=>option(k,k,false)).join('');
 const engines=[...new Set(D.rows.flatMap(r=>Object.keys(r.schedule).map(Number)))].sort((a,b)=>a-b);
-$('engines').innerHTML+=engines.map(n=>option(n,n,false)).join('');
+$('engines').innerHTML+=engines.map(n=>option(n,n+' nominal',false)).join('');
 const cols=[
  ['id','Trial'],['bpc','BPC'],['bpb','BPB'],['ramBanks','SRAM'],['romBanks','ROM'],
  ['engines','Engines'],['cycles','Cycles/token'],['tps','Tokens/s'],['context','Context'],
@@ -557,9 +570,10 @@ function filtered(){
   if(branch&&r.branch!==branch)continue;
   if($('near').checked && r.bpc>leader.bpc+.01)continue;
   if(query&&![r.id,r.parent].some(s=>s.toLowerCase().includes(query)))continue;
-  const n=choose||r.min, c=r.schedule[n];
+  const schedule=choose===-1?r.stressed:r.schedule;
+  const n=choose===-1?engines.find(k=>schedule[k]<=D.limit):(choose||r.min), c=schedule[n];
   if(!c || c>D.limit)continue;
-  const t={...r,engines:n,cycles:c,tps:D.clock/c,context:r.shape.context,width:r.shape.width,vocab:r.shape.vocab};
+  const t={...r,schedule,engines:n,cycles:c,tps:D.clock/c,context:r.shape.context,width:r.shape.width,vocab:r.shape.vocab};
   t.x=axis[xkey].val(t);
   activeRows.push(t);
  }
@@ -570,7 +584,7 @@ function filtered(){
  if(!view.some(r=>r.id===current))current=view[0]?.id;
  const a=view.find(r=>r.id===current);
  if(!view.some(r=>r.id===other)||other===current)other=a?cheaper(a)?.id:null;
- $('scope').textContent=`${view.length} of ${D.rows.length} integer trials · ${choose?choose+' fixed engine'+(choose===1?'':'s'):'Fewest passing engines'} · Lower left is better`;
+ $('scope').textContent=`${view.length} of ${D.rows.length} integer trials · ${choose===-1?'With stalls':choose?choose+' nominal engine'+(choose===1?'':'s'):'Nominal minimum'} · Lower left is better`;
  $('shown').textContent=`${view.length} shown`;
  $('compare').hidden=view.length<2;
  $('tip').hidden=true;
@@ -795,7 +809,7 @@ for(const b of document.querySelectorAll('[data-axis]')){
  b.onclick=()=>{xkey=b.dataset.axis;filtered()};
 }
 $('reset').onclick=()=>{
- $('branch').value='';$('engines').value='0';$('only').checked=false;$('near').checked=false;$('search').value='';
+ $('branch').value='';$('engines').value='-1';$('only').checked=false;$('near').checked=false;$('search').value='';
  current=initial;other=D.economy;order='bpc';direction=1;xkey='ram';filtered();
 };
 filtered();

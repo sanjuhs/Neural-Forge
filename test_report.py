@@ -65,6 +65,18 @@ class ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pass flag"):
             nr.schedules(cost)
 
+    def test_stall_schedule_matches_independent_selection(self):
+        from night_freeze import make_choice
+        scored = {row["id"]: row for row in self.data["rows"]}
+        for record in self.records:
+            choice = make_choice(record)
+            if choice is None:
+                continue
+            schedule = scored[choice["id"]]["stressed"]
+            engines = min(n for n,c in schedule.items() if c <= nr.CYCLES)
+            self.assertEqual(engines, choice["engines"])
+            self.assertEqual(schedule[engines], choice["stress_cycles"])
+
     def test_evidence_required(self):
         with self.assertRaisesRegex(ValueError, "CSV and ledger"):
             nr.candidate(self.b2s, dict(self.csv_row, fixed_bpc=self.csv_row["dev_bpc"]))

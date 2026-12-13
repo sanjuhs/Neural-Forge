@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">D82 integer inference and its smaller-cache variant</title>
+  <desc id="desc">A shared four-bit token table feeds five blocks with multi-query attention and two-bit feed-forward weights. Shortening the attention window from 144 to 108 tokens saves two SRAM banks. Both models have 72 ROM banks. The three-engine schedule is an estimate.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#08796f"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#142e34;font-size:18px} .k{font-size:15px;font-weight:bold;letter-spacing:1.6px;fill:#137367}
+      .h{font-size:23px;font-weight:bold}.small{font-size:16px;fill:#475e66}.w{fill:#fafdfc}.num{font-weight:bold;font-size:20px}
+      .box{fill:white;stroke:#c9dad8;stroke-width:1.5}.a{fill:none;stroke:#08796f;stroke-width:2.4;marker-end:url(#tip)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="18" fill="#f3f7f6"/>
+  <path d="M0 18Q0 0 18 0H1182Q1200 0 1200 18V83H0Z" fill="#162f36"/>
+  <text x="34" y="53" class="w" style="font-size:31px;font-weight:bold">D82  /  One token through the decoder</text>
+  <text x="1164" y="49" text-anchor="end" class="w">Neural Forge   ·   SKY130 design study</text>
+  <rect x="292" y="106" width="609" height="203" rx="13" fill="#d9eee9"/>
+  <text x="315" y="135" class="k">REPEAT FOR FIVE LAYERS</text>
+  <text x="879" y="135" text-anchor="end" class="small">224 residual channels</text>
+  <rect x="32" y="154" width="223" height="127" rx="10" class="box"/>
+  <text x="51" y="185" class="h">Token input</text>
+  <text x="51" y="215">2,048 BPE entries</text>
+  <text x="51" y="247" class="small">Shared 4-bit table</text>
+  <path d="M255 218H312" class="a"/>
+  <rect x="315" y="154" width="262" height="127" rx="10" class="box"/>
+  <text x="332" y="185" class="h">4-bit attention</text>
+  <text x="332" y="215">12 queries share K, V</text>
+  <text x="332" y="242" class="small">RMSNorm · rotary phases</text>
+  <text x="332" y="264" class="small">16 channels per head</text>
+  <path d="M577 218H613" class="a"/>
+  <rect x="616" y="154" width="262" height="127" rx="10" class="box"/>
+  <text x="634" y="185" class="h">2-bit feed-forward</text>
+  <text x="634" y="215">224 → 1,184 → 224</text>
+  <text x="634" y="242" class="small">RMSNorm · ReLU</text>
+  <text x="634" y="264" class="small">Four levels per weight</text>
+  <path d="M878 218H937" class="a"/>
+  <rect x="940" y="154" width="228" height="127" rx="10" class="box"/>
+  <text x="959" y="185" class="h">Token output</text>
+  <text x="959" y="215">Tied readout</text>
+  <text x="959" y="242" class="small">Integer probabilities</text>
+  <text x="959" y="264" class="small">Suffix copy · sample</text>
+  <path d="M1054 281V330H143V285" class="a"/>
+  <rect x="466" y="314" width="266" height="29" fill="#f3f7f6"/>
+  <text x="599" y="336" text-anchor="middle" class="k">NEXT TOKEN OR STOP</text>
+  <rect x="32" y="364" width="548" height="252" rx="12" class="box"/>
+  <text x="55" y="395" class="k">D82  /  ROM ALLOCATION</text>
+  <text x="55" y="432" class="h">1,171,401 of 1,179,648 bytes</text>
+  <rect x="55" y="453" width="501" height="26" fill="#dce6e7"/>
+  <rect x="55" y="453" width="281.6" height="26" fill="#08796f"/>
+  <rect x="336.6" y="453" width="98.9" height="26" fill="#3765af"/>
+  <rect x="435.5" y="453" width="97.4" height="26" fill="#ce942e"/>
+  <rect x="532.9" y="453" width="19.6" height="26" fill="#647983"/>
+  <rect x="55" y="500" width="13" height="13" rx="2" fill="#08796f"/>
+  <text x="80" y="512">Feed-forward matrices</text><text x="555" y="512" text-anchor="end">663,040 B</text>
+  <rect x="55" y="527" width="13" height="13" rx="2" fill="#3765af"/>
+  <text x="80" y="539">Attention matrices</text><text x="555" y="539" text-anchor="end">232,960 B</text>
+  <rect x="55" y="554" width="13" height="13" rx="2" fill="#ce942e"/>
+  <text x="80" y="566">Tied token table</text><text x="555" y="566" text-anchor="end">229,376 B</text>
+  <rect x="55" y="581" width="13" height="13" rx="2" fill="#647983"/>
+  <text x="80" y="593">Scales, constants and decoder</text><text x="555" y="593" text-anchor="end">46,025 B</text>
+  <rect x="604" y="364" width="564" height="252" rx="12" class="box"/>
+  <text x="628" y="395" class="k">SRAM  /  SAME LEARNED WEIGHTS</text>
+  <text x="628" y="432" class="h">A shorter cache frees two banks</text>
+  <text x="628" y="466" class="num">144 tokens</text>
+  <text x="1142" y="466" text-anchor="end">30,976 B · 8 banks</text>
+  <rect x="628" y="480" width="514" height="17" fill="#dce6e7"/>
+  <rect x="628" y="480" width="406.6" height="17" fill="#08796f"/>
+  <rect x="1034.6" y="480" width="79.3" height="17" fill="#647983"/>
+  <text x="628" y="530" class="num">108 tokens</text>
+  <text x="1142" y="530" text-anchor="end">24,496 B · 6 banks</text>
+  <rect x="628" y="544" width="385.5" height="17" fill="#dce6e7"/>
+  <rect x="628" y="544" width="304.9" height="17" fill="#08796f"/>
+  <rect x="932.9" y="544" width="79.3" height="17" fill="#647983"/>
+  <rect x="628" y="581" width="13" height="13" rx="2" fill="#08796f"/>
+  <text x="651" y="593" class="small">Key/value cache</text>
+  <rect x="803" y="581" width="13" height="13" rx="2" fill="#647983"/>
+  <text x="826" y="593" class="small">Workspace + tables</text>
+  <rect x="1010" y="581" width="13" height="13" rx="2" fill="#dce6e7"/>
+  <text x="1033" y="593" class="small">Unused</text>
+</svg>

@@ -76,7 +76,30 @@ Across the entire trace, input activation bit changes fell from 513,650 to 32,24
 
 These estimates cover one isolated engine at one input position with nominal guide RC. They deliberately sample the same number of rows per matrix, so they overweight narrow matrices. Address generation, memory reads and any effect on the other engines are outside the simulation. A complete-system energy claim would need those costs and representative token traces.
 
-### Reproduce the schedule comparison
+### Mixed precision on the frozen D82 model
+
+The same experiment on [D82](../../results/overnight/primary/) uses the repaired engine and the first cache overwrite at position 144. Each schedule consumes 7,040 two-bit words and 4,608 four-bit words. Both passed the same 336 row results in 11,655 clocks. The sorted digest of the input and result pairs matches. The table reports estimates at 1.8 V, 25 °C and 40 MHz.
+
+| Estimate or counter | [Row-major](traces/d82_row_major.json) | [16-row broadcast](traces/d82_broadcast_16.json) |
+|---|---:|---:|
+| Activation input bit changes | 517,680 | 32,910 |
+| Weight input bit changes | 185,024 | 182,524 |
+| Control input bit changes | 1,987 | 21,937 |
+| Estimated engine power | 6.698 mW | 6.187 mW |
+| Estimated pJ per issued word, including idle | 167.554 | 154.771 |
+
+The **7.63% reduction** applies to the sampled engine trace only. Keep the 16-row issue order for integration and repeat the measurement with a memory controller, extracted interconnect and multiple token positions. The two formats and matrix shapes have different shares of total work. An equal number of rows per matrix cannot estimate full-model energy.
+
+To replicate this pair after [creating the D82 trace](../../results/overnight/REPRODUCE.md#check-the-bank-images-and-rtl), use the ECO build from above and two new output directories.
+
+```sh
+python3 physical/engine/model_trace.py runs/engine-eco results/overnight/primary \
+  runs/replay/primary/trace.pt runs/d82-broadcast
+python3 physical/engine/model_trace.py runs/engine-eco results/overnight/primary \
+  runs/replay/primary/trace.pt runs/d82-rows --row-major
+```
+
+### Reproduce the B2s schedule comparison
 
 Generate `runs/B2s.pt` with [the fixed-point trace instructions](../../fixed/VECTORS.md). Use `results/overnight/B2s` as the trial and its `fixed.bin` as the ROM. Run both orders in fresh directories with PyTorch available.
 

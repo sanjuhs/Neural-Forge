@@ -4,7 +4,7 @@ import torch
 from fixed.cost import schedule
 from night_model import Config, Student
 from night_reference import dense
-from night_effect import paired
+from night_effect import paired, by_window
 from night_branch import branch, shape
 
 
@@ -47,3 +47,15 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(estimate['delta_ci95'],[0.,0.])
         with self.assertRaises(ValueError):
             paired(r,dict(r,per_story=r['per_story'][::-1]))
+
+    def test_window_cutoffs(self):
+        rows = [dict(targets=n, chars=2, bytes=2, plain_nats=3., selected_nats=4.)
+                for n in (108, 109, 144, 145, 288, 289)]
+        base = dict(config=dict(context=144), split_sha256="fixed", per_story=rows)
+        alt = dict(base, config=dict(context=108), per_story=[dict(r, selected_nats=5.) for r in rows])
+        groups = by_window(base, alt)
+        self.assertEqual([g["stories"] for g in groups], [1, 2, 2, 1])
+        self.assertEqual(groups[0]["plain_delta_bpc"], 0.)
+        self.assertAlmostEqual(groups[1]["selected_delta_bpc"], .721347520444)
+        with self.assertRaises(ValueError):
+            by_window(base, dict(alt, split_sha256="changed"))
