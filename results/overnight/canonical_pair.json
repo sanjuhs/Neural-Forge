@@ -1,0 +1,58 @@
+{
+  "split": "canonical",
+  "stories": 5000,
+  "seed": 731,
+  "draws": 10000,
+  "before_sha256": "b175b83569d1f4fee4d43ea3e2fafe14476011057686b307abd6c989c76d0e46",
+  "after_sha256": "553ddd249ff9b42f0f4f0333f0f083faf1b7ac3bda1c7ae103bd85939e3cc104",
+  "before_bpc": 0.5618792193143715,
+  "after_bpc": 0.5659890236569077,
+  "delta_bpc": 0.004109804342536432,
+  "delta_ci95": [
+    0.0038995915822283007,
+    0.0043220397004118125
+  ],
+  "stories_improved": 1437,
+  "length_groups": [
+    {
+      "first_target_count": 1,
+      "last_target_count": 108,
+      "stories": 18,
+      "chars": 6770,
+      "plain_delta_bits": 0.0,
+      "selected_delta_bits": 0.06735450511005324,
+      "plain_delta_bpc": 0.0,
+      "selected_delta_bpc": 9.948966781396343e-06
+    },
+    {
+      "first_target_count": 109,
+      "last_target_count": 144,
+      "stories": 404,
+      "chars": 202600,
+      "plain_delta_bits": 446.20550890980513,
+      "selected_delta_bits": 405.664284927446,
+      "plain_delta_bpc": 0.002202396391460045,
+      "selected_delta_bpc": 0.002002291633402991
+    },
+    {
+      "first_target_count": 145,
+      "last_target_count": 288,
+      "stories": 4052,
+      "chars": 2964933,
+      "plain_delta_bits": 13736.798091563962,
+      "selected_delta_bits": 12802.765351168571,
+      "plain_delta_bpc": 0.004633088873024774,
+      "selected_delta_bpc": 0.004318062280384944
+    },
+    {
+      "first_target_count": 289,
+      "last_target_count": null,
+      "stories": 526,
+      "chars": 776241,
+      "plain_delta_bits": 3430.8752094311176,
+      "selected_delta_bits": 3027.4658959801163,
+      "plain_delta_bpc": 0.004419858277817221,
+      "selected_delta_bpc": 0.003900162315543905
+    }
+  ]
+}
