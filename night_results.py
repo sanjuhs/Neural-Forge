@@ -34,6 +34,8 @@ def row(trial, fixed_dir):
         return
     name = trial.name
     resize = 'resize_parent' in plan
+    if resize and plan.get("trained_context") == plan["config"]["context"]:
+        return  # Rebuilding the same context duplicates the parent image.
     if not resize and not (trial/'done.json').is_file():
         return
     family = plan.get('family','mqa')
