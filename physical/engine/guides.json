@@ -1,0 +1,90 @@
+{
+  "scope": "One SKY130 HD projection block. Global guides and nominal RC estimates only.",
+  "openroad": "v2.0-17598-ga008522d8",
+  "orfs_commit": "26f18dd9805d73d3cf9a69052d34e8f5e834a467",
+  "sha256": {
+    "mapped.v": "a3b6f0e26de341a1e52216184567a598b7eacea973161f0bb78a5622177493fc",
+    "cells.v": "5064a89685304349c03942838acb0cb946770a8e742d10750000072a1af626f4",
+    "constraints.tcl": "e712bc6a5f8716dc23d7c81ac82a325c5c97681446fb49d9c4feafae028a31d2",
+    "vectors.txt": "8b4b834d0f9763467155cf068dd861b3ccae3e86c1fbfe26e58d9e7b0f606a61",
+    "before.odb": "ca3ef1c182346f3cafd9ff22e5a4a684cb0f583fd39dc127f23ffddf40dabace",
+    "grt.odb": "d5d7ae4789d11fe4b81e0101a4b46c939fc4cf5a7184d7551a1175e4a449e04d",
+    "placed.def": "9f64c5557b5b43e9adf372ac4c1775cb6a27a6bd32fe35011c2a74fae29fffc9",
+    "placed.v": "ccafeca1461305c9845705639a3974301b659279997ecff3b7d540813144cdd3",
+    "projection.lef": "88dc57ecd7efb6dd6b028884b118c14926905ec1c51f94e7707d22d98d6d1ee2",
+    "repaired.guide": "518f7f573f9807d23d8ad16476ec682a0eed2f749f4f45e00dc102a761e6da65"
+  },
+  "physical": {
+    "width_um": 400,
+    "height_um": 400,
+    "block_area_mm2": 0.16,
+    "signal_pins_including_clock": 336,
+    "supply_pins": 2,
+    "rows": 137,
+    "row_area_um2": 139874.1504,
+    "tap_count": 1876,
+    "filler_count": 10332,
+    "cells_excluding_taps_and_fillers": 7661,
+    "occupied_um2_including_taps_excluding_fillers": 83904.2208,
+    "row_utilization_excluding_fillers": 0.599855
+  },
+  "clock_sinks": 1236,
+  "clock_buffers": 135,
+  "global_route_before_antenna_repair": {
+    "nets": 7817,
+    "resource": 115190,
+    "demand": 36050,
+    "overflow": 0,
+    "estimated_wirelength_um": 376326
+  },
+  "guide_antenna_check": {
+    "jumpers": 93,
+    "diodes": 32,
+    "nets": 0,
+    "pins": 0
+  },
+  "supply_connectivity_checked": true,
+  "detailed_route_complete": false,
+  "timing": {
+    "period_ns": 25,
+    "io_delay_ns": 2,
+    "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+    "setup_slack_ns": 16.1632,
+    "hold_slack_ns": 0.2771,
+    "input_hold_with_zero_min_arrival_ns": -0.8351,
+    "zero_min_input_startpoint": "w4",
+    "unannotated_unconnected_clock_load_outputs": 110,
+    "electrical_violations_reported": 0,
+    "violations_by_check": {},
+    "warning_counts": {}
+  },
+  "gate_cycles": 7519,
+  "gate_rows": 802,
+  "trace_estimate": {
+    "scope": "Estimated TT power from zero-delay synthetic gate activity at 40 MHz",
+    "annotated_pins": 27072,
+    "w2_words": 2456,
+    "w4_words": 4556,
+    "reset_or_idle_cycles": 507,
+    "internal_w": 0.004481739,
+    "switching_w": 0.00261343,
+    "leakage_w": 2.949084e-08,
+    "total_w": 0.007095199,
+    "pj_per_clock": 177.38,
+    "pj_per_issued_word_including_idle": 190.205
+  },
+  "top_geometry": {
+    "scope": "Geometry only, pinless memories and no inter-block nets",
+    "rom": 72,
+    "sram": 8,
+    "projection_blocks": 4,
+    "instance_bounds_verified": 84,
+    "projection_pins_per_copy": 338,
+    "on_track_signal_pins_per_copy": {
+      "met2": 112,
+      "met3": 224
+    },
+    "available_rows_mm2": 2.3667173696,
+    "cell_capacity_at_50pct_mm2": 1.1833586848
+  }
+}

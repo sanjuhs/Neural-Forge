@@ -1,0 +1,35 @@
+{
+  "schedule": "broadcast_16",
+  "word_result_sha256": "dec7a762cf1dda752ce9a87b4c73591c50ae2fa320e478b57cb68777b0ff9015",
+  "bus_bit_flips": {
+    "flags": 21193,
+    "packed_weights": 174906,
+    "activations": 32240
+  },
+  "scope": "First 16 rows per matrix at one input position. Nominal guide RC and isolated engine.",
+  "model_sha256": "da57a236d2f465759c5131fba7944d44cad806222c62d0f2cde62a8f0a258d24",
+  "fixed_sha256": "29ac55435da1f4b73bde0db90182bbea12f309ad49749ada5cdbcc70f08adb78",
+  "vectors_sha256": "fa5e8b9bfaaec4abeed6205ed3dad7cffd26919f05d07288b2d2957d5836b208",
+  "stimulus_sha256": "d6d007ab28a19032def071791c5ddf0532a027fb63e7b8f008cf442b414bd876",
+  "placed_v_sha256": "ad3147a107ccf4bff20fac64a227f80fb99bd7f34e7b2183d57f51b0d47b84f4",
+  "grt_odb_sha256": "2e99151aa1fcc00c05349bd7a69cd9262b82c14f9c2d5198c5c69bd7535fbe39",
+  "dev_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+  "dev_index": 0,
+  "input_position": 176,
+  "matrices": 17,
+  "gate_cycles": 11271,
+  "gate_rows": 272,
+  "trace_estimate": {
+    "scope": "Estimated TT power from zero-delay fixed-model gate activity at 40 MHz",
+    "annotated_pins": 28558,
+    "w2_words": 0,
+    "w4_words": 11264,
+    "reset_or_idle_cycles": 7,
+    "internal_w": 0.004192025,
+    "switching_w": 0.002109173,
+    "leakage_w": 3.397478e-08,
+    "total_w": 0.006301233,
+    "pj_per_clock": 157.531,
+    "pj_per_issued_word_including_idle": 157.629
+  }
+}

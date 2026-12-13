@@ -1,0 +1,28 @@
+{
+  "scope": "Only the original antenna-repaired baseline, interrupted during detailed routing",
+  "grt_odb_sha256": "d5d7ae4789d11fe4b81e0101a4b46c939fc4cf5a7184d7551a1175e4a449e04d",
+  "log_sha256": "5cc9e2141780de7b28e2abe0465f3c3a96d4d15c850afccc4e7d612a198d018b",
+  "status": "Interrupted before convergence",
+  "completed_pass_counts": [
+    11799,
+    8537,
+    8436,
+    2983,
+    1322,
+    653,
+    463,
+    303
+  ],
+  "last_complete_pass": {
+    "Metal Spacing": {
+      "met1": 73,
+      "met2": 19
+    },
+    "Short": {
+      "met1": 187,
+      "met2": 24
+    }
+  },
+  "wire_database_saved": false,
+  "signoff": false
+}

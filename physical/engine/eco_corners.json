@@ -1,0 +1,58 @@
+{
+  "scope": "Cell library sweep with nominal global-route RC estimates",
+  "placed_def_sha256": "eb9d7cc62d9b2a566150c37f7263b996090f37e9bdd6c4d9aca363ccd084a2d1",
+  "cell_corners": {
+    "tt_025C_1v80": {
+      "lib_sha256": "e064286ab5bbfe7bd6de13c4271205ee43305e56169387324da1c1e09f2fedde",
+      "setup_slack_ns": 13.8422,
+      "hold_slack_ns": 0.2771,
+      "input_hold_with_zero_min_arrival_ns": 0.1421,
+      "zero_min_input_startpoint": "activations[160]",
+      "unannotated_unconnected_clock_load_outputs": 110,
+      "electrical_violations_reported": 0,
+      "violations_by_check": {},
+      "warning_counts": {
+        "STA-1173": 1
+      }
+    },
+    "ss_100C_1v60": {
+      "lib_sha256": "5cf7ead9fe9eac51ce20618831f837e1904dbdb6f122d8f5805fa23275534eb2",
+      "setup_slack_ns": 5.6519,
+      "hold_slack_ns": 0.6161,
+      "input_hold_with_zero_min_arrival_ns": 0.4659,
+      "zero_min_input_startpoint": "activations[160]",
+      "unannotated_unconnected_clock_load_outputs": 110,
+      "electrical_violations_reported": 0,
+      "violations_by_check": {},
+      "warning_counts": {
+        "STA-1173": 1
+      }
+    },
+    "ff_n40C_1v76": {
+      "lib_sha256": "695849c677149c576a083dd0d8e0d4e541d3a3efcc7b511bb8f94c462dbb15ad",
+      "setup_slack_ns": 15.6094,
+      "hold_slack_ns": 0.1907,
+      "input_hold_with_zero_min_arrival_ns": 0.0327,
+      "zero_min_input_startpoint": "activations[157]",
+      "unannotated_unconnected_clock_load_outputs": 110,
+      "electrical_violations_reported": 0,
+      "violations_by_check": {},
+      "warning_counts": {
+        "STA-1173": 1
+      }
+    },
+    "ff_100C_1v95": {
+      "lib_sha256": "572ea1f10740515cd72ecb54bb97a38f92ab0a22cb831911faeb645c9da5fdb7",
+      "setup_slack_ns": 16.9496,
+      "hold_slack_ns": 0.1588,
+      "input_hold_with_zero_min_arrival_ns": 0.0148,
+      "zero_min_input_startpoint": "activations[157]",
+      "unannotated_unconnected_clock_load_outputs": 110,
+      "electrical_violations_reported": 0,
+      "violations_by_check": {},
+      "warning_counts": {
+        "STA-1173": 1
+      }
+    }
+  }
+}
