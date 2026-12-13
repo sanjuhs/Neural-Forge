@@ -74,6 +74,17 @@ python night_branch.py results/overnight/ledger.jsonl A4 A6 --steps 60000
 python night_branch.py results/overnight/ledger.jsonl D6 D7 --steps 60000 --exclude-spec campaign/Cstories.json
 ```
 
-The [A6 search](campaign/A6.json) uses 4,096 entries and the [D7 search](campaign/D7.json) uses 2,048. The narrow D7 neighbor trades width for a larger feed-forward block. Duplicate screen configurations are skipped. All generated designs use an aligned crop per story and a longer restart with a moving-average export. The same optimization seed controls each screen. This heuristic samples a local neighborhood and cannot establish a global optimum.
+The [A6 search](campaign/A6.json) uses 4,096 entries and the [D7 search](campaign/D7.json) uses 2,048. The narrow D7 neighbor reduces model width while keeping more than 1,100 feed-forward channels. Duplicate screen configurations are skipped. All generated designs use an aligned crop per story and a longer restart with a moving-average export. The same optimization seed controls each screen. This heuristic samples a local neighborhood and cannot establish a global optimum.
 
 For a teacher-only comparison, `python night_reference.py runs/search/Bteacher --data data/full` reports all development targets under a rolling causal mask. The teacher does not participate in promotion. Trial B60 repeats B2's initialization, sampler and schedule with teacher guidance throughout and saves an additional moving-average checkpoint.
+
+## Final decision rule
+
+The search considers both quality and hardware cost. Before either holdout, run `python night_freeze.py results/overnight/ledger.jsonl` once the completed integer replays have been recorded.
+
+1. Require a complete integer deployment with both parity checks, no zero-mass target floors and a passing memory screen. Require some engine count to meet 400,000 clocks even in the [stall sensitivity case](rtl/helpers/README.md). That case adds nine clocks per 32-row projection slab, one per four-head tile and one per tile position. Use the smallest passing engine count for each candidate.
+2. Freeze the lowest measured integer development BPC as the primary result.
+3. Also freeze an economy alternative if a smaller outline is available within 0.005 development BPC. Minimize ROM and SRAM outlines plus 0.160 mm² per engine, breaking ties by BPC. This is a floorplan proxy for resource use, not a financial or energy estimate. It excludes shared helpers, control, halos and wiring.
+4. Save both ROM hashes, evaluation policy hashes and executable hashes. Evaluate these decisions on the 5,000- and 1,000-story splits without further tuning or reranking.
+
+All BPC results are model cross-entropies on text. They exclude the cost of transmitting the model, framing and compression-coder overhead. Generative quality also depends on properties that a likelihood score cannot measure.
