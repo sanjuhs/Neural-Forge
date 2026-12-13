@@ -47,12 +47,14 @@ def parse(rom):
     return cfg, chunks, bool(copy)
 
 
-def build(rom, hex_words=False):
+def build(rom, hex_words=False, engines=None):
     cfg, assets, copy = parse(rom)
     cost = schedule(cfg,len(assets["decoder"]),copy)
-    engines = cost["minimum_passing_engines"]
     if engines is None:
-        raise ValueError("Memory or throughput screen failed")
+        engines = cost["minimum_passing_engines"]
+    usable = {s["engines"]: s for s in cost["schedules"] if s["target_met"]}
+    if type(engines) is not int or engines not in usable:
+        raise ValueError("Engine count fails memory or throughput screen")
     # Slabs come first. The descriptor follows the normalization and phase data
     # so the bank trace starts at logical word zero, as in night_rom.check_reads.
     image, layout = interleave(cfg,assets)
@@ -71,7 +73,7 @@ def build(rom, hex_words=False):
                hex_words=hex_words, bank_issue_interval=BANK_PERIOD, words_per_bank=DEPTH,
                capacity_bytes=len(banks)*ROM_BANK_BYTES, word_bytes=4, slab_rows=TILE,
                final_word_zero_bytes=(-len(rom))%4, sections=layout, matrix_replay=trace,
-               analytical_step=cost["schedules"][engines-1])
+               analytical_step=usable[engines])
     return doc, files
 
 
@@ -130,14 +132,14 @@ def verify(folder, expected_hash=None):
     if len(offsets)!=1:
         raise ValueError("Missing or repeated descriptor")
     rom = reconstruct(image[:n],offsets[0])
-    actual, expected = build(rom,doc["hex_words"])
+    actual, expected = build(rom,doc["hex_words"],doc["analytical_step"]["engines"])
     if actual!=doc or any((folder/name).read_bytes()!=b for name,b in expected.items()):
         raise ValueError("Incorrect bank data or manifest")
     return doc, rom
 
 
-def export(rom, folder, hex_words=False):
-    doc,files = build(rom,hex_words)
+def export(rom, folder, hex_words=False, engines=None):
+    doc,files = build(rom,hex_words,engines)
     folder.mkdir(exist_ok=True,parents=True)
     if any(folder.iterdir()):
         raise ValueError("Use a new or empty bank directory")
@@ -156,13 +158,14 @@ def main():
     p.add_argument("rom",type=Path,nargs="?")
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--hex",action="store_true")
+    p.add_argument("--engines", type=int, help="Export for a specific passing projection engine count")
     p.add_argument("--verify",action="store_true")
     p.add_argument("--manifest-sha256")
     p.add_argument("--recover",type=Path,help="New decoder image from verified bank data")
     a = p.parse_args()
     try:
         if a.verify:
-            if a.rom or a.hex:
+            if a.rom or a.hex or a.engines is not None:
                 p.error("Verification reads the existing bank directory")
             doc,rom = verify(a.out,a.manifest_sha256)
             if a.recover:
@@ -171,7 +174,7 @@ def main():
         else:
             if not a.rom or a.recover or a.manifest_sha256:
                 p.error("Export requires a logical ROM and --out")
-            doc = export(a.rom.read_bytes(),a.out,a.hex)
+            doc = export(a.rom.read_bytes(),a.out,a.hex,a.engines)
         print(json.dumps(dict(manifest_sha256=digest((a.out/"manifest.json").read_bytes()),
                               fixed_sha256=doc["fixed_sha256"], payload_bytes=doc["payload_bytes"],
                               banks=doc["bank_count"], matrix_words=doc["matrix_replay"]["matrix_words"],

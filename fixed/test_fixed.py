@@ -169,6 +169,20 @@ class BankTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 banks.verify(path)
 
+    def test_replay_selected_engine_count(self):
+        from . import banks
+        cfg = Config(width=160, heads=4, bits=2, attention_bits=4, depth=1,
+                     ff=192, vocab=1024, context=8)
+        rom, _ = sample_rom(cfg)
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = banks.export(rom, Path(tmp), engines=3)
+            self.assertEqual(doc["matrix_replay"]["engines"], 3)
+            self.assertEqual(doc["analytical_step"]["engines"], 3)
+            self.assertEqual(banks.verify(Path(tmp))[1], rom)
+        for count in [0, True, -1, 5]:
+            with self.assertRaisesRegex(ValueError, "Engine count"):
+                banks.build(rom, engines=count)
+
     def test_large_coefficient(self):
         cfg=Config(width=160,heads=5,bits=4,depth=1,ff=192,vocab=1024,context=8)
         with torch.random.fork_rng(devices=[]):

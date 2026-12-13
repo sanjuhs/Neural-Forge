@@ -4,7 +4,7 @@ Can a language model reach **0.40 bits per Unicode code point** with at most 72 
 
 ## Reproduce a trial
 
-Install the requirements with an appropriate PyTorch build. The campaign used PyTorch 2.8, CUDA, BF16 autocast in training, and FP32 for final evaluation of packed weights. The default training invocation below needs a GPU. Preparation uses the public TinyStoriesV2-GPT4 text at a pinned revision. Keep run directories separate.
+Install the requirements with an appropriate PyTorch build. The campaign used PyTorch 2.8, CUDA, BF16 autocast in training, and FP32 for initial screening of packed weights. The two final evaluations use the [fixed-point C++ decoder](fixed/README.md). See the [campaign report](results/overnight/) for the frozen choices and reproduction instructions. The default training invocation below needs a GPU. Preparation uses the public TinyStoriesV2-GPT4 text at a pinned revision. Keep run directories separate.
 
 ```sh
 python -m unittest -q
@@ -44,7 +44,7 @@ python night_search.py campaign/B.json --root runs/search --data data/full --cal
 
 A bounded search uses independent short trials, filters candidates with the integer-activation schedule, records their trade-offs over BPC, whole banks, engines and cycles, and promotes the strongest viable branch. Each provided spec restarts its winner with a longer schedule. The wall limit only controls local training subprocesses. It cannot release cloud resources. An external provider deadline is necessary to bound cloud charges. `night_window.py` can also resize a trained window without changing any learned weights.
 
-The initial screen in `night_select.py` estimates float-reference cycles. The promotion and final gates charge additional activation conversion work through `night_integer.schedule`. Their engine counts can differ. The latter takes precedence for hardware conclusions.
+The initial screen in `night_select.py` estimates float-reference cycles. Promotion charges additional conversion work through `night_integer.schedule`. The frozen choices use `fixed.cost.schedule` with the stall allowance from `night_freeze.py`. This last calculation determines the reported engine counts.
 
 ## Vocabulary and training interventions
 
@@ -57,7 +57,7 @@ python night_distill.py campaign/teacher.json --root runs/search \
   --data data/full --calibration data/night --wall-seconds 8500
 ```
 
-The parent must have its original `best.pt` training checkpoint in the search directory. A packed model alone cannot restore the training parameters. See the [frozen scorer](FINAL_EVAL.md) and [generation demo](GENERATE.md) for inference without a training checkpoint.
+The parent must have its original `best.pt` training checkpoint in the search directory. A packed model alone cannot restore the training parameters. The [integer decoder](fixed/README.md) generates samples directly from the published ROMs. The [mixed-arithmetic scorer](FINAL_EVAL.md) and [earlier generation demo](GENERATE.md) describe the previous screens.
 
 ## Follow-up comparisons
 

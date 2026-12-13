@@ -1,0 +1,521 @@
+{
+  "analytical_step": {
+    "base_cycles": 298639,
+    "engines": 3,
+    "scheduled_cycles": 352477,
+    "scheduled_tps": 113.48258184221949,
+    "target_met": true
+  },
+  "bank_count": 72,
+  "bank_issue_interval": 10,
+  "capacity_bytes": 1179648,
+  "config": {
+    "attention_bits": 4,
+    "bits": 2,
+    "context": 108,
+    "depth": 5,
+    "down_bits": 2,
+    "embed_bits": 4,
+    "ff": 1184,
+    "heads": 12,
+    "kv_dim": 16,
+    "vocab": 2048,
+    "width": 224
+  },
+  "copy": true,
+  "files_sha256": {
+    "bank_00.bin": "c115ed68c27325cccd637a846a8362366a4549e3d16260c2ed5ff8d248295212",
+    "bank_00.hex": "88d3335fce5721d251dbc6c6fdacc751a8cd1aa11a18ca22ead4eec56225c011",
+    "bank_01.bin": "53bc59848f4fb6922a15101f7fbbb9c9709da1d07255f7ae173d113110bbdf79",
+    "bank_01.hex": "050ed64aaf4abee91d2f0eafc2ec4538a1907adcb2ae69b3dc29bfbedfb2a5cc",
+    "bank_02.bin": "f3cbdf152fa7bdd4592d3fcdffad62fbed3338592974ff8fd007abe359bfde6e",
+    "bank_02.hex": "85989102534a19c620b04177ccf1bb61fa513d36a53c6d1b52415daabdbbb966",
+    "bank_03.bin": "d19b3af4e13bfa76f30094f6c73540a009f61e6cab5e616da735b76858db957e",
+    "bank_03.hex": "740bf2caf7ef3f9fc52a73c642d1d22109bc6ab025e3930f761013c95b1b00bd",
+    "bank_04.bin": "42a35ac8ca38b8d0f29fde7f46191fa93cbd0ec21205c900b79552fc1882f583",
+    "bank_04.hex": "9b415b531fb1b7870d3543cd3e4979ed7fc0bfdcda6dd18ced2862e29ab901b5",
+    "bank_05.bin": "711152c7e20c3ec46f45a227457f64846cb0903acf7d8637bf89ca5c980affdb",
+    "bank_05.hex": "3bfc8a5cea09508431c12d2cb1ffa5c4d209ca2f42dcad289613e7dee3ce2ab9",
+    "bank_06.bin": "d571e59f055a63c290eacfaffed49c46e6206780d037fd9695222820c97d1dff",
+    "bank_06.hex": "dcd1b2dfb95fdd4e97052c24af9662b85a758532b636d4c4985ca19c9af6fc93",
+    "bank_07.bin": "f4fa42e0ebd4a7292854ec0259d91c732f3fca80a95f66027defa3b5a3f70d4e",
+    "bank_07.hex": "ac2d2414091807c199a080c9ea6434326be1e0457af6c265b735746ff29b3efe",
+    "bank_08.bin": "97fd23ebc437ee51d19d19680ee55db159df7f88d2b4451c904db1e14975ff38",
+    "bank_08.hex": "c5e3bdc18aaf731dbf6e784195272a7ebde05b8f203d167320ef2898158c478b",
+    "bank_09.bin": "661ec7a798a93f4ca09fc18eb9c54b5241514a28d6106d9fa82fc966aa4effe7",
+    "bank_09.hex": "83e4aa8f58109726bc1d376a8004257e11d2819f3cf1c8a83eaa9a6b51274ae7",
+    "bank_10.bin": "2c621ba5fc8ff528e5924f4645bdd6790b71b6c731bc75548c3e937a37fa1662",
+    "bank_10.hex": "85ab97c21255880b3fa4baf12e3c653b765b3cca4752369a3501dce5b161887b",
+    "bank_11.bin": "bf7ef73b0ddcb5d224ca1c8fc8eaf1db488c46b01f9b6dc993fce6ba12bfe5f4",
+    "bank_11.hex": "8c0c805a919bb8fe6781b6fb48913bc87d86573365c1b2c2fd1c3b32f4298ff3",
+    "bank_12.bin": "0e5cccb41aef64b42e4e3af73521110fbd8025c224aad9bc7af96ebe6d33f064",
+    "bank_12.hex": "26e8e3992805e2a35cf674f821bfd308333d115eb9dcbaad786cdadcb26125e1",
+    "bank_13.bin": "8490e724ba65c0e5159c539c5a5bdf8d032422d0d41cc968ebc4c50db38ff6a4",
+    "bank_13.hex": "1f1ac450bbbdad9d101aa57a9a97efcaa6c2b527296b3a8d9e9f16356d303f79",
+    "bank_14.bin": "a8f7573d78b2c9712733832c9184f29e431535f885f7a0987313d3641852da48",
+    "bank_14.hex": "5fd617bc3e9654b125304f0ecfc4ec34a0333f006b48152af855c8c0e476be46",
+    "bank_15.bin": "935215f21a5be9ce020d10253661566f84a22f070aff2cf27d59c9df6d6630ec",
+    "bank_15.hex": "0e30a048dd3bb6bf0b0f56d0b08427eb5daea13fb0dcd70d85d7af5df9e92d29",
+    "bank_16.bin": "ef3806863b1174260e83c743e78b4e6460a2ed5facbd7b334c7f1a52b84ea093",
+    "bank_16.hex": "06be20fd67d3bbf574b3f753ec34aa3c830b445569ed668484783a0d89a75803",
+    "bank_17.bin": "cfb4df5154790d8bf94752e208b813a7025f3ece648ec550db94c89aa268ccd0",
+    "bank_17.hex": "ba96e0edf3c0f754bc61bf04141e8edc05ca75ec4dcea3cc7109d7f223349986",
+    "bank_18.bin": "4062135d38bf05444fc5b2288a916b2fa070ed37f91928dd0ec8be239ab807d2",
+    "bank_18.hex": "66a24952e2dcf63675e820ae381cb8532f5dc5f441aea07bfa193102988a0b69",
+    "bank_19.bin": "aafb02a6b1589413a0fba85cab45e718f2b0497d7ca3b9cb7e4b699f9a34dfeb",
+    "bank_19.hex": "264ee9b4ed9ff8ef6465fc438a717b7c59c4222aa85a6c54db8797327bf620a1",
+    "bank_20.bin": "878f36fd118c4e42763de16619265bbc0584d74ba6641bbaf252068c74dd3e3c",
+    "bank_20.hex": "f94ef1f51fd66c5339005f63e1bd1a5251bbb43a6a1830deef58903f567f62b1",
+    "bank_21.bin": "ca9c331b617c3fd10170c4a3fbd8302ed9a2c05249ad31cedfa234453b57bafe",
+    "bank_21.hex": "acbfe2874628f35f24b3e6ebdf954e348f5f907c40bea154540fa278573b2017",
+    "bank_22.bin": "7abafd0b4b2fa4d4bf3aa016331ef987ed09e904eea3cb9faaf4ae2bde60169a",
+    "bank_22.hex": "66bec7f4fc1c813389cc9be5ab9f819f4045c9590be894baf574960a32e1387f",
+    "bank_23.bin": "f5f9da0eeec09704b6592eed22238c1dc0e81281d30f3e3c77cde53a4f35af76",
+    "bank_23.hex": "08962b2dc23d81dc3781dfac7c2d36266c929139bf72da72c3bd0db0eb85ec78",
+    "bank_24.bin": "61fa71f96d384e3ef5727e5e558927e8bf6cc854aba32d6a41ba3f6fc3842c82",
+    "bank_24.hex": "eeaa753050bb3a796a1dc002939cda6c97663f582d426875738830e763e47920",
+    "bank_25.bin": "c5770fc4fc29937dea8b95a73dfc125de36d1fd91628d6e8d80df36dbbd022ad",
+    "bank_25.hex": "d369a723d8644dd561add2443f4fb88f1b6ee296842e82fe0e333b700e7419e5",
+    "bank_26.bin": "1fbd946467270d574eedd8419b867a620cc8cd4624b482f60f8fcc98d799f8e8",
+    "bank_26.hex": "82d3b5592451dc23c4f674565466048bda3be40ff8b6a065f843e6eb0c70bd80",
+    "bank_27.bin": "25b32535168f37e2c9e6d964e33ecfd03361db1bc432c47747fdb37015990279",
+    "bank_27.hex": "176f4c7401d4401240071654869e5ea39b752d042b37f992de7f711e120c9d04",
+    "bank_28.bin": "7042f468573d5c1f103071a45787f64191db16ac8f2a17900bab4a6263913913",
+    "bank_28.hex": "1d6bf2a4cc76a8f61c4308aa7e77cb5d31c51da4e180bb7906cce9d61143d6d5",
+    "bank_29.bin": "f8788c89e20346af5dba85f3c955b38ae9c852b03e3952773545b409fca0f666",
+    "bank_29.hex": "f18f25aec51ea4af14553e03cbf1ccb2f481de33d7e2576bf0f3dda5cfbf60ba",
+    "bank_30.bin": "60b5efcffef10ee988808bdc872651b261ad7d7f1353c25cacb926727407a4c5",
+    "bank_30.hex": "711df5e51c6d1b97e058023cf54caeeb1fa2b711c2d30fbf89a051c8eed364db",
+    "bank_31.bin": "ff62e6df2ca43a967a897fa3e46c74492f3260cb3ff4171be0dfb39560f84ded",
+    "bank_31.hex": "418e4f44546be329478b8396bcf7da5cffdf8956827d18c82e9ddd6b46ddf2b4",
+    "bank_32.bin": "ae8efae031d8e431840273c3cf5ca0da3a48e6d4fb39592286f6b3f8df3a9486",
+    "bank_32.hex": "dc8ec573c1844d0ad428fdc6942d269b0972beef2fdd5e0ed72eb6e51e5cf90a",
+    "bank_33.bin": "c3d9dbe289cdf8282249f76ba3ab9c7c6089fcf835bad159bac06af044881734",
+    "bank_33.hex": "4d8eda85483ee6879f20b12785d4b835672866a70ab0e975b1315ced9a8e4f96",
+    "bank_34.bin": "b5e94e81c8086b0fb7cdd11e91b838f77b8e4cf7f397717435e845706841913c",
+    "bank_34.hex": "3cf300adabb6c87e9bf066ffa0cba88a380e8df5f163558a7e37d13e938dd7ad",
+    "bank_35.bin": "db794b3726fe5074efbfeb0a08de7394c4cb536a813bcc9720589cde45c65d0f",
+    "bank_35.hex": "8d651e89144ce5692dbc03ac90635ed0d660d9d2d767ef871e715aeed2628281",
+    "bank_36.bin": "62d54a8edc1b6f13eef67197c25bc60ac8b97d4eba475e7053e3a4a251a0053a",
+    "bank_36.hex": "8ea48605faf25436381a9b8740c2b0d94f798d95114ad5fc39faa777b5d42ae7",
+    "bank_37.bin": "5601992214ffaa0b50eeec0e2d801d93b0954c5c9f8e9ece5626f3ff0f3703db",
+    "bank_37.hex": "06575cdb785b502f8aa6154534ac9f91e2901781d4d3dd6b76f577d68ffaf4dc",
+    "bank_38.bin": "468c72763b6308f5ebe6a9bd98e8ef149dc3321e14d0903c5d59013afbe98f6b",
+    "bank_38.hex": "2689cb1adacaa7f2cf7622a0d842266b8feb4fac9416df721750834498728139",
+    "bank_39.bin": "c939830aa645d07ffdb02ec1984fb071324e468f719229daed0ff04b1525d8fd",
+    "bank_39.hex": "d1764d54c5d8841052670ce54c7cb2c8be88e99cef1f1a956d591b9ecc11bbae",
+    "bank_40.bin": "1206edfd4c908954c7ddb938dc21dcd5010e0d6546075c485cd4cf4235bfd94e",
+    "bank_40.hex": "1922c67235ef0b4d966706d0e0c9f9d26e23d3d91cacaf477eaee63f194bb270",
+    "bank_41.bin": "53254e14277aa8063a1e8db19b1f2bf2763978dede5505af1d77483ff0388dad",
+    "bank_41.hex": "2b949c86be451e5c86fbce51390b37e3f3c4d52e41a22e69ddc7aab58617e47c",
+    "bank_42.bin": "977f5c1f862410b28f32a39aa3c48ebb5ed1bc352bdc69d15da8901c471129aa",
+    "bank_42.hex": "e7100c88eb8558caee769bea222a112b5335c09880ca08f05d64d1be448df62b",
+    "bank_43.bin": "4954020929d30377742408d5ab2ea2904c8adc1765953773e44e1320b85334d0",
+    "bank_43.hex": "8d6053fb1dde0b6521be2bded0e1a8e7361310d41a4ab67aef737e4510c731e9",
+    "bank_44.bin": "f59553841b38f4f3def04843bdc81a143ff7dd59417634189f90b75bcc154153",
+    "bank_44.hex": "1a98b9f415c06c27002dbc22b6bb96c44f6afdaf83e84e0b7607e9c3b642f316",
+    "bank_45.bin": "637b4d8bc79716ef957a178fcb6aaa6bf32eab20d13849db85ef0e2e7bfe2452",
+    "bank_45.hex": "cb1feded3c3b3312036d09a498f17fe952e1cc65ef2ea085be58e6c97edc4ae2",
+    "bank_46.bin": "8ad08312be27da3e0476f40545d9161f54afacfe9841bf32139aee33c93345a5",
+    "bank_46.hex": "01c24878ddbeca1fd99d76040d9a17dbf5bea1ae17b477debdfb17de515c8a81",
+    "bank_47.bin": "4cd28bc092f83787bd847453709cf58d9e53d3d894e520a718b78e634e548033",
+    "bank_47.hex": "94192d7f4f04ce45974137d62c28546bacbc4630ee252c2ce2fcbeb15c452250",
+    "bank_48.bin": "ec79cd42853f058573427ac5f6a9f64c6d361ebdf8b4fd806fef6a49f026cfd9",
+    "bank_48.hex": "aa6927806490995577869c7a8d38ed4cabbf4e46d6cd007d4771b8b9c50c1fcf",
+    "bank_49.bin": "3688c43a57fdaa65c82fcebab8731a3121de305ac15244bcbb5ca60567b8bee0",
+    "bank_49.hex": "bd90c1150921f0808cffe709e5df5b49bcc197735051606a67ed9c56be5c8c57",
+    "bank_50.bin": "49a8e684cfa2fbee9905047fb7b53767ea0e70fe38a33f8b33d6c9eec859fd00",
+    "bank_50.hex": "9ae7bcf6719ef47d57e12d5b650d541749df0480d278696aa2d7f4351f7432ab",
+    "bank_51.bin": "edba7b56d2171112631974907b8dc81195d33a60dbcebe8d556cec2c94c18412",
+    "bank_51.hex": "545424df2f88f142da37fb7ecff6c6704703f28b8d1abbf7f813f591174ae5bd",
+    "bank_52.bin": "689defa9cadc708d0e4758b88c2f542baf94593b358c1b1b9d260c3c034e074a",
+    "bank_52.hex": "71b563cfc7df3faa8bc1aa254457e9ba677656fb46733a193b9d7c12d208a697",
+    "bank_53.bin": "35bf7dc88422cdd61b857aa678519754ccb1365153edc9553589d23d37e8b1df",
+    "bank_53.hex": "e61a91f6682b9c2fbfa53c76dc307fcbd9db49804dfd3592b09dd38973dcc2ad",
+    "bank_54.bin": "41e2170f38f5a4c2d6ba8b403ea643426a43920f0dede0484ac3e91d7bd6ef97",
+    "bank_54.hex": "db5dda81403ca5ed60a6984a843ae914c32d351e6725fd8638fc1665c5722aac",
+    "bank_55.bin": "dab67c93e19f4a44e4547c4f87a9a04b0d989f2cf4d504db34966b944fff582d",
+    "bank_55.hex": "55c248cff72e075bc5899ee608e2f364d4b438a25a90a7bdca62ae61bdb3cbe7",
+    "bank_56.bin": "63986c00d8a862e00eeb8e4e0cbc648e352387fccd32dd0fc99b3f600cdbd27b",
+    "bank_56.hex": "fc853fab84f807edc0c715bd5394aef94d43c6295f459567d75df10d5b2b8735",
+    "bank_57.bin": "d88384a14cbd5783c2834763626c9cd79a5173130cf0e522aa56d864ecd57b27",
+    "bank_57.hex": "7c2d5d136828e77f541fe5d16eb4ecf71f4c00c02d038bbd0f370282d1f3b4c5",
+    "bank_58.bin": "33a91d038af80b9b2ff2bd48b8c96dba194af484f7bb9acb7759a7108c4cde4a",
+    "bank_58.hex": "71298ba393a54beaf5b1bbb8f977fbe595dc5a7eceea543511528874367767e0",
+    "bank_59.bin": "e83970f4eca846116d49ec74769bec0d3cfa14437629946dd04aa927c3d77410",
+    "bank_59.hex": "26550bcea2b7439fd71a7e8b4114aa4dff80e808c79e6826c99ec8d72a6cafde",
+    "bank_60.bin": "0b2c0c74ba53b5f1989e30483c269f5bef3474bc98f5d8262fbb74c73fb4985d",
+    "bank_60.hex": "be5285ffc6d19306ded192dd69833b3f1f57f30f670716bb2841c249dad8e1f1",
+    "bank_61.bin": "d17e10b6a5ef598778a07b073501fd3b5f31a4b6f489e8b7847479d5ada427f3",
+    "bank_61.hex": "5dfc094d5c41b7633993e333d5acac655deacb54e02b6da97b251ea13d807d80",
+    "bank_62.bin": "ea16a88e7e11dc3ac4b126b624a707b3cab99bed291ab30da47aa5be9a4d2380",
+    "bank_62.hex": "2dca8148d38a70babcc9b14a6c41670941dc1e29e8fc9902fa7ab2cb54a59fdd",
+    "bank_63.bin": "3016b4cca53118c8816b99cc77517d00abb7e31273ad6de7cf30d6e002220ca0",
+    "bank_63.hex": "9570efe7112f626469e7da4b681f179d2e529e6aa78f451c95fc4d0ac0643f4c",
+    "bank_64.bin": "80fb6493d4bf5f9592d60970e8d3ac75faad6b9033d978195e6445a4c3ed8e66",
+    "bank_64.hex": "2dac8a19cdb900b5f1f0d0dbfa3e5ce7b9b6c7451090f1cda82cfbad57805147",
+    "bank_65.bin": "4bdbd4b6d616f627c771bd637e590f84d5855b1aa658afe8c003a89a15cf6e35",
+    "bank_65.hex": "dd82d94f07a5cfd3f59715b0a4b8a4992a277b4af6624c0ffc75841d5d71dfb0",
+    "bank_66.bin": "2d8163ec63435322c6ca18d19107bb4f75858597e329d69e90027c6e26065889",
+    "bank_66.hex": "e33609f23d3352cd5e911424a23f9332ed02c092f36aa9dfe197a44b3e9a4904",
+    "bank_67.bin": "998a1b7c96d9056202da3b704a8db60d2d9c98f5fd7f6c35b687822828b8028a",
+    "bank_67.hex": "4dbbc91df694e79f851426477eaaa23043a3568b7dbb4201a696810967671459",
+    "bank_68.bin": "36abdc43663585aaa1ae5f86af1e64a15d5c561e549b8d8f8b0d08ca903709b5",
+    "bank_68.hex": "301c39d2480cf620c334ff17285b240ceca14014a2996d33e00d91a991d2de22",
+    "bank_69.bin": "2832d8c01e9ff648b63eb150db4e84181ca3007a2d64376b7c218f39ba41236c",
+    "bank_69.hex": "f26499bd260ddf58ec0ade8a948451a302e967372ec52ec8ff43a04932391daa",
+    "bank_70.bin": "dae04677e0691aa3349b3ea9e7ddffed3239d50b447f67e82b2c406ae7c3d9dc",
+    "bank_70.hex": "35e3d9bf642dd832c1eb1b88bccc2831410f9fb45d5c1e9a6d2db36926695de8",
+    "bank_71.bin": "61a0dce0cbc9f3f1082356bb2cc9e2a3e732565d10157c5bf3d302747fc0d250",
+    "bank_71.hex": "cd960facccd9a3e74cd6b36842449a3b15254b98d268cb686ecfd0dc23b3105a"
+  },
+  "final_word_zero_bytes": 3,
+  "fixed_sha256": "553ddd249ff9b42f0f4f0333f0f083faf1b7ac3bda1c7ae103bd85939e3cc104",
+  "format": "fixed-paged-striped-v1",
+  "hex_words": true,
+  "matrix_replay": {
+    "engines": 3,
+    "matrices": [
+      {
+        "name": "table",
+        "rom_cycles": 20105,
+        "start_word": 0,
+        "words": 58368
+      },
+      {
+        "name": "blocks.0.qkv",
+        "rom_cycles": 2207,
+        "start_word": 58368,
+        "words": 6384
+      },
+      {
+        "name": "blocks.0.out",
+        "rom_cycles": 1899,
+        "start_word": 64752,
+        "words": 5488
+      },
+      {
+        "name": "blocks.0.up",
+        "rom_cycles": 5929,
+        "start_word": 70240,
+        "words": 17168
+      },
+      {
+        "name": "blocks.0.down",
+        "rom_cycles": 5749,
+        "start_word": 87408,
+        "words": 16688
+      },
+      {
+        "name": "blocks.1.qkv",
+        "rom_cycles": 2207,
+        "start_word": 104096,
+        "words": 6384
+      },
+      {
+        "name": "blocks.1.out",
+        "rom_cycles": 1899,
+        "start_word": 110480,
+        "words": 5488
+      },
+      {
+        "name": "blocks.1.up",
+        "rom_cycles": 5929,
+        "start_word": 115968,
+        "words": 17168
+      },
+      {
+        "name": "blocks.1.down",
+        "rom_cycles": 5749,
+        "start_word": 133136,
+        "words": 16688
+      },
+      {
+        "name": "blocks.2.qkv",
+        "rom_cycles": 2207,
+        "start_word": 149824,
+        "words": 6384
+      },
+      {
+        "name": "blocks.2.out",
+        "rom_cycles": 1899,
+        "start_word": 156208,
+        "words": 5488
+      },
+      {
+        "name": "blocks.2.up",
+        "rom_cycles": 5929,
+        "start_word": 161696,
+        "words": 17168
+      },
+      {
+        "name": "blocks.2.down",
+        "rom_cycles": 5749,
+        "start_word": 178864,
+        "words": 16688
+      },
+      {
+        "name": "blocks.3.qkv",
+        "rom_cycles": 2207,
+        "start_word": 195552,
+        "words": 6384
+      },
+      {
+        "name": "blocks.3.out",
+        "rom_cycles": 1899,
+        "start_word": 201936,
+        "words": 5488
+      },
+      {
+        "name": "blocks.3.up",
+        "rom_cycles": 5929,
+        "start_word": 207424,
+        "words": 17168
+      },
+      {
+        "name": "blocks.3.down",
+        "rom_cycles": 5749,
+        "start_word": 224592,
+        "words": 16688
+      },
+      {
+        "name": "blocks.4.qkv",
+        "rom_cycles": 2207,
+        "start_word": 241280,
+        "words": 6384
+      },
+      {
+        "name": "blocks.4.out",
+        "rom_cycles": 1899,
+        "start_word": 247664,
+        "words": 5488
+      },
+      {
+        "name": "blocks.4.up",
+        "rom_cycles": 5929,
+        "start_word": 253152,
+        "words": 17168
+      },
+      {
+        "name": "blocks.4.down",
+        "rom_cycles": 5749,
+        "start_word": 270320,
+        "words": 16688
+      }
+    ],
+    "matrix_rom_cycles": 99025,
+    "matrix_words": 287008,
+    "minimum_reissue_cycles": 24,
+    "usable_engines": 3
+  },
+  "payload_bytes": 1170249,
+  "payload_sha256": "ea6ba9c4f9877ef74b92b16ffa6d2865010a07426143f50bb95d685a7b5ed402",
+  "sections": [
+    {
+      "bits": 4,
+      "byte_offset": 0,
+      "cols": 224,
+      "name": "table",
+      "rows": 2048,
+      "size": 233472
+    },
+    {
+      "bits": 4,
+      "byte_offset": 233472,
+      "cols": 224,
+      "name": "blocks.0.qkv",
+      "rows": 224,
+      "size": 25536
+    },
+    {
+      "bits": 4,
+      "byte_offset": 259008,
+      "cols": 192,
+      "name": "blocks.0.out",
+      "rows": 224,
+      "size": 21952
+    },
+    {
+      "bits": 2,
+      "byte_offset": 280960,
+      "cols": 224,
+      "name": "blocks.0.up",
+      "rows": 1184,
+      "size": 68672
+    },
+    {
+      "bits": 2,
+      "byte_offset": 349632,
+      "cols": 1184,
+      "name": "blocks.0.down",
+      "rows": 224,
+      "size": 66752
+    },
+    {
+      "bits": 4,
+      "byte_offset": 416384,
+      "cols": 224,
+      "name": "blocks.1.qkv",
+      "rows": 224,
+      "size": 25536
+    },
+    {
+      "bits": 4,
+      "byte_offset": 441920,
+      "cols": 192,
+      "name": "blocks.1.out",
+      "rows": 224,
+      "size": 21952
+    },
+    {
+      "bits": 2,
+      "byte_offset": 463872,
+      "cols": 224,
+      "name": "blocks.1.up",
+      "rows": 1184,
+      "size": 68672
+    },
+    {
+      "bits": 2,
+      "byte_offset": 532544,
+      "cols": 1184,
+      "name": "blocks.1.down",
+      "rows": 224,
+      "size": 66752
+    },
+    {
+      "bits": 4,
+      "byte_offset": 599296,
+      "cols": 224,
+      "name": "blocks.2.qkv",
+      "rows": 224,
+      "size": 25536
+    },
+    {
+      "bits": 4,
+      "byte_offset": 624832,
+      "cols": 192,
+      "name": "blocks.2.out",
+      "rows": 224,
+      "size": 21952
+    },
+    {
+      "bits": 2,
+      "byte_offset": 646784,
+      "cols": 224,
+      "name": "blocks.2.up",
+      "rows": 1184,
+      "size": 68672
+    },
+    {
+      "bits": 2,
+      "byte_offset": 715456,
+      "cols": 1184,
+      "name": "blocks.2.down",
+      "rows": 224,
+      "size": 66752
+    },
+    {
+      "bits": 4,
+      "byte_offset": 782208,
+      "cols": 224,
+      "name": "blocks.3.qkv",
+      "rows": 224,
+      "size": 25536
+    },
+    {
+      "bits": 4,
+      "byte_offset": 807744,
+      "cols": 192,
+      "name": "blocks.3.out",
+      "rows": 224,
+      "size": 21952
+    },
+    {
+      "bits": 2,
+      "byte_offset": 829696,
+      "cols": 224,
+      "name": "blocks.3.up",
+      "rows": 1184,
+      "size": 68672
+    },
+    {
+      "bits": 2,
+      "byte_offset": 898368,
+      "cols": 1184,
+      "name": "blocks.3.down",
+      "rows": 224,
+      "size": 66752
+    },
+    {
+      "bits": 4,
+      "byte_offset": 965120,
+      "cols": 224,
+      "name": "blocks.4.qkv",
+      "rows": 224,
+      "size": 25536
+    },
+    {
+      "bits": 4,
+      "byte_offset": 990656,
+      "cols": 192,
+      "name": "blocks.4.out",
+      "rows": 224,
+      "size": 21952
+    },
+    {
+      "bits": 2,
+      "byte_offset": 1012608,
+      "cols": 224,
+      "name": "blocks.4.up",
+      "rows": 1184,
+      "size": 68672
+    },
+    {
+      "bits": 2,
+      "byte_offset": 1081280,
+      "cols": 1184,
+      "name": "blocks.4.down",
+      "rows": 224,
+      "size": 66752
+    },
+    {
+      "byte_offset": 1148032,
+      "name": "norms",
+      "size": 4928
+    },
+    {
+      "byte_offset": 1152960,
+      "name": "phase",
+      "size": 3456
+    },
+    {
+      "byte_offset": 1156416,
+      "name": "descriptor",
+      "size": 32
+    },
+    {
+      "byte_offset": 1156448,
+      "name": "pages_q14",
+      "size": 1024
+    },
+    {
+      "byte_offset": 1157472,
+      "name": "exp_q15",
+      "size": 256
+    },
+    {
+      "byte_offset": 1157728,
+      "name": "copy_q08",
+      "size": 32
+    },
+    {
+      "byte_offset": 1157760,
+      "name": "decoder",
+      "size": 12489
+    }
+  ],
+  "slab_rows": 32,
+  "word_bytes": 4,
+  "words_per_bank": 4096
+}

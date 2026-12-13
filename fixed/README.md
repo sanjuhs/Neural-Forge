@@ -19,7 +19,9 @@ runs/fixed/decoder --sample runs/fixed/model.bin 17 200
 
 The last command starts from BOS with seed 17 and emits up to 200 tokens to stdout as raw decoded bytes. Token 0 stops generation. Truncation can leave a partial UTF-8 character. The generator consumes a fixed number of pseudorandom words per step and uses the same integer probability law as scoring.
 
-## Development measurements
+For the [frozen pair](../results/overnight/), replace the trial with `results/overnight/primary` or `results/overnight/economy`. The published `fixed.bin` files are already complete. The training-time packed exports have a different format.
+
+## Early development measurements
 
 Each row scores all 40,676 BPE targets in 192 TinyStoriesV2-GPT4 development stories, totaling 149,864 Unicode code points. The regular score comes from the corresponding packed-model paged selection. Both use the same previously calibrated inverse temperature and suffix-copy policy. The plain column disables both. The schedule is analytical at 40 MHz with a full cache.
 
@@ -72,6 +74,8 @@ python -m fixed.banks runs/fixed/model.bin --out runs/fixed/banks --hex
 python -m fixed.banks --verify --out runs/fixed/banks --recover runs/fixed/readback.bin
 cmp runs/fixed/model.bin runs/fixed/readback.bin
 ```
+
+By default the exporter selects the fewest engines that meet the nominal cycle budget. To reproduce either frozen manifest, use `--engines 3 --hex` on export. Verification takes the engine count from the manifest. The smaller D82w108 model needs three engines to cover the added stall allowance. The bank contents are unchanged by the issue schedule.
 
 The exporter uses the [x32 slab layout](../ROM.md) for the packed integer matrices and replays each matrix word against actual bank files. Matrix storage comes first, followed by norms and local phases. The 32-byte descriptor moves here so the matrix read trace starts at word zero. The remaining logical sections follow unchanged. The manifest records offsets, hashes, word counts and the minimum bank issue interval. For B2 the 286,400 matrix words had a minimum same-bank interval of 24 clocks, exceeding the ten-clock requirement. This replay covers matrix ROM requests only. All other cycle costs are estimates. Verification reconstructs the original logical ROM byte for byte. Supply a previously trusted digest with `--manifest-sha256` to authenticate the manifest itself.
 
