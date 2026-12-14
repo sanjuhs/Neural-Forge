@@ -21,13 +21,15 @@ Use a little-endian Linux host, Python 3.12, a C++20 compiler and the dependenci
 
 ### Offline checks
 
-The check command verifies the source, development ranking, frozen choices and deployed images. The comparison command recomputes the paired bootstrap from per-story measurements. Neither downloads the dataset.
+The audit replays the decision, checks training curves, validates the spend receipt, repacks weights and verifies paired comparisons. The check command verifies the source, development ranking, frozen choices and deployed images. The comparison command recomputes the paired bootstrap from per-story measurements. These checks run without downloading the dataset.
 
 ```sh
 python -m pip install -r requirements.txt
 R=results/diversity
 W=runs/diversity
 mkdir -p "$W"
+python -m lab.audit
+python -m lab.tradeoff
 python -m lab.study check "$W"
 python -m lab.study compare "$W"
 python -m lab.restore "$R/primary"
@@ -35,7 +37,7 @@ python -m lab.layout "$R/primary" --export "$W/banks" --report "$W/layout.json"
 python -m lab.dashboard "$R" --out "$W/dashboard.html"
 ```
 
-The bank exporter writes the composite payload in round-robin x32 order. The [RTL](rtl/) and [counter](memrtl/) and [gate](gatertl/) test benches have their own address mapping for the side table. Each layout has an independent readback test. The minimum matrix-bank reissue interval is ten clocks. Full-chip routing, power and timing are open.
+The bank exporter writes the composite payload in round-robin x32 order. The [agecopy](rtl/), [counter](memrtl/) and [gate](gatertl/) RTL test benches have their own address mapping for the side table. Each layout has an independent readback test. The minimum matrix-bank reissue interval is ten clocks. Full-chip routing, power and timing are open.
 
 ### Sample from exactly the evaluated distribution
 
@@ -57,6 +59,7 @@ python night_data.py --data "$W/prefix"
 python -m lab.data "$W/prefix" "$W/data"
 cmp "$W/data/manifest.json" "$R/manifest.json"
 python -m lab.pool_archive "$W" "$R"
+python -m lab.error_profile "$W" "$R"
 cp -r "$R" "$W/replay"
 python -m lab.study score "$W" --out "$W/replay" --jobs 3
 python -m lab.test_codec --report --rom "$D/fixed.bin" --fsm "$D/side.bin" \

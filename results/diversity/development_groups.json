@@ -1,0 +1,104 @@
+{
+  "primary": {
+    "all": {
+      "targets": 40676,
+      "before_bits": 81664.13564532105,
+      "after_bits": 77898.96948328767,
+      "saved_bits": 3765.166162033376,
+      "savings_per_target": 0.09256480878241165
+    },
+    "early": {
+      "targets": 26794,
+      "before_bits": 50199.95447533562,
+      "after_bits": 48684.290763252546,
+      "saved_bits": 1515.663712083071,
+      "savings_per_target": 0.05656728043901885
+    },
+    "new": {
+      "targets": 19140,
+      "before_bits": 50115.02327187237,
+      "after_bits": 49724.45501315408,
+      "saved_bits": 390.56825871828914,
+      "savings_per_target": 0.020405865136796715
+    },
+    "inside": {
+      "targets": 20702,
+      "before_bits": 28765.114013534057,
+      "after_bits": 25900.579762461857,
+      "saved_bits": 2864.5342510722003,
+      "savings_per_target": 0.13836992807806978
+    },
+    "late": {
+      "targets": 13882,
+      "before_bits": 31464.181169985342,
+      "after_bits": 29214.678720035557,
+      "saved_bits": 2249.502449949785,
+      "savings_per_target": 0.16204455049342925
+    },
+    "beyond": {
+      "targets": 793,
+      "before_bits": 2614.7976052516146,
+      "after_bits": 2101.3016628977043,
+      "saved_bits": 513.4959423539103,
+      "savings_per_target": 0.6475358667766838
+    },
+    "older": {
+      "targets": 41,
+      "before_bits": 169.20075466327413,
+      "after_bits": 172.63304477439726,
+      "saved_bits": -3.4322901111231374,
+      "savings_per_target": -0.08371439295422287
+    }
+  },
+  "economy": {
+    "all": {
+      "targets": 40676,
+      "before_bits": 81664.13564532105,
+      "after_bits": 78163.03689264429,
+      "saved_bits": 3501.0987526767567,
+      "savings_per_target": 0.08607283785713336
+    },
+    "early": {
+      "targets": 23803,
+      "before_bits": 44173.349759711775,
+      "after_bits": 42965.703549596015,
+      "saved_bits": 1207.6462101157595,
+      "savings_per_target": 0.05073504222643194
+    },
+    "new": {
+      "targets": 19140,
+      "before_bits": 50115.02327187237,
+      "after_bits": 49864.59046237201,
+      "saved_bits": 250.43280950035842,
+      "savings_per_target": 0.013084263819245476
+    },
+    "inside": {
+      "targets": 20437,
+      "before_bits": 28121.101454588104,
+      "after_bits": 25397.085180531212,
+      "saved_bits": 2724.016274056892,
+      "savings_per_target": 0.1332884608336298
+    },
+    "late": {
+      "targets": 16873,
+      "before_bits": 37490.78588560933,
+      "after_bits": 35197.33334304798,
+      "saved_bits": 2293.4525425613465,
+      "savings_per_target": 0.13592440837796163
+    },
+    "beyond": {
+      "targets": 1058,
+      "before_bits": 3258.810164197614,
+      "after_bits": 2732.093955545149,
+      "saved_bits": 526.716208652465,
+      "savings_per_target": 0.4978414070439177
+    },
+    "older": {
+      "targets": 41,
+      "before_bits": 169.20075466327413,
+      "after_bits": 169.2672941959802,
+      "saved_bits": -0.06653953270608781,
+      "savings_per_target": -0.0016229154318558002
+    }
+  }
+}

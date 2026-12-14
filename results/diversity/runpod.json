@@ -1,0 +1,193 @@
+{
+  "cap_usd": 20,
+  "incremental_balance_change_usd": 15.764727,
+  "estimated_gpu_hours": 17.63804,
+  "gpu_rate_usd_per_hour": 0.89,
+  "gpu_model": "NVIDIA GeForce RTX 4090",
+  "terminated": 8,
+  "campaign_pods_remaining": 0,
+  "training_runs": 139,
+  "checked_utc": "2026-12-14T22:44:30.448501+00:00",
+  "per_queue": {
+    "a": {
+      "hours": 2.19375,
+      "trials": [
+        "a0",
+        "a1",
+        "ag0",
+        "ag1",
+        "ag2",
+        "az0",
+        "az1",
+        "az2",
+        "az3",
+        "az4",
+        "az5",
+        "az6"
+      ]
+    },
+    "b": {
+      "hours": 2.21065,
+      "trials": [
+        "b0",
+        "b1",
+        "bp0",
+        "bt0",
+        "bt1"
+      ]
+    },
+    "c": {
+      "hours": 2.17854,
+      "trials": [
+        "c0",
+        "c1",
+        "cecon",
+        "cg0",
+        "cg1",
+        "cg2",
+        "cl0",
+        "cl1",
+        "cl2",
+        "co0",
+        "cr0",
+        "cr1"
+      ]
+    },
+    "d": {
+      "hours": 2.19433,
+      "trials": [
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "dj0",
+        "dj1",
+        "dj2",
+        "dj3",
+        "dj4",
+        "dj5",
+        "dj6",
+        "dj7",
+        "dm0",
+        "dm1",
+        "dm2",
+        "dm3",
+        "dm4",
+        "dm5",
+        "do0",
+        "ds0",
+        "ds1",
+        "ds2",
+        "ds3",
+        "ds4",
+        "ds5",
+        "ds6",
+        "ds7"
+      ]
+    },
+    "e": {
+      "hours": 2.21231,
+      "trials": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "ej0",
+        "ej1",
+        "ej2",
+        "ej3",
+        "ej4",
+        "ej5",
+        "ej6",
+        "ej7",
+        "em0",
+        "em1",
+        "em2",
+        "em3",
+        "em4",
+        "es0",
+        "es1",
+        "es2",
+        "es3",
+        "es4",
+        "es5",
+        "es6",
+        "es7"
+      ]
+    },
+    "f": {
+      "hours": 2.21171,
+      "trials": [
+        "f0",
+        "f1",
+        "fj0",
+        "fj1",
+        "fj2",
+        "fj3",
+        "fj4",
+        "fj5",
+        "fj6",
+        "fj7",
+        "fp0",
+        "fp1",
+        "fr0",
+        "fr1",
+        "fr2",
+        "fr3",
+        "fr4",
+        "fs0",
+        "fs1",
+        "fs2",
+        "fs3",
+        "fs4",
+        "fs5",
+        "fx0",
+        "fx1"
+      ]
+    },
+    "g": {
+      "hours": 2.22913,
+      "trials": [
+        "g0",
+        "g1",
+        "gj0",
+        "gj1",
+        "gj2",
+        "gj3",
+        "gj4",
+        "gj5",
+        "gj6",
+        "gj7",
+        "gp0",
+        "gr0",
+        "gr1",
+        "gr2",
+        "gr3",
+        "gr4",
+        "gr5",
+        "gs0",
+        "gs1",
+        "gs2",
+        "gs3",
+        "gs4",
+        "gs5",
+        "gx0",
+        "gx1"
+      ]
+    },
+    "h": {
+      "hours": 2.20763,
+      "trials": [
+        "h0",
+        "hp0",
+        "ht0",
+        "ht1"
+      ]
+    }
+  },
+  "method": "Balance immediately before first rental minus balance after the last deletion. Hours approximate wall time from launch request to deletion acknowledgment. No prior campaign charges included."
+}

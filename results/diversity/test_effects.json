@@ -1,0 +1,34 @@
+{
+  "primary": {
+    "split": "test",
+    "stories": 2000,
+    "seed": 731,
+    "draws": 10000,
+    "before_sha256": "b175b83569d1f4fee4d43ea3e2fafe14476011057686b307abd6c989c76d0e46",
+    "after_sha256": "115455b32bce1562a56bc0d3c080c6fb41a4b5bc40e2f864896bd2f9b48447e9",
+    "before_bpc": 0.5636378011600449,
+    "after_bpc": 0.5382373001215885,
+    "delta_bpc": -0.02540050103845636,
+    "delta_ci95": [
+      -0.02620851554480933,
+      -0.024600543578375163
+    ],
+    "stories_improved": 1884
+  },
+  "economy": {
+    "split": "test",
+    "stories": 2000,
+    "seed": 731,
+    "draws": 10000,
+    "before_sha256": "b175b83569d1f4fee4d43ea3e2fafe14476011057686b307abd6c989c76d0e46",
+    "after_sha256": "88dafe645d0d8721a346aa48f1512bd5cb4b057bea628f10468e76917ed15ddd",
+    "before_bpc": 0.5636378011600449,
+    "after_bpc": 0.5397965112237827,
+    "delta_bpc": -0.02384128993626224,
+    "delta_ci95": [
+      -0.0246501124657113,
+      -0.023038953625507858
+    ],
+    "stories_improved": 1845
+  }
+}

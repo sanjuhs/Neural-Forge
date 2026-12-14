@@ -1,6 +1,20 @@
 # Neural Forge
 
-**How much language modeling fits in a 10 mm² SKY130 design?** Our best integer decoder, D82, scored **0.561879 bits per character** on 5,000 held-out TinyStoriesV2-GPT4 stories and **0.563378** on a second 1,000. The 0.40 target remains open. We trained 93 runs on four RTX 4090s, screened 197 designs and verified 156 integer variants. The RunPod campaign spent **$15.85 of $20**. All four pods were terminated.
+**The latest SKY130-screened decoder scored 0.538237 bits per character on 2,000 held-out TinyStories and 0.541836 on another 1,000.** It combines a five-layer low-bit network with a 384-token history and a learned confidence gate. On the same text it reduced loss by 4.51% and 4.59% against D82. The 0.40 target remains open.
+
+[Results and hardware trade-offs](results/diversity/) · [All ten predictor families](results/diversity/EXPERIMENTS.md) · [Reproduce or sample](lab/) · [Checkpoints](results/diversity/checkpoints/) · [Offline dashboard](https://github.com/sanjuhs/Neural-Forge/raw/refs/heads/main/results/diversity/dashboard.html)
+
+| Model | Dev BPC | Test BPC | Confirmation BPC | SRAM banks | Engines |
+|---|---:|---:|---:|---:|---:|
+| Primary | 0.519798 | 0.538237 | 0.541836 | 8 | 4 |
+| Economy | 0.521560 | 0.539797 | 0.543202 | 6 | 3 |
+| D82 control | 0.544922 | 0.563638 | 0.567892 | 8 | 3 |
+
+The additional campaign ran 139 GPU training jobs and cost $15.76. All eight pods were terminated. Both hybrid images passed software replay and isolated [confidence controller](lab/gatertl/) RTL checks. The memory footprint and cycle budgets are estimates pending full-chip integration.
+
+## Earlier D82 campaign
+
+**How much language modeling fits in a 10 mm² SKY130 design?** The previous integer decoder, D82, scored **0.561879 bits per character** on 5,000 held-out TinyStoriesV2-GPT4 stories and **0.563378** on a second 1,000. The 0.40 target remains open. We trained 93 runs on four RTX 4090s, screened 197 designs and verified 156 integer variants. The RunPod campaign spent **$15.85 of $20**. All four pods were terminated.
 
 [Research report](results/overnight/README.md) · [Reproduce the results](results/overnight/REPRODUCE.md) · [Download the dashboard](https://github.com/sanjuhs/Neural-Forge/raw/refs/heads/main/results/overnight/dashboard.html) · [Trainable weights](results/overnight/primary/weights.pt) · [SKY130 engine](physical/engine/README.md)
 
@@ -13,7 +27,7 @@ Both use five multi-query attention layers with 2-bit feed-forward matrices and 
 
 ![D82 token path, ROM allocation and SRAM comparison](results/overnight/architecture.svg)
 
-## Generate a sample
+### Generate a D82 sample
 
 A little-endian host and a C++20 compiler are sufficient. The command generates up to 200 tokens with seed 17. The [unedited sample](results/overnight/primary/seed17.txt) illustrates the model's limited long-range coherence.
 
@@ -25,7 +39,7 @@ runs/decoder --sample results/overnight/primary/fixed.bin 17 200
 
 Open the downloaded `dashboard.html` locally to compare SRAM, ROM, development loss and cycle estimates. The default schedule includes a stall allowance. The [holdout report](results/overnight/README.md) includes paired uncertainty estimates and the limitations of the search.
 
-## What has been built
+### D82 hardware evidence
 
 The GPU trains the models. The [integer software decoder](fixed/README.md) covers inference from BOS through sampling. Both ROM images survived bank export and readback, and the [projection RTL](fixed/VECTORS.md) matched 11,328 row sums per model at the first cache overwrite. Sharing an activation across 16 rows reduced estimated energy per word by 7.63% on one D82 trace of a placed engine. Full-chip energy remains unknown.
 
