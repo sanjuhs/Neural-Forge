@@ -1,0 +1,38 @@
+{
+  "plan": {
+    "variant": "bank128",
+    "steps": 25000,
+    "lr": 0.003,
+    "seed": 377,
+    "context": 144,
+    "tokens": 8192,
+    "every": 2500,
+    "solo": true,
+    "side_lr": 0.003
+  },
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 144,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "stream": "723aa18148e11d416b331561b7b2ad3a0758800011c7ed358ffd6b69f3fe2c11",
+  "torch": "2.8.0+cu128",
+  "device": "NVIDIA GeForce RTX 4090",
+  "source": {
+    "lab/models.py": "0d82ca67d30a0fbe1ecc93e0b1ccd80c10778074f732f6e0f489e78cd640f098",
+    "lab/train.py": "4781ed2fe8f0d3cc40d79a2566686c888061b33a2800497af41c7ea462b8d615",
+    "lab/delta.py": "e2b5017cfeb7cdb1ea996a57f5ba6f8f6057f402a0b24021217983e4d0a18229",
+    "lab/fsm.py": "1e47e22d83946f4222aa867d8f8cc871ff8bbc68b5147dce1ef3bc7da0e8a07d",
+    "night_model.py": "650de4c8e8e79c6f8c5a9d508599566210a67633d1b83a9a31f49e04cdeb65fc",
+    "night_eval.py": "7d6348fc12080b76096487c4f02bf143d8969425f1af247ff59b84f29dc4a079",
+    "night_train.py": "d2338897ae45a405301406f00d11964fa3b5c6fbe7ab6556e611c7c55ce1a721"
+  }
+}

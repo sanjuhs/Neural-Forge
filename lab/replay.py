@@ -25,6 +25,9 @@ def budget(plan,cfg):
         return dict(**screen(c['rom_bytes'],c['sram_bytes'],c['cycles']),engines=4,detail=c)
     if v in fsm.VARIANTS:
         extra=fsm.cost(cfg,v)
+    elif v in ('slow128','mixed128','slow8','slowpair8'):
+        from lab import slow
+        extra=slow.cost(cfg,v)
     elif v in faststate.VARIANTS:
         extra=faststate.cost(cfg,v)
     elif v in ('cast','dialog'):

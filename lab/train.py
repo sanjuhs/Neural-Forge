@@ -109,6 +109,10 @@ def train(plan, out, corpus, basepath, device='cuda', deadline=None):
     if plan.get('scale') in ('sparse','swap'):
         from lab.refine import pack as export,edits
         log['source']['lab/refine.py']=digest(Path('lab/refine.py'))
+    if plan['variant'] in ('slow128','mixed128','slow8','slowpair8'):
+        from lab.slow import prior_path
+        log['source']['lab/slow.py']=digest(Path('lab/slow.py'))
+        log['prior_sha256']=digest(prior_path())
     if plan['variant'] in ('keycount','writecount'):
         log['source']['lab/memory.py']=digest(Path('lab/memory.py'))
     if plan['variant'] in ('cast','dialog'):

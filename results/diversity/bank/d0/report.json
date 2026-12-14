@@ -1,0 +1,15 @@
+{
+  "stories":192, "targets":40676, "chars":149864, "bytes":149912,
+  "image_bytes":229904,
+  "gpu_bpc":1.08399338673721, "q9_softmax_bpc":1.08399341190184,
+  "max_target_nats_error":1.0046837459754e-06, "max_peak_nats_error":7.39615537981297e-07,
+  "integer_bpc":1.08399021933936, "integer_bpb":1.08364313884861, "target_floors":0,
+  "reset_every_token_bpc":1.61222541025552,
+  "all":{"targets":40676,"top1_hits":16204,"bits_per_token":3.99378282601714,"reset_every_token_bits_per_token":5.9399780923034},
+  "lane_age":{"current":1794769,"1_2":1799166,"3_8":1229838,"9_32":324386,"33_144":22802,"145_plus":132,"never_written":35435},
+  "positions_1_32":{"targets":6144,"top1_hits":3393,"bits_per_token":2.89494105564122,"reset_every_token_bits_per_token":5.43988612734764},
+  "positions_33_144":{"targets":21371,"top1_hits":8250,"bits_per_token":4.02832639245648,"reset_every_token_bits_per_token":5.93016113348433},
+  "positions_145_plus":{"targets":13161,"top1_hits":4561,"bits_per_token":4.45066705053012,"reset_every_token_bits_per_token":6.18937884145711},
+  "first_occurrence":{"targets":19140,"top1_hits":6527,"bits_per_token":4.46085606861028,"reset_every_token_bits_per_token":6.38607581740507},
+  "repeat":{"targets":21536,"top1_hits":9677,"bits_per_token":3.57867408422518,"reset_every_token_bits_per_token":5.54351122480504}
+}

@@ -75,6 +75,9 @@ class System(nn.Module):
         self.frozen=plan.get('freeze',False)
         if variant in fsm.VARIANTS:
             self.side=fsm.Branch(cfg,variant)
+        elif variant in ('slow128','mixed128','slow8','slowpair8'):
+            from lab.slow import Branch
+            self.side=Branch(cfg,variant)
         elif variant in ("agecopy","agecount"):
             from lab.faststate import Branch
             self.side=Branch(cfg,variant)
