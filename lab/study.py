@@ -120,7 +120,7 @@ def source_manifest():
     files = [Path(p) for p in ['lab/PROTOCOL.md','lab/study.py','lab/replay.py','lab/data.py',
                                 'lab/streams.py','lab/build.sh','lab/probe.cpp','lab/codec.cpp',
                                 'fixed/decoder.cpp','lab/fsm.hpp','lab/kv.hpp','lab/faststate.hpp',
-                                'lab/role_net.hpp','lab/memory.hpp','night_effect.py','budget.py']]
+                                'lab/role_net.hpp','lab/memory.hpp','lab/gate.hpp','night_effect.py','budget.py']]
     return {str(p):digest(p) for p in files}
 
 

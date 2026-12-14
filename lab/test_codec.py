@@ -137,6 +137,8 @@ def measure():
             result.update(correction='ROL1', fsm_source_sha256=digest(HERE/'role_net.hpp'))
         elif data.startswith(b'MEM1'):
             result.update(correction='MEM1', fsm_source_sha256=digest(HERE/'memory.hpp'))
+        elif data.startswith(b'GAT1'):
+            result.update(correction='GAT1', fsm_source_sha256=digest(HERE/'gate.hpp'))
         elif data.startswith(b'FST1'):
             result.update(correction='FST1', fsm_source_sha256=digest(HERE/'faststate.hpp'))
         else:

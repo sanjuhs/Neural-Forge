@@ -22,6 +22,7 @@
 #ifdef NF_CODEC_FASTSTATE
 #include "faststate.hpp"
 #include "role_net.hpp"
+#include "gate.hpp"
 #include "memory.hpp"
 #endif
 
@@ -166,6 +167,7 @@ struct Predictor {
 #ifdef NF_CODEC_FASTSTATE
     std::unique_ptr<nf::FastState> fast;
     std::unique_ptr<nf::RoleNet> role;
+    std::unique_ptr<nf::Gate> gate;
     std::unique_ptr<nf::Memory> memory;
 #endif
     Predictor(const Bytes& rom, const Bytes& correction)
@@ -185,6 +187,12 @@ struct Predictor {
             memory=std::make_unique<nf::Memory>(correction);
             check(size_t(memory->vocab())==logits.size() && memory->context()==header[5],
                   "Memory vocabulary or window mismatch");
+            return;
+        }
+        if (correction.size()>=4 && correction.size()!=4096 && !std::memcmp(correction.data(),"GAT1",4)) {
+            gate=std::make_unique<nf::Gate>(correction);
+            check(size_t(gate->vocab())==logits.size() && gate->context()==header[5],
+                  "Gate vocabulary or window mismatch");
             return;
         }
         if (correction.size()>=4 && correction.size()!=4096 && !std::memcmp(correction.data(),"ROL1",4)) {
@@ -221,6 +229,7 @@ struct Predictor {
 #ifdef NF_CODEC_FASTSTATE
         if (fast) fast->reset();
         if (role) role->reset();
+        if (gate) gate->reset();
         if (memory) memory->reset();
 #endif
     }
@@ -238,6 +247,7 @@ struct Predictor {
 #ifdef NF_CODEC_FASTSTATE
         if (fast) fast->apply(token,logits.data());
         if (role) role->apply(token,logits.data());
+        if (gate) gate->apply(token,logits.data());
         if (memory) memory->apply(token,logits.data());
 #endif
         for (auto& v : logits)

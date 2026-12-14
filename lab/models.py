@@ -78,6 +78,9 @@ class System(nn.Module):
         elif variant in ('slow128','mixed128','slow8','slowpair8'):
             from lab.slow import Branch
             self.side=Branch(cfg,variant)
+        elif variant in ('margin','clearance'):
+            from lab.gate import Branch
+            self.side=Branch(cfg,variant)
         elif variant in ("agecopy","agecount"):
             from lab.faststate import Branch
             self.side=Branch(cfg,variant)
@@ -122,4 +125,6 @@ class System(nn.Module):
 
     def forward(self, ids):
         out=self.net(ids) if self.net else 0
+        if self.plan['variant'] in ('margin','clearance'):
+            return out+self.side(ids,out)
         return out+self.side(ids) if self.side else out

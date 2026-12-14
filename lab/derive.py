@@ -37,7 +37,7 @@ def derive(root, parent, context=None, kv=None, remove=False):
     side = None
     if not remove and (src/'side.bin').is_file():
         side = bytearray((src/'side.bin').read_bytes())
-        if side[:4] in (b'FST1',b'MEM1',b'ROL1'):
+        if side[:4] in (b'FST1',b'MEM1',b'ROL1',b'GAT1'):
             if struct.unpack_from('<H',side,10)[0]!=prev.context:
                 raise ValueError('Context out of sync')
             struct.pack_into('<H',side,10,cfg.context)

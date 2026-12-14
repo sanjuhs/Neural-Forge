@@ -113,6 +113,9 @@ def train(plan, out, corpus, basepath, device='cuda', deadline=None):
         from lab.slow import prior_path
         log['source']['lab/slow.py']=digest(Path('lab/slow.py'))
         log['prior_sha256']=digest(prior_path())
+    if plan['variant'] in ('margin','clearance'):
+        log['source']['lab/faststate.py']=digest(Path('lab/faststate.py'))
+        log['source']['lab/gate.py']=digest(Path('lab/gate.py'))
     if plan['variant'] in ('keycount','writecount'):
         log['source']['lab/memory.py']=digest(Path('lab/memory.py'))
     if plan['variant'] in ('cast','dialog'):

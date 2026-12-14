@@ -28,6 +28,9 @@ def budget(plan,cfg):
     elif v in ('slow128','mixed128','slow8','slowpair8'):
         from lab import slow
         extra=slow.cost(cfg,v)
+    elif v in ('margin','clearance'):
+        from lab import gate
+        extra=gate.cost(cfg,v)
     elif v in faststate.VARIANTS:
         extra=faststate.cost(cfg,v)
     elif v in ('cast','dialog'):
