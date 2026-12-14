@@ -1,0 +1,1 @@
+{"step": 40000, "tokens": 655360000, "scored_targets": 655360000, "q": 0.0, "loss": 1.234807, "grad_norm": 0.2786, "proxy_bpc": 0.4402991, "elapsed": 1327.59, "effective_tps": 495275}
