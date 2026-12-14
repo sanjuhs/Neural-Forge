@@ -1,0 +1,41 @@
+{
+  "rule": "lab/PROTOCOL.md",
+  "ledger": "c1cb91b7c9368137bc4f73507b0a969249e050fe8866b1e6cc9d42c3203faf81",
+  "manifest": "a00cdf07acd55b1152859b28f4a2513a573c8d93d04505d68e0ee4db3bf75d13",
+  "source": {
+    "lab/PROTOCOL.md": "8655b486785919b0382d30e0a2d8468aa1dc22c84f103e3b1258b4c816a03d44",
+    "lab/study.py": "f3b211a19ba23d793ff33c1664d31493c339383cf72af9e14fb5d333621e206a",
+    "lab/replay.py": "4c89df8a68d7e36047908e43371a5df391c3ea7fbcb1d2dc1ebf836ddb5c966f",
+    "lab/data.py": "c1bc85fd9b20dfbd556c1b7bad073b4eba402a00a83585eacf16fd8e211c19d5",
+    "lab/streams.py": "78589977f20a85a88724ef74751d9da1853fed231480dc6db6a0e98ef60fa1ec",
+    "lab/build.sh": "ab698e5e9dab0e35089c42c4e075103095cc0c7a50443c93e886bfbb7227947f",
+    "lab/probe.cpp": "a3966877f20a677714705e0879e7e5b7333c099057ab2cb0490db435c1a8e4a8",
+    "lab/codec.cpp": "d36a4e9368540277c997186a720c96f0bd5e641dd6ab334755d8a3a9872de3ac",
+    "fixed/decoder.cpp": "ea01dd2135c216681866c98966ea5d5d46ad03769685b702bd7a0d949b01991b",
+    "lab/fsm.hpp": "6373ae0571cd1c0c071430ec7e311b6c33d9e042b6c9b8df4225de4abb81e4bc",
+    "lab/kv.hpp": "9e9831586136f4be68b3069a8aaf5dba6628d8afedb92bf64325b154ef89b2c3",
+    "lab/faststate.hpp": "68814c5f9a297291b2a5903cdefc40dd1a519be2153252ecd098fa0046afa188",
+    "lab/role_net.hpp": "a4d0e77beea6920c87c941f89971688ae05b54fd6d8b83e419482f376146e5a7",
+    "lab/memory.hpp": "dff64e3147d3f265476ef0c3c61d3ec96b022d1959a22b4e2ad5e1f584286e87",
+    "lab/gate.hpp": "9c0a1ae37fb42a29c2b70be5267ac992b787a8b2671c57dfcaed80f214b298ed",
+    "night_effect.py": "95d3d521e764969b9ee04d5e975d89384690e66675126d3365708706a6005747",
+    "budget.py": "68ca47a3c9c13485442c06d436db95a6f1b389fab950121af72edbcd9b0bb0dc"
+  },
+  "choices": {
+    "control": {
+      "name": "D82",
+      "deployment": "0eadf9f71dc4e7dda73e21578ad5c490a63ba4510622c48e149bfe41dcb4053f",
+      "dev": "cd1b8f7e9e12e9027f06ca1e090bcd3fa537016a008f0fa5fb6ebfee32cbf679"
+    },
+    "primary": {
+      "name": "fx1k8w140",
+      "deployment": "725da6879d1d8a841f9384dc4cef8229a4aabf5154a2ffab1a584d0e4227e075",
+      "dev": "48ba6fa8e1262b7a7556521ba39258ea4217afc55728d72ad423ecc3b0e9535c"
+    },
+    "economy": {
+      "name": "gx0k6w124",
+      "deployment": "fea3f158e209cea003257fee054887c1b9bd2414c9e9d3223af465e87615b1c6",
+      "dev": "cba8b5c8141333e8dca629f114104ee07131761ea314d1be66bf42df27d4514a"
+    }
+  }
+}

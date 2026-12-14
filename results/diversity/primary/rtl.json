@@ -1,0 +1,55 @@
+{
+  "scope": "Standalone GAT1 RTL against the C++ oracle on one development story.",
+  "deployment": "fx1k8w140",
+  "deployment_sha256": "725da6879d1d8a841f9384dc4cef8229a4aabf5154a2ffab1a584d0e4227e075",
+  "source_sha256": {
+    "selected.py": "cd8d5a1ff24ed812258d448bcd564023e71350217d7030bb963f5315068940cd",
+    "../rtl/selected.py": "8a651cb58607e8ce3633609f82340e78df605587115ee082277d1054831ba3d6",
+    "../rtl/report.py": "29001a6c75a1b87ff6cb64a2760cfd09b35b1f81e0925ed1884860c5ea1e6d2d",
+    "../rtl/vectors.py": "290299a5167d2620fd2aea51eecb489de0e6cabef57c07507d4fa079277c33cc",
+    "gate.sv": "70a2a19d2387e0468722f01867ed5a8ccbb7aa098a3944ef43519a1ec88a483b",
+    "bench.sv": "7521b61cffdf06daa8659591551acf89e5323ee76a3efa3a4cbd05351b51500c",
+    "oracle.cpp": "d7967c72a6386ecc233bc100adbbd3b994cb1f283afcfb0f6a27d1a539f22fe8",
+    "../gate.hpp": "9c0a1ae37fb42a29c2b70be5267ac992b787a8b2671c57dfcaed80f214b298ed",
+    "../../fixed/decoder.cpp": "ea01dd2135c216681866c98966ea5d5d46ad03769685b702bd7a0d949b01991b",
+    "../kv.hpp": "9e9831586136f4be68b3069a8aaf5dba6628d8afedb92bf64325b154ef89b2c3"
+  },
+  "stages": [
+    "RTL"
+  ],
+  "allowance": 20864,
+  "compared_logits_per_stage": 841728,
+  "latency_sum_per_stage": 7104981,
+  "max_issue_interval": 18356,
+  "runs": {
+    "fx1k8w140": {
+      "rom_reads": 606636,
+      "ram_reads": 1430755,
+      "ram_writes": 610339,
+      "max_issue_interval": 18356,
+      "side_sha256": "0a3810e0fa6af3f0fc724fd497fbb4a7c595138589d3e442ab94732849e50ca3",
+      "inputs_sha256": "0d4d9bd46cfd72b148d7415f8b3885d1c597c962b0b2689a2e261986b891b9a1",
+      "answers_sha256": "0dd1482419a785cd9369df2b4333d33d6b40dc278f5dcca826fcac594878e53c",
+      "vectors_sha256": "39c4a13e6a1eafcc56d516b65dec442143c15d586fe49429972b454820ae2d1a",
+      "steps": 411,
+      "compared_logits": 841728,
+      "latency_sum": 7104981,
+      "max_latency": 18355,
+      "min_rom_spacing": 10,
+      "overwrites": 26,
+      "code_mask": "7bff",
+      "bin_mask": "ff",
+      "tied_peaks": 1,
+      "high_bank_selections": 236,
+      "outputs_at_high_limit": 0,
+      "outputs_at_low_limit": 0,
+      "source": "dev",
+      "story": 5,
+      "dev_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+      "variant": "clearance",
+      "kv": 8,
+      "context": 140,
+      "backbone_sha256": "0209a8320bb5ddc55e46310820ccc57aa7bbc42241ce9822e11dd72cbaad755f"
+    }
+  }
+}

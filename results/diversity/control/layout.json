@@ -1,0 +1,225 @@
+{
+  "name": "D82",
+  "logical_bytes": 1171401,
+  "alignment_bytes": 3,
+  "unused_rom_bytes": 8244,
+  "unused_sram_bytes": 1792,
+  "descriptor_byte": 1157568,
+  "side_byte": null,
+  "side_bytes": 0,
+  "stripe": "word n to bank n mod B, row floor(n/B)",
+  "bank_sha256": [
+    "8d35ee525f611f6e6f7a82ab8acb95e8ab5ca9e08b498ebb1bedc0ff6ae560e0",
+    "29c26942250fa158f1bab09711a22ae3e1c39a323041aad8b6349212607886fa",
+    "dde75dee48590f43b878243fe4da9b923ab9606626475e274efb95f852df8bf9",
+    "97fe1c51647ea236bb6e9f86e862de1397c89c8bc321737beb3442cd6f630629",
+    "6af72b3cc31691af9d74a6544a69e80a793e7fb7ef5da03ffa47fd775f730730",
+    "bbcffa0483137368247955fb6589838d19a553a318af9434749d04d56005c8fe",
+    "a7007861669ecc4d05b3b1bcb582bb51894cb879df934c594ba763804cdfda11",
+    "46297c6779c6e929f21e80e06826b1c46a350839b0447e7c2bfee29bbc22f1f3",
+    "938b241e37f3c820ea5b455db20cd16843c5467bd7752acc01eb47e60c57fed3",
+    "ef70081dcaf0578cdb0dd9b0b825ee8744dd0169986d4a84a05a78ace9203872",
+    "be6ae573185037f33793fd75440d0276e9ddf342ba653dc9b4becc37ce964257",
+    "4818891a66521fdfc0ef24c875b3cfa2b6fdbe3d7103e501ed07e6df99e14dba",
+    "29f5a5f6d04802ee2a18cb94349a231682202f64243ffc65119fed0c9c0c3101",
+    "b165a3afe915f10c8b019c9bb47c48a900112b84cc4dc042e0e2901ac3a6cfc1",
+    "b12a545c0062287b69b2ca9ef22a952f4294b480c19256d77950acf8a7f6fbb9",
+    "9633233f7049129cac1c32b40071b4fdb14eb97693681ea036b58277ef3b8401",
+    "6193a77058b286ea0d5fcdc01c04a7b11a14a52556e343c61ed447e64cad942f",
+    "5ede052bc959880e9c965c61c6ad203ce74ba676ea8d532a37d1f62da9329cf6",
+    "ad00c1d473c236a6651d1a6a09fb355e039a53b0bba8d0fa5e79ae542d6a33cf",
+    "19f0eaa6a95406587d17df2ce41bb0300644737e0eb9231de034d416ee602d74",
+    "7618a0295124c1d49f49ab27510869077245a1540f5aee383fa616751a72f64c",
+    "2465ff2c310ace28545b04220284cf15a028df598e99dd2955436d610fd860c2",
+    "7cc1e67c7b8c4f3ac30c1515081caaf48e97299f63888c5e6a70d93fd1de3ed9",
+    "83f7088401d437e9e83018f0879bbbb20cfa386d3b260682b9fba0124837ca95",
+    "7cd6eb49f9c65064fc49b8b5bb2cd2fe9c7fc4e44c1113497b42da5b09daede1",
+    "fa4af8d7cbd6ec98c907671ad211ecaff9d7d168647f2201e3c41627320fb057",
+    "c01d2ae13d4dae5111e6307f899e661c662dc3bdfe04e13986a5e173c30aa105",
+    "43c5530ae7562a087926770d824fe64f62e80c14913b1f37945bd1c9805ef877",
+    "183768a32e5bae421bb076b347002eef2740d8019c288de9cdb7b68aa5c0f3cd",
+    "4c80438dbebef517af8a088481121182f3bd2f7abd27243763e47ed695481f85",
+    "24767102c4110952842ee85b567c299ae06e5d136b39fe8a62d2df84e61c1f90",
+    "a52ed1b6fea89b07b364f126f48c9c7e6f4540c6c21c7230e79c3ab1a5e73a8b",
+    "576594e101c03dbf78ee0eec28c8eeb2d0b575765ed7a0f1886f4f4ffba4a6e2",
+    "6c38084595e42a083e79e07cefdbb8e213c44cf2f0fd24d6b565cc0e60b23936",
+    "7919c76daab044624e8c28f98f13bc9e12ec25bc4fc7f79b20d024ee173a8d8e",
+    "5c49ff89a4bcb00437207f0744fbe6c96c4f29916f750dfddd661bc82ac2b39d",
+    "443a1ce34daa6a7abefc7977034a98b448bc382724923084fbd150c03cf7cd63",
+    "3d001aa94c488811568cf6508c0103f4bd50125a763b1af8dd1e3483d11ba19a",
+    "8d83ad4f85c99403d880c0591d7839ad6ceb4f979c21338319d6d527526279cf",
+    "d52a4dc73c9d60704d2c881816fd61439b2540a0ec1394dc710f226892d0b40d",
+    "77f3129f5c3ee9e1345a7e522ac4ed2eb5d76796c4837663c64edb35b6dff1aa",
+    "6a95f671247f575c6c3f60816e43e1498440ecd648f222d346c97f2e05832aa3",
+    "9d2a83e3d0f76eef19a578807a40589600f67974887b82c9b2daf8690d129346",
+    "6fafa60ab382737d9fb511f92d2d8ba34a215a55224250301145815e019b9b04",
+    "1380a2c9924bea210ca456da0d159cfd7bed61ebc36f9d880b86d3a25534e117",
+    "ca793890425ac67d68e9fa2bdf25382e070e66682264e4c932e67037e7ba5f61",
+    "54ad05682a3cf154ec38e6b4696ede8357e4c0e7e878c4ebcb6c373416caa8e7",
+    "2d1abd03ac281101e4507ac33f3fe8c78c6b459eaa9c615a4ddad111b374bffe",
+    "a6f4ae611937743a46ebdcedb5bbef1a051d894882a2370d9dacded141adfb43",
+    "929c614d8f0ba89b0114cc65c1794f3138e1489d2c9c6f578bf0851517952630",
+    "0547c0038dc5689f54d05c078c9e0a25111c0949dbb5d66277030aa357990793",
+    "5fdc37ef835b2ddb1fdd93c5269d206e5e180188efcd6cb268a251b41ebf7baf",
+    "9cf82309d8760a54892818caff0045859cf2afc765085f391bdf92073f9d7d6d",
+    "fa6cf4756ee3e76a8b1d0577218a3c9a35a1652680be0f7834b125d87df3eaf3",
+    "b478b89ced8d56fe47af5c5e583dfcee92f1215a1234ad57352ffed34a440f9d",
+    "44c5c7a92c1a4aa38641f795c08effe9f60a9ee6ad937812166611d8d84a620f",
+    "d98e6da063090a87881a3212141712dbef7644cff44e2487c8cd7011c842eb62",
+    "15f0f41339e9f38720901ddfcc00ad3de85d7b0625bfec07b1c3c3fabf6c53ec",
+    "5de2a332fa8507972cfdf97683c974c2a841b4caf51d41dd776e84d16c092c69",
+    "882d02816e9e7acda22075be0ebd12bbd0432daab6281687dabb5bc06d34387e",
+    "2a6809b2be689ce4cf11586c2b384238dfaf8d4b2cc05b7bdc1a46b6635bde43",
+    "5719aaa0d27ed34968d602591f1bf52dbcf9c1d8ac5f632f48e8ba3b32003199",
+    "9e3740584a1621984fe5b32f761cf49dd964940b787939fc0f44a2cb348f731b",
+    "9b94350966c18c467f823f3694ad3db60a9c6bb22f661fa3267242451ae9ac9d",
+    "8366f16c70c61907ebcd9c5da27f9e178622ece2606cd63c333df77a78532b93",
+    "7728dcdd7a51ea02d168eb44fdf5d925b6548e98f703fe068bd3ade06f48b72c",
+    "c9129a981882db1f7e50edc30eff023ebacd117fd825fa5441f813fb14c4b221",
+    "daf7eb233a66e977155be5ecabf87796b8b7a06a601f7f0f1e2fd79ff7e68c12",
+    "d25b99be1a52534b74c675b11451f774230159c9cd8f0f486be632952b578af4",
+    "6703ea7c068df4a6944f89847d906899e6395432cad0c3a03572741f5f6b3a8a",
+    "eb9da25d220cd31adb2acbec272fb7968692cb7c13f14688ffe2ed0764057797",
+    "6dd035264ab73c40fb2502f55bba56d89e1f98170bab120a0c34cddbf09fedb0"
+  ],
+  "matrix_replay": {
+    "engines": 3,
+    "usable_engines": 3,
+    "matrix_words": 287008,
+    "matrix_rom_cycles": 99025,
+    "minimum_reissue_cycles": 24,
+    "matrices": [
+      {
+        "name": "table",
+        "start_word": 0,
+        "words": 58368,
+        "rom_cycles": 20105
+      },
+      {
+        "name": "blocks.0.qkv",
+        "start_word": 58368,
+        "words": 6384,
+        "rom_cycles": 2207
+      },
+      {
+        "name": "blocks.0.out",
+        "start_word": 64752,
+        "words": 5488,
+        "rom_cycles": 1899
+      },
+      {
+        "name": "blocks.0.up",
+        "start_word": 70240,
+        "words": 17168,
+        "rom_cycles": 5929
+      },
+      {
+        "name": "blocks.0.down",
+        "start_word": 87408,
+        "words": 16688,
+        "rom_cycles": 5749
+      },
+      {
+        "name": "blocks.1.qkv",
+        "start_word": 104096,
+        "words": 6384,
+        "rom_cycles": 2207
+      },
+      {
+        "name": "blocks.1.out",
+        "start_word": 110480,
+        "words": 5488,
+        "rom_cycles": 1899
+      },
+      {
+        "name": "blocks.1.up",
+        "start_word": 115968,
+        "words": 17168,
+        "rom_cycles": 5929
+      },
+      {
+        "name": "blocks.1.down",
+        "start_word": 133136,
+        "words": 16688,
+        "rom_cycles": 5749
+      },
+      {
+        "name": "blocks.2.qkv",
+        "start_word": 149824,
+        "words": 6384,
+        "rom_cycles": 2207
+      },
+      {
+        "name": "blocks.2.out",
+        "start_word": 156208,
+        "words": 5488,
+        "rom_cycles": 1899
+      },
+      {
+        "name": "blocks.2.up",
+        "start_word": 161696,
+        "words": 17168,
+        "rom_cycles": 5929
+      },
+      {
+        "name": "blocks.2.down",
+        "start_word": 178864,
+        "words": 16688,
+        "rom_cycles": 5749
+      },
+      {
+        "name": "blocks.3.qkv",
+        "start_word": 195552,
+        "words": 6384,
+        "rom_cycles": 2207
+      },
+      {
+        "name": "blocks.3.out",
+        "start_word": 201936,
+        "words": 5488,
+        "rom_cycles": 1899
+      },
+      {
+        "name": "blocks.3.up",
+        "start_word": 207424,
+        "words": 17168,
+        "rom_cycles": 5929
+      },
+      {
+        "name": "blocks.3.down",
+        "start_word": 224592,
+        "words": 16688,
+        "rom_cycles": 5749
+      },
+      {
+        "name": "blocks.4.qkv",
+        "start_word": 241280,
+        "words": 6384,
+        "rom_cycles": 2207
+      },
+      {
+        "name": "blocks.4.out",
+        "start_word": 247664,
+        "words": 5488,
+        "rom_cycles": 1899
+      },
+      {
+        "name": "blocks.4.up",
+        "start_word": 253152,
+        "words": 17168,
+        "rom_cycles": 5929
+      },
+      {
+        "name": "blocks.4.down",
+        "start_word": 270320,
+        "words": 16688,
+        "rom_cycles": 5749
+      }
+    ]
+  },
+  "weight_words": 281344,
+  "scale_words": 5664,
+  "full_cache_stress_clocks": 391318,
+  "modeled_tokens_per_second": 102.21865592689322,
+  "scope": "Checked payload readback and projection cooldown. Other reads and SRAM use are analytical. No routed timing or whole-chip power estimate."
+}
