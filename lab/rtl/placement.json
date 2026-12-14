@@ -1,0 +1,67 @@
+{
+  "scope": "Static allocation and request replay. No concurrent backbone and FastState accesses.",
+  "fixed_sha256": "c91c916522070dabe7bc1ca995dc1db4657013cab250a316774e8c0695228ade",
+  "fixed_payload_bytes": 1171273,
+  "fixed_alignment": 3,
+  "descriptor_offset": 1157440,
+  "matrix_words": 287008,
+  "rom_banks": 72,
+  "rom_bank_bytes": 16384,
+  "side_bytes": 5136,
+  "side_reserved_bytes": 5376,
+  "free_after_reservation": 2996,
+  "side_bank": "word & 63",
+  "side_row": "4095 - (word >> 6)",
+  "sram_banks": 8,
+  "sram_bank_bytes": 4096,
+  "sram_bytes": 32304,
+  "sram_free": 464,
+  "sram_slots": {
+    "logits_or_scratch": {
+      "byte_offset": 0,
+      "size": 4096
+    },
+    "history": {
+      "byte_offset": 4096,
+      "size": 768
+    },
+    "codes": {
+      "byte_offset": 4864,
+      "size": 1024
+    },
+    "staging": {
+      "byte_offset": 5888,
+      "size": 256
+    },
+    "exponent": {
+      "byte_offset": 6144,
+      "size": 256
+    },
+    "copy_ring": {
+      "byte_offset": 6400,
+      "size": 256
+    },
+    "kv_cache": {
+      "byte_offset": 6656,
+      "size": 25200
+    },
+    "final_vector_or_scratch": {
+      "byte_offset": 32320,
+      "size": 448
+    }
+  },
+  "controls": {
+    "d4": {
+      "side_sha256": "5498adbb5ce05eb374553252600ab13b8fabb191e0b6a675ad8e8c5ad9a6c4c0",
+      "banks_in_index_order_sha256": "5e2bcf2338f7b58a29278264591c1002d3da75cc1cc77d9a6f65ecca598cd334",
+      "side_reads": 1284,
+      "min_same_bank_gap": 80
+    },
+    "d5": {
+      "side_sha256": "8c2991086547887e10dfe52f7e101149b20c29ce0ddcd14100b8b3b09084f8bf",
+      "banks_in_index_order_sha256": "8903b65ea3ce83a43481a1013e4c1a8a2222515dacce4cf71ace88ff6d98df4b",
+      "side_reads": 1284,
+      "min_same_bank_gap": 80
+    }
+  }
+}
