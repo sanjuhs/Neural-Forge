@@ -1,0 +1,81 @@
+{
+  "name": "fr3",
+  "variant": "writecount",
+  "kv": 6,
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 160,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "budget": {
+    "rom_bytes": 1179097,
+    "sram_bytes": 29952,
+    "cycles": 398203,
+    "rom_banks": 72,
+    "sram_banks": 8,
+    "macro_mm2": 5.624710554,
+    "memory_ok": true,
+    "cycles_ok": true,
+    "engines": 4,
+    "base_cycles": 373648,
+    "stall_cycles": 5601,
+    "detail": {
+      "rom_bytes": 7184,
+      "sram_bytes": 2496,
+      "cycles": 18954,
+      "assumptions": "352 packed symbols with learned actions, 6 bits per output for evidence and count, group staging. Serial ten-clock x32 reads, 16 clocks per memory event, in-place Q9 logits. Excludes common decoder, mixer and sampling."
+    }
+  },
+  "model_sha256": "1b0f2a355ace52f040249fb40c2e85cfd5f0d1713cc0db89ade7c7be0a3d0c54",
+  "rom_sha256": "41280c307886b395b6e4c89f681b9482ba4b0241e8504055f403911d045da383",
+  "side_sha256": "6d4a1c4eefe8767c612b68be02ad73bcfa82c878f2e3f928de1f1c6c0edb836d",
+  "policy": {
+    "q08": [
+      2,
+      3,
+      11,
+      19,
+      0,
+      0,
+      7,
+      9,
+      21,
+      0,
+      8,
+      3,
+      11,
+      3,
+      0,
+      0,
+      12,
+      0,
+      0,
+      9,
+      0,
+      9,
+      0,
+      0,
+      10,
+      39,
+      0,
+      46,
+      0,
+      0
+    ],
+    "temperature": 0.9846153846153847,
+    "calibration_range": [
+      6500,
+      6596
+    ],
+    "calibration_targets": 20768,
+    "calibration_sha256": "239276542bfd92bb398909921ea62c48622e1f5510133369e14dff21a96b8ff7"
+  }
+}

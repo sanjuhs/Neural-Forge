@@ -1,0 +1,121 @@
+{
+  "id": "gr3",
+  "variant": "writecount",
+  "assignments": {
+    "1": 4114,
+    "0": 3139,
+    "2": 619,
+    "3": 320
+  },
+  "original": {
+    "split": "dev",
+    "stories": 192,
+    "targets": 40676,
+    "chars": 149864,
+    "bytes": 149912,
+    "bits": 78341.53129983378,
+    "bpc": 0.5227508360902804,
+    "bpb": 0.5225834576273666,
+    "backbone_diagnostics": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rom_sha256": "a9be81d363ce6a5377a663df37cdaf9cc739da68216e0cc2c9fe7e6c83c212c6",
+    "side_sha256": "2e9d5ec9b1f8660bd62c205752e62e6bb4058f7043b9a9c43b8bf125cf6d2483",
+    "exe_sha256": "c8e8546fe07808b508f713e0787bc379eada9b861d736046193d4487e3d30fda",
+    "split_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+    "trace_sha256": "f59ddd4e72b7145677d41da853f08cdc12aa930ea3fcbacac46d81378009641e"
+  },
+  "interventions": {
+    "one_per_occurrence": {
+      "split": "dev",
+      "stories": 192,
+      "targets": 40676,
+      "chars": 149864,
+      "bytes": 149912,
+      "bits": 78454.06689209049,
+      "bpc": 0.5235017542044152,
+      "bpb": 0.5233341353066499,
+      "backbone_diagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rom_sha256": "a9be81d363ce6a5377a663df37cdaf9cc739da68216e0cc2c9fe7e6c83c212c6",
+      "side_sha256": "288b94434743c7d9b2ca8d5dd284a5300920e593d8bc233af68ed94c21244491",
+      "exe_sha256": "c8e8546fe07808b508f713e0787bc379eada9b861d736046193d4487e3d30fda",
+      "split_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+      "trace_sha256": "35383d03e313c47977dd2d0ce47305d24361d553505f1aeb8007859599e111a2"
+    },
+    "disable_count": {
+      "split": "dev",
+      "stories": 192,
+      "targets": 40676,
+      "chars": 149864,
+      "bytes": 149912,
+      "bits": 78505.03484190711,
+      "bpc": 0.5238418488890402,
+      "bpb": 0.523674121097091,
+      "backbone_diagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rom_sha256": "a9be81d363ce6a5377a663df37cdaf9cc739da68216e0cc2c9fe7e6c83c212c6",
+      "side_sha256": "3ea0dbe8d7fc83bdc89a206ef8a3b80301144466da7334ed170bfdddfb41f6cb",
+      "exe_sha256": "c8e8546fe07808b508f713e0787bc379eada9b861d736046193d4487e3d30fda",
+      "split_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+      "trace_sha256": "224630c527548636a48a2371c61557d59513f19cb7e84d7e494f06afd3628080"
+    },
+    "permuted": {
+      "split": "dev",
+      "stories": 192,
+      "targets": 40676,
+      "chars": 149864,
+      "bytes": 149912,
+      "bits": 78605.00608089441,
+      "bpc": 0.5245089286345914,
+      "bpb": 0.5243409872518171,
+      "backbone_diagnostics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rom_sha256": "a9be81d363ce6a5377a663df37cdaf9cc739da68216e0cc2c9fe7e6c83c212c6",
+      "side_sha256": "3d8773a3b707cb37863002b821c6fb8cfd4a49e61c3f4337483ebda562dfdc92",
+      "exe_sha256": "c8e8546fe07808b508f713e0787bc379eada9b861d736046193d4487e3d30fda",
+      "split_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+      "trace_sha256": "37747c20aa2435a4aff424c55d576e2db66fb97df465e830620b57e07c691ed1"
+    }
+  },
+  "delta_bpc": {
+    "one_per_occurrence": 0.0007509181141348575,
+    "disable_count": 0.0010910127987597829,
+    "permuted": 0.0017580925443110296
+  }
+}

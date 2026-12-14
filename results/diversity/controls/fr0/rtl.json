@@ -1,0 +1,51 @@
+{
+  "scope": "Standalone FastState RTL against the C++ oracle on one development story.",
+  "deployment": "fr0",
+  "deployment_sha256": "6132711e611ecacf715775d9d35cd3f236158286e57291520b2f137196ce8ac1",
+  "source_sha256": {
+    "selected.py": "8a651cb58607e8ce3633609f82340e78df605587115ee082277d1054831ba3d6",
+    "report.py": "29001a6c75a1b87ff6cb64a2760cfd09b35b1f81e0925ed1884860c5ea1e6d2d",
+    "vectors.py": "290299a5167d2620fd2aea51eecb489de0e6cabef57c07507d4fa079277c33cc",
+    "faststate.sv": "b7a9f6b59add22ce6a9ed22850bc71dfb6476f9bce11bbb968aa91f1267f2e1a",
+    "bench.sv": "c099fd873a36ba9671ce6e9ddc67cf14c99d2aeacc8220fc7d00e5c26d91aa8f",
+    "oracle.cpp": "206c441c6859e02e6b5ce7613c6752f5fb05a314969a1350745386df9cfbedbe",
+    "../faststate.hpp": "68814c5f9a297291b2a5903cdefc40dd1a519be2153252ecd098fa0046afa188",
+    "../../fixed/decoder.cpp": "ea01dd2135c216681866c98966ea5d5d46ad03769685b702bd7a0d949b01991b",
+    "../kv.hpp": "9e9831586136f4be68b3069a8aaf5dba6628d8afedb92bf64325b154ef89b2c3"
+  },
+  "stages": [
+    "RTL"
+  ],
+  "allowance": 17920,
+  "compared_logits_per_stage": 841728,
+  "latency_sum_per_stage": 5893353,
+  "max_issue_interval": 15408,
+  "runs": {
+    "fr0": {
+      "source": "dev",
+      "story": 5,
+      "dev_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+      "variant": "agecopy",
+      "kv": 6,
+      "context": 160,
+      "backbone_sha256": "1d2d52c8459438765f4299729d5e1143af1260d8262a671aaf357a4df4bcafe5",
+      "steps": 411,
+      "rom_sha256": "d974aaf6a5054e84fb027afa6345b64633612a2a57834be1a2f99d2221245307",
+      "inputs_sha256": "a0d6e9ff59c44725aef52a136b31b0691492fd1e6043f5bec0c3e697049eec4a",
+      "answers_sha256": "3b73a88bb6bde37b903e92aa39e33637700a0174436835fcb3f9e65fa6e03880",
+      "vectors_sha256": "4c254bfa118706be6b43e1c123d080d5197d359d6b45359504251f7f6ac58fe4",
+      "rom_reads": 527724,
+      "ram_reads": 1009891,
+      "ram_writes": 610339,
+      "max_issue_interval": 15408,
+      "compared_logits": 841728,
+      "latency_sum": 5893353,
+      "max_latency": 15407,
+      "min_rom_spacing": 10,
+      "overwrites": 26,
+      "code_mask": "7bff",
+      "outputs_at_high_limit": 0,
+      "outputs_at_low_limit": 0
+    }
+  }
+}

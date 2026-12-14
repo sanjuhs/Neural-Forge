@@ -1,0 +1,26 @@
+{
+  "split": "dev",
+  "stories": 192,
+  "targets": 40676,
+  "chars": 149864,
+  "bytes": 149912,
+  "bits": 78220.68267433916,
+  "bpc": 0.5219444474612926,
+  "bpb": 0.521777327194215,
+  "backbone_diagnostics": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rom_sha256": "41280c307886b395b6e4c89f681b9482ba4b0241e8504055f403911d045da383",
+  "side_sha256": "6d4a1c4eefe8767c612b68be02ad73bcfa82c878f2e3f928de1f1c6c0edb836d",
+  "exe_sha256": "d6f41ab1bc151f9f373b854e5479b49fbef762077f4dec5eb190466a4924ca8c",
+  "split_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+  "trace_sha256": "2abc3aaa47f1d52d13ea765baad67f4e6428eabdadf230908f69357a81569068"
+}

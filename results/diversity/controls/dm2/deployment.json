@@ -1,0 +1,81 @@
+{
+  "name": "dm2",
+  "variant": "plain",
+  "kv": 6,
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 160,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "budget": {
+    "rom_bytes": 1171913,
+    "sram_bytes": 27456,
+    "cycles": 379249,
+    "rom_banks": 72,
+    "sram_banks": 7,
+    "macro_mm2": 5.50572173475,
+    "memory_ok": true,
+    "cycles_ok": true,
+    "engines": 4,
+    "base_cycles": 373648,
+    "stall_cycles": 5601,
+    "detail": {
+      "rom_bytes": 0,
+      "sram_bytes": 0,
+      "cycles": 0,
+      "assumptions": "No additional predictor"
+    }
+  },
+  "model_sha256": "886c5b27c6650b0aa7d5a16dc89b4e78139c7a47d292482a7c13622917bf6d84",
+  "rom_sha256": "8c73518a439870cfb73c9009bebea6bcb990f676a5a530b8f9862950b791278f",
+  "side_sha256": null,
+  "policy": {
+    "q08": [
+      2,
+      3,
+      11,
+      19,
+      0,
+      0,
+      7,
+      9,
+      21,
+      0,
+      8,
+      3,
+      11,
+      3,
+      0,
+      0,
+      12,
+      0,
+      0,
+      9,
+      0,
+      9,
+      0,
+      0,
+      10,
+      39,
+      0,
+      46,
+      0,
+      0
+    ],
+    "temperature": 0.9846153846153847,
+    "calibration_range": [
+      6500,
+      6596
+    ],
+    "calibration_targets": 20768,
+    "calibration_sha256": "239276542bfd92bb398909921ea62c48622e1f5510133369e14dff21a96b8ff7"
+  }
+}

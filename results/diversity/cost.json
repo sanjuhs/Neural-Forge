@@ -1,0 +1,74 @@
+{
+  "prior": {
+    "rom_bytes": 0,
+    "sram_bytes": 0,
+    "cycles": 12288,
+    "assumptions": "Unigram only"
+  },
+  "mix128": {
+    "rom_bytes": 128,
+    "sram_bytes": 1280,
+    "cycles": 24576,
+    "assumptions": "Ring + masks at 4 B/entry, 768 B workspace. Prior and output buffer shared. Serial x32 prior reads, pipelined MAC, seven match counters in parallel. Analytical only, floating-point reference."
+  },
+  "mix384": {
+    "rom_bytes": 128,
+    "sram_bytes": 2304,
+    "cycles": 36864,
+    "assumptions": "Ring + masks at 4 B/entry, 768 B workspace. Prior and output buffer shared. Serial x32 prior reads, pipelined MAC, seven match counters in parallel. Analytical only, floating-point reference."
+  },
+  "ppm128": {
+    "rom_bytes": 128,
+    "sram_bytes": 1280,
+    "cycles": 22528,
+    "assumptions": "Ring + masks at 4 B/entry, 768 B workspace. Prior and output buffer shared. Serial x32 prior reads, pipelined MAC, seven match counters in parallel. Analytical only, floating-point reference."
+  },
+  "ppm384": {
+    "rom_bytes": 128,
+    "sram_bytes": 2304,
+    "cycles": 30720,
+    "assumptions": "Ring + masks at 4 B/entry, 768 B workspace. Prior and output buffer shared. Serial x32 prior reads, pipelined MAC, seven match counters in parallel. Analytical only, floating-point reference."
+  },
+  "entity": {
+    "rom_bytes": 2560,
+    "sram_bytes": 1024,
+    "cycles": 24000,
+    "assumptions": "2048 lexical tags + 96 alias pairs + constants. 16 names, 24 items, 96 votes. Serial x32 prior, lexical and alias scans, sparse normalization, shared output."
+  },
+  "roles": {
+    "rom_bytes": 2560,
+    "sram_bytes": 1024,
+    "cycles": 24000,
+    "assumptions": "2048 lexical tags + 96 alias pairs + constants. 16 names, 24 items, 96 votes. Serial x32 prior, lexical and alias scans, sparse normalization, shared output."
+  },
+  "hdc128": {
+    "rom_bytes": 128,
+    "sram_bytes": 4864,
+    "cycles": 24000,
+    "assumptions": "Packed key/value ring, four lag registers and four nearest neighbors. Serial x32 reads, pipelined XOR/popcount, shared output. No embedding ROM."
+  },
+  "hdc256": {
+    "rom_bytes": 128,
+    "sram_bytes": 6016,
+    "cycles": 24000,
+    "assumptions": "Packed key/value ring, four lag registers and four nearest neighbors. Serial x32 reads, pipelined XOR/popcount, shared output. No embedding ROM."
+  },
+  "phrase_tiny": {
+    "rom_bytes": 5120,
+    "sram_bytes": 256,
+    "cycles": 34048,
+    "assumptions": "PHR1 static ROM. Eight suffix searches, two sparse passes, pipelined merge, parallel cursor compares. Shared prior, token decoder and output excluded. Double host normalization. Fixed arithmetic and hardware unverified."
+  },
+  "phrase_full": {
+    "rom_bytes": 1146880,
+    "sram_bytes": 256,
+    "cycles": 70912,
+    "assumptions": "PHR1 static ROM. Eight suffix searches, two sparse passes, pipelined merge, parallel cursor compares. Shared prior, token decoder and output excluded. Double host normalization. Fixed arithmetic and hardware unverified."
+  },
+  "phrase_class": {
+    "rom_bytes": 1146880,
+    "sram_bytes": 256,
+    "cycles": 70922,
+    "assumptions": "PHR1 static ROM. Eight suffix searches, two sparse passes, pipelined merge, parallel cursor compares. Shared prior, token decoder and output excluded. Double host normalization. Fixed arithmetic and hardware unverified."
+  }
+}

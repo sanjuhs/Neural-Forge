@@ -1,0 +1,81 @@
+{
+  "name": "gr3",
+  "variant": "writecount",
+  "kv": 8,
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 140,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "budget": {
+    "rom_bytes": 1178457,
+    "sram_bytes": 32752,
+    "cycles": 379293,
+    "rom_banks": 72,
+    "sram_banks": 8,
+    "macro_mm2": 5.624710554,
+    "memory_ok": true,
+    "cycles_ok": true,
+    "engines": 4,
+    "base_cycles": 355038,
+    "stall_cycles": 5301,
+    "detail": {
+      "rom_bytes": 7184,
+      "sram_bytes": 2496,
+      "cycles": 18954,
+      "assumptions": "352 packed symbols with learned actions, 6 bits per output for evidence and count, group staging. Serial ten-clock x32 reads, 16 clocks per memory event, in-place Q9 logits. Excludes common decoder, mixer and sampling."
+    }
+  },
+  "model_sha256": "08e203c7cc3ed929f30fde1f19abc263916cedb4438784e83bb95e92d30e1ae2",
+  "rom_sha256": "a9be81d363ce6a5377a663df37cdaf9cc739da68216e0cc2c9fe7e6c83c212c6",
+  "side_sha256": "2e9d5ec9b1f8660bd62c205752e62e6bb4058f7043b9a9c43b8bf125cf6d2483",
+  "policy": {
+    "q08": [
+      2,
+      3,
+      11,
+      19,
+      0,
+      0,
+      7,
+      9,
+      21,
+      0,
+      8,
+      3,
+      11,
+      3,
+      0,
+      0,
+      12,
+      0,
+      0,
+      9,
+      0,
+      9,
+      0,
+      0,
+      10,
+      39,
+      0,
+      46,
+      0,
+      0
+    ],
+    "temperature": 0.9846153846153847,
+    "calibration_range": [
+      6500,
+      6596
+    ],
+    "calibration_targets": 20768,
+    "calibration_sha256": "239276542bfd92bb398909921ea62c48622e1f5510133369e14dff21a96b8ff7"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "Standalone MEM1 RTL against the C++ oracle on one development story.",
+  "deployment": "fr3",
+  "deployment_sha256": "65a78686f90911f0f964255c0673bf936ea6995f77e0cb616c509dc709f6d3b9",
+  "source_sha256": {
+    "selected.py": "c4f2157e94f18bd6ee7c8faa99e631eaad1b2898c1e8f0db7d9c988e5fa8cb27",
+    "../rtl/selected.py": "8a651cb58607e8ce3633609f82340e78df605587115ee082277d1054831ba3d6",
+    "../rtl/report.py": "29001a6c75a1b87ff6cb64a2760cfd09b35b1f81e0925ed1884860c5ea1e6d2d",
+    "../rtl/vectors.py": "290299a5167d2620fd2aea51eecb489de0e6cabef57c07507d4fa079277c33cc",
+    "memory.sv": "c7ba6cd00a25a4ee539be2952db6b7890fd67b42a292d54985b669a7a7bc384d",
+    "bench.sv": "dcc6f4ecc433bd979f0a4d561e95f4393f6aac1243ef4217bca197783d5b4813",
+    "oracle.cpp": "c95f71c70f6222db4411b57ed084305930ac856da41e3304e8f5518fbcc98d27",
+    "../memory.hpp": "dff64e3147d3f265476ef0c3c61d3ec96b022d1959a22b4e2ad5e1f584286e87",
+    "../../fixed/decoder.cpp": "ea01dd2135c216681866c98966ea5d5d46ad03769685b702bd7a0d949b01991b",
+    "../kv.hpp": "9e9831586136f4be68b3069a8aaf5dba6628d8afedb92bf64325b154ef89b2c3"
+  },
+  "stages": [
+    "RTL"
+  ],
+  "allowance": 18954,
+  "compared_logits_per_stage": 841728,
+  "latency_sum_per_stage": 6272049,
+  "max_issue_interval": 16756,
+  "runs": {
+    "fr3": {
+      "rom_reads": 528135,
+      "ram_reads": 1510396,
+      "ram_writes": 743948,
+      "max_issue_interval": 16756,
+      "side_sha256": "6d4a1c4eefe8767c612b68be02ad73bcfa82c878f2e3f928de1f1c6c0edb836d",
+      "inputs_sha256": "6c140c44ef016bc359f541066483d5b4a8a71e33a453ac011f7f129e0002caa0",
+      "answers_sha256": "4b68123c42fd740380d1c98fc0c9eb533df272592a27e82df6d0ca2fb707fa8d",
+      "vectors_sha256": "7d5309bf2d930b367432e6fe2f4a3b69976c27261a7d3cd09f1a741d69b28c73",
+      "steps": 411,
+      "compared_logits": 841728,
+      "latency_sum": 6272049,
+      "max_latency": 16755,
+      "min_rom_spacing": 10,
+      "overwrites": 58,
+      "code_mask": "7bff",
+      "count_mask": "f",
+      "outputs_at_high_limit": 0,
+      "outputs_at_low_limit": 0,
+      "source": "dev",
+      "story": 5,
+      "dev_sha256": "0c309dd83564ef88b8f7bd9b1cf2429fe7f4a8d385597474f9377e4a808197b4",
+      "variant": "writecount",
+      "kv": 6,
+      "context": 160,
+      "backbone_sha256": "41280c307886b395b6e4c89f681b9482ba4b0241e8504055f403911d045da383"
+    }
+  }
+}

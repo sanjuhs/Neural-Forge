@@ -1,0 +1,60 @@
+{
+  "scope": "Static allocation. Exclusive access and drained ports between stages.",
+  "deployment": "cg1",
+  "variant": "margin",
+  "kv": 6,
+  "context": 158,
+  "fixed_sha256": "c62ca0d167e05e571da9fa4a4e964070744e4c144903d7998596a80f885b9029",
+  "side_sha256": "0ca08bf2a4a6f38c51ad8ddaef96b4214a987d6df68b3c7557da77562062dc3b",
+  "banks_in_index_order_sha256": "05436685d2a8f16618c689933a59c872e14968dd90bf4c0884c5571dfea7228d",
+  "fixed_payload_bytes": 1171849,
+  "descriptor_offset": 1158016,
+  "fixed_alignment": 3,
+  "rom_banks": 72,
+  "rom_bank_bytes": 16384,
+  "side_bytes": 6160,
+  "side_reserved_bytes": 6336,
+  "free_after_reservation": 1460,
+  "side_distinct_words": 1540,
+  "min_same_bank_gap": 80,
+  "matrix_words": 287008,
+  "min_matrix_same_bank_gap": 18,
+  "sram_banks": 8,
+  "sram_bank_bytes": 4096,
+  "sram_bytes": 29224,
+  "sram_free": 3544,
+  "sram_slots": {
+    "logits_or_scratch": {
+      "byte_offset": 0,
+      "size": 4096
+    },
+    "history": {
+      "byte_offset": 4096,
+      "size": 768
+    },
+    "codes": {
+      "byte_offset": 4864,
+      "size": 1024
+    },
+    "staging": {
+      "byte_offset": 5888,
+      "size": 256
+    },
+    "exponent": {
+      "byte_offset": 6144,
+      "size": 256
+    },
+    "copy_ring": {
+      "byte_offset": 6400,
+      "size": 256
+    },
+    "kv_cache": {
+      "byte_offset": 6656,
+      "size": 22120
+    },
+    "final_vector_or_scratch": {
+      "byte_offset": 32320,
+      "size": 448
+    }
+  }
+}
