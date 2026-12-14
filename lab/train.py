@@ -62,7 +62,24 @@ def train(plan, out, corpus, basepath, device='cuda', deadline=None):
         if digest(basepath)!='62ec7363d74d6382be6c6153bd36915e9560f24505e7f9f7cdb8e9b5af3edc07':
             raise ValueError('unexpected D82 weights')
         base=torch.load(basepath,weights_only=True,map_location='cpu')
+    # Freeze the packed codes of a newly learned backbone for scale adaptation.
+    if plan.get('source'):
+        if base is not None or not plan.get('scale'):
+            raise ValueError('Source must be a learned, unscaled backbone')
+        src=torch.load(out.parent/plan['source']/'best.pt',map_location='cpu',weights_only=True)
+        base={k[4:]:v for k,v in src.items() if k.startswith('net.')}
     model=System(plan,base).to(device)
+    if plan.get('source') and model.side is not None:
+        state={k[5:]:v for k,v in src.items() if k.startswith('side.')}
+        if state:
+            model.side.load_state_dict(state)
+    teacher=None
+    if plan.get('alpha'):
+        from night_teacher import load_teacher,distill
+        path=Path(plan.get('teacher','Bteacher'))
+        teacher=load_teacher(path,device,model.cfg,meta['sha256']['train.bin'])
+        if plan.get('crop',plan['context'])>teacher.cfg.context:
+            raise ValueError('Teacher sees too short a prefix')
     if plan.get('parent'):
         model.load_state_dict(torch.load(out.parent/plan['parent']/'best.pt',map_location=device,weights_only=True))
     avg=copy.deepcopy(model).requires_grad_(False)
@@ -86,6 +103,16 @@ def train(plan, out, corpus, basepath, device='cuda', deadline=None):
         log['source']['lab/scale.py']=digest(Path('lab/scale.py'))
     else:
         export=pack
+    if teacher:
+        log['teacher_sha256']=digest(path/'best.pt')
+        log['source']['night_teacher.py']=digest(Path('night_teacher.py'))
+    if plan.get('scale') in ('sparse','swap'):
+        from lab.refine import pack as export,edits
+        log['source']['lab/refine.py']=digest(Path('lab/refine.py'))
+    if plan['variant'] in ('keycount','writecount'):
+        log['source']['lab/memory.py']=digest(Path('lab/memory.py'))
+    if plan['variant'] in ('cast','dialog'):
+        log['source']['lab/role_net.py']=digest(Path('lab/role_net.py'))
     if plan['variant'] in ('agecount','agecopy'):
         log['source']['lab/faststate.py']=digest(Path('lab/faststate.py'))
     write(out/'plan.json',json.dumps(log,indent=2).encode())
@@ -105,7 +132,12 @@ def train(plan, out, corpus, basepath, device='cuda', deadline=None):
         opt.zero_grad(set_to_none=True)
         with torch.autocast('cuda',dtype=torch.bfloat16,enabled=device=='cuda'):
             scores=model(x)
-            loss=F.cross_entropy(scores.flatten(0,1),y.flatten())
+            if teacher:
+                with torch.no_grad():
+                    labels=teacher(x)
+                loss=distill(scores,labels,y,plan['alpha'],plan.get('temp',1.))
+            else:
+                loss=F.cross_entropy(scores.flatten(0,1),y.flatten())
         loss.backward()
         norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
         opt.step()
@@ -126,6 +158,8 @@ def train(plan, out, corpus, basepath, device='cuda', deadline=None):
                     entry[label]=bpc
                     if bpc<best:
                         best=bpc
+                        if plan.get('scale') in ('swap','sparse'):
+                            entry[label+'_edits']=edits(net.net)
                         torch.save(net.state_dict(),out/'tmp.pt')
                         (out/'tmp.pt').replace(out/'best.pt')
                         write(out/'dev.bin',obs.astype('<f4').tobytes())

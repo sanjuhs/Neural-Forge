@@ -27,6 +27,12 @@ def budget(plan,cfg):
         extra=fsm.cost(cfg,v)
     elif v in faststate.VARIANTS:
         extra=faststate.cost(cfg,v)
+    elif v in ('cast','dialog'):
+        from lab import role_net
+        extra=role_net.cost(cfg,v)
+    elif v in ('keycount','writecount'):
+        from lab import memory
+        extra=memory.cost(cfg,v)
     elif v=='counts':
         extra=dict(rom_bytes=4096,sram_bytes=2048,cycles=16896,
                    assumptions='Saturating byte histogram. Pipelined x32 paired rows at ten clocks, three extra clocks per ID and control.')
@@ -38,8 +44,8 @@ def budget(plan,cfg):
         # Extra space for sampling, normalization, token decoder and one int16 logit vector.
         return dict(**screen(extra['rom_bytes']+12489+512,extra['sram_bytes']+4608,extra['cycles']+40000),
                     engines=1,detail=extra)
-    fn={6:kv_cost.schedule,8:schedule}[plan.get('kv',8)]
-    base=fn(cfg,12489,True)
+    kv=plan.get('kv',8)
+    base=schedule(cfg,12489,True) if kv==8 else kv_cost.schedule(cfg,12489,True,kv_bits=kv)
     slabs=sum((r+31)//32 for _,r,_,_ in cfg.matrices())
     stalls=9*slabs+cfg.heads//4*cfg.depth*(1+cfg.context)
     for s in base['schedules']:

@@ -69,7 +69,7 @@ class System(nn.Module):
     def __init__(self, plan, base=None):
         super().__init__()
         self.plan = plan
-        cfg=self.cfg=replace(D82,context=plan['context'])
+        cfg=self.cfg=replace(D82,context=plan['context'],**plan.get('shape',{}))
         variant=plan['variant']
         self.side=self.net=None
         self.frozen=plan.get('freeze',False)
@@ -77,6 +77,12 @@ class System(nn.Module):
             self.side=fsm.Branch(cfg,variant)
         elif variant in ("agecopy","agecount"):
             from lab.faststate import Branch
+            self.side=Branch(cfg,variant)
+        elif variant in ('cast','dialog'):
+            from lab.role_net import Branch
+            self.side=Branch(cfg,variant)
+        elif variant in ('keycount','writecount'):
+            from lab.memory import Branch
             self.side=Branch(cfg,variant)
         elif variant=='counts':
             self.side=Counts()
@@ -87,7 +93,10 @@ class System(nn.Module):
             if base is not None:
                 self.net.init_d82(base)
         elif plan.get('scale'):
-            from lab.scale import Branch
+            if plan['scale'] in ('swap','sparse'):
+                from lab.refine import Branch
+            else:
+                from lab.scale import Branch
             self.net=Branch(cfg,plan.get('kv',8),plan['scale'])
             if base is not None:
                 self.net.init_d82(base)

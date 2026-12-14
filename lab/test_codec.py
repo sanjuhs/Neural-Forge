@@ -99,9 +99,9 @@ def summarize(rom, stories, path, report, fsm=None):
     nbytes = (path / 'stories.nfc').stat().st_size
     with (path / 'stories.nfc').open('rb') as f:
         magic = f.read(4).decode('ascii')
-    if magic not in ('NFC1', 'NFK1'):
+    if magic not in ('NFC1', 'NFK1', 'NFK4'):
         raise ValueError('Unknown cache mode')
-    return dict(report, format=magic, kv_bits=8 if magic=='NFC1' else 6,
+    return dict(report, format=magic, kv_bits={'NFC1':8, 'NFK1':6, 'NFK4':4}[magic],
                 fixed_sha256=digest(rom), fsm_sha256=digest(fsm) if fsm else None,
                 split_sha256=digest(stories), stream_sha256=hashlib.sha256(raw).hexdigest(),
                 archive_sha256=digest(path / 'stories.nfc'), selected_masses_sha256=digest(path / 'masses.bin'),
@@ -133,11 +133,15 @@ def measure():
         data = args.fsm.read_bytes()
         if len(data) == 4096:
             result['correction'] = 'counts'
+        elif data.startswith(b'ROL1'):
+            result.update(correction='ROL1', fsm_source_sha256=digest(HERE/'role_net.hpp'))
+        elif data.startswith(b'MEM1'):
+            result.update(correction='MEM1', fsm_source_sha256=digest(HERE/'memory.hpp'))
         elif data.startswith(b'FST1'):
             result.update(correction='FST1', fsm_source_sha256=digest(HERE/'faststate.hpp'))
         else:
             result.update(correction='NFS1', fsm_source_sha256=digest(HERE/'fsm.hpp'))
-    if result['kv_bits']==6:
+    if result['kv_bits']!=8:
         result['kv_source_sha256'] = digest(HERE/'kv.hpp')
     (args.out / 'report.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))

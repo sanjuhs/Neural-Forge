@@ -21,6 +21,8 @@
 #endif
 #ifdef NF_CODEC_FASTSTATE
 #include "faststate.hpp"
+#include "role_net.hpp"
+#include "memory.hpp"
 #endif
 
 namespace {
@@ -29,7 +31,9 @@ using Wide = __uint128_t;
 constexpr u64 TOTAL = UNIT * 1024;
 constexpr u64 HALF = u64{1} << 63;
 constexpr u64 QUARTER = HALF / 2;
-#ifdef NF_KV6
+#ifdef NF_KV4
+constexpr uint32_t MAGIC = 0x344b464e; // NFK4
+#elif defined(NF_KV6)
 constexpr uint32_t MAGIC = 0x314b464e; // NFK1, same model weights with six-bit cache
 #else
 constexpr uint32_t MAGIC = 0x3143464e; // NFC1
@@ -161,6 +165,8 @@ struct Predictor {
 #endif
 #ifdef NF_CODEC_FASTSTATE
     std::unique_ptr<nf::FastState> fast;
+    std::unique_ptr<nf::RoleNet> role;
+    std::unique_ptr<nf::Memory> memory;
 #endif
     Predictor(const Bytes& rom, const Bytes& correction)
         : input(std::string(reinterpret_cast<const char*>(rom.data()),rom.size())), net(input) {
@@ -175,6 +181,18 @@ struct Predictor {
         std::memcpy(lut.data(),rom.data()+rom.size()-tail,sizeof(lut));
         if (correction.empty()) return;
 #ifdef NF_CODEC_FASTSTATE
+        if (correction.size()>=4 && correction.size()!=4096 && !std::memcmp(correction.data(),"MEM1",4)) {
+            memory=std::make_unique<nf::Memory>(correction);
+            check(size_t(memory->vocab())==logits.size() && memory->context()==header[5],
+                  "Memory vocabulary or window mismatch");
+            return;
+        }
+        if (correction.size()>=4 && correction.size()!=4096 && !std::memcmp(correction.data(),"ROL1",4)) {
+            role=std::make_unique<nf::RoleNet>(correction);
+            check(size_t(role->vocab())==logits.size() && role->context()==header[5],
+                  "RoleNet vocabulary or window mismatch");
+            return;
+        }
         if (correction.size()>=4 && correction.size()!=4096 && !std::memcmp(correction.data(),"FST1",4)) {
             fast=std::make_unique<nf::FastState>(correction);
             check(size_t(fast->vocab())==logits.size() && fast->context()==header[5],
@@ -202,6 +220,8 @@ struct Predictor {
 #endif
 #ifdef NF_CODEC_FASTSTATE
         if (fast) fast->reset();
+        if (role) role->reset();
+        if (memory) memory->reset();
 #endif
     }
     void predict(int token) {
@@ -217,6 +237,8 @@ struct Predictor {
 #endif
 #ifdef NF_CODEC_FASTSTATE
         if (fast) fast->apply(token,logits.data());
+        if (role) role->apply(token,logits.data());
+        if (memory) memory->apply(token,logits.data());
 #endif
         for (auto& v : logits)
             v=i16(std::clamp<i64>(rs(int(v)*inv_temp,8),-32768,32767));
