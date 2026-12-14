@@ -11,9 +11,21 @@ Both GPU checkpoints used averaged weights. The individual target and maximum lo
 
 **Memory helped, but writes were short-lived.** Clearing every lane before each visible token increased d0's loss by 0.528 BPC. This intervention preserves learned weights and the current input, and measures dependence on retained state. A separately trained memoryless control could behave differently. Across 5,206,528 lane observations per run, the current and previous eight inputs supplied 92.65% of the most recent writes in d0 and 92.86% in d3. Only 0.44% and 0.59% of lanes retained a write older than 32 steps. A lane's last write age counts overwrite commands even when the stored sign stays the same.
 
-The first 32 targets in each story cost 2.895 bits per token under d0. Targets 33–144 cost 4.028 and later targets cost 4.451. A previously seen token cost 3.579 bits on average, compared with 4.461 for a token's first appearance. These descriptive groups differ in content and difficulty. No target category is available to the model before prediction. The next test could reserve slower lanes for infrequent updates.
+The first 32 targets in each story cost 2.895 bits per token under d0. Targets 33–144 cost 4.028 and later targets cost 4.451. A previously seen token cost 3.579 bits on average, compared with 4.461 for a token's first appearance. These descriptive groups differ in content and difficulty. No target category is available to the model before prediction. We tested that idea with two additional runs.
 
 The learned image occupies 229,904 bytes. With the shared tables the total is 242,649 bytes, equivalent to 15 whole 16 KiB ROM banks before alignment. The [model cost calculation](../../../lab/fsm.py) estimates 125,440 clocks for command processing and projections. Sampling, output storage, control, placement and end-to-end timing still need separate verification. The replay's diagnostic caches and GPU traces are host-only.
+
+## Slower learned writes
+
+Keeping the d0 seed and training schedule fixed, we [capped the write frequency](../../../lab/SLOW.md) of specific lanes using the training prior. Both models still emit the original NFS1 format. The percentage below measures the fraction of lane observations retaining a write older than 32 inputs. Lanes with no write count in the denominator.
+
+| Training rule | Integer development BPC | Write older than 32 inputs |
+|---|---:|---:|
+| d0, unconstrained | 1.083990 | 0.44% |
+| [az0](az0/report.json), 96 capped lanes | 1.094717 | 10.28% |
+| [az1](az1/report.json), 32 capped lanes | 1.086497 | 4.38% |
+
+Longer retention worked mechanically. Prediction worsened slightly in this single matched seed. The available state space, readout and choice of what to store merit further investigation.
 
 ## Reproduce
 

@@ -1,0 +1,78 @@
+{
+  "scope": "Synthetic MEM1 checks, isolated controller and datapath.",
+  "stages": [
+    "RTL",
+    "zero-delay mapped gates"
+  ],
+  "allowance": 18954,
+  "compared_logits_per_stage": 131072,
+  "latency_sum_per_stage": 852878,
+  "runs": {
+    "writecount": {
+      "rom_reads": 41121,
+      "ram_reads": 99018,
+      "ram_writes": 45542,
+      "max_issue_interval": 13446,
+      "side_sha256": "1bd17b35eeebc3982b712ca175cf518fd3164471e314bcade0498de78283f4bd",
+      "inputs_sha256": "6089696b284fd1c37487480232cb4eef2b727d10d72a7b480671cf4ca7eaa0bc",
+      "answers_sha256": "53518284d339013802aea275689909ecc2c30aefa833ff5f9bb4f76a197f60c5",
+      "vectors_sha256": "86ca82a7daa1723c5441c575b31c864778f14703a0085e4d16f34e5ffcc601c0",
+      "steps": 32,
+      "compared_logits": 65536,
+      "latency_sum": 426439,
+      "max_latency": 13445,
+      "min_rom_spacing": 10,
+      "overwrites": 0,
+      "code_mask": "e631",
+      "count_mask": "f",
+      "outputs_at_high_limit": 990,
+      "outputs_at_low_limit": 1126
+    },
+    "keycount": {
+      "rom_reads": 41121,
+      "ram_reads": 99018,
+      "ram_writes": 45542,
+      "max_issue_interval": 13446,
+      "side_sha256": "316b4c6cec4fd77a9d6e56093464ae07e33b762d3931d614c5872dd5d05b7f79",
+      "inputs_sha256": "6089696b284fd1c37487480232cb4eef2b727d10d72a7b480671cf4ca7eaa0bc",
+      "answers_sha256": "bd13402100c56cc47e43d6634035815b2e1cb718389ec5dda3fb981f6bc08fab",
+      "vectors_sha256": "7751bd3b3ed3b87aba3d96d521f4a0c2486f05f99791e7e2a78dbb6634f651c2",
+      "steps": 32,
+      "compared_logits": 65536,
+      "latency_sum": 426439,
+      "max_latency": 13445,
+      "min_rom_spacing": 10,
+      "overwrites": 0,
+      "code_mask": "e631",
+      "count_mask": "f",
+      "outputs_at_high_limit": 990,
+      "outputs_at_low_limit": 1123
+    }
+  },
+  "mapping": {
+    "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+    "lib_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "mapped_sha256": "07f6d293546051c913b8ad27f52626128fc792db0010edf1811d075bf5ceee2b",
+    "cell_count": 3034,
+    "cell_area_um2": 33333.2192,
+    "sequential_um2": 19048.2688,
+    "flip_flops": 647,
+    "period_ns": 25,
+    "setup_slack_ns": 19.7189,
+    "hold_slack_ns": 0.4332,
+    "conditions": "Ideal clock, 2 ns port delays, 0.15 ns input transition, 10 fF load. No wires or memory macros."
+  },
+  "source_sha256": {
+    "synthetic.py": "f4eb1014318513400fc72fa20c2d9d1dd4855c88bf3839a2873e5572b59874a1",
+    "selected.py": "c4f2157e94f18bd6ee7c8faa99e631eaad1b2898c1e8f0db7d9c988e5fa8cb27",
+    "memory.sv": "c7ba6cd00a25a4ee539be2952db6b7890fd67b42a292d54985b669a7a7bc384d",
+    "bench.sv": "dcc6f4ecc433bd979f0a4d561e95f4393f6aac1243ef4217bca197783d5b4813",
+    "oracle.cpp": "c95f71c70f6222db4411b57ed084305930ac856da41e3304e8f5518fbcc98d27",
+    "../memory.hpp": "dff64e3147d3f265476ef0c3c61d3ec96b022d1959a22b4e2ad5e1f584286e87",
+    "../rtl/report.py": "29001a6c75a1b87ff6cb64a2760cfd09b35b1f81e0925ed1884860c5ea1e6d2d",
+    "../rtl/vectors.py": "290299a5167d2620fd2aea51eecb489de0e6cabef57c07507d4fa079277c33cc",
+    "map.sh": "0499d263a37dc34f72511e5d23ecb016ed2fe31454979dce84501c126b5af72c",
+    "timing.tcl": "15bd96d662e945c74cfc63ee37157238b15b7bdfbec6760a8e32a16d090e3842",
+    "../../rtl/helpers/fanout.py": "1c9448df5205baeb4a5e7631fbb07cf0515df94953fb3fad7ecdd90b0b9ad5af"
+  }
+}
