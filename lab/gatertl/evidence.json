@@ -1,0 +1,85 @@
+{
+  "scope": "Synthetic GAT1 checks, isolated controller and datapath.",
+  "stages": [
+    "RTL",
+    "zero-delay mapped gates"
+  ],
+  "allowance": {
+    "margin": 21504,
+    "clearance": 20864
+  },
+  "compared_logits_per_stage": 65536,
+  "latency_sum_per_stage": 524916,
+  "runs": {
+    "margin": {
+      "rom_reads": 24640,
+      "ram_reads": 49280,
+      "ram_writes": 20551,
+      "max_issue_interval": 16752,
+      "side_sha256": "e1e3d260f528bbc438e7fc1a9083ef80ff0123e775b2e077790639bd77f6b53d",
+      "inputs_sha256": "1e588a2ffdca77fea41a3058474007d9c87298923441b4438320e999ab1222d0",
+      "answers_sha256": "47732633a3b6e47549f25cfa951fbabdd4cb3d5848831a8811b538528d461bf0",
+      "vectors_sha256": "d627330f8f1b7d48a90ce5ca72bb6fcaea7e1a0958bd20c992f5f283493e1195",
+      "steps": 16,
+      "compared_logits": 32768,
+      "latency_sum": 267578,
+      "max_latency": 16751,
+      "min_rom_spacing": 10,
+      "overwrites": 0,
+      "code_mask": "8431",
+      "bin_mask": "ff",
+      "tied_peaks": 5,
+      "high_bank_selections": 0,
+      "outputs_at_high_limit": 13133,
+      "outputs_at_low_limit": 2171
+    },
+    "clearance": {
+      "rom_reads": 23616,
+      "ram_reads": 49280,
+      "ram_writes": 20551,
+      "max_issue_interval": 16112,
+      "side_sha256": "64a9ca14ac0fccaa1a6854bec224c63afe1317828968c3f1a1a79ea841b9543d",
+      "inputs_sha256": "1e588a2ffdca77fea41a3058474007d9c87298923441b4438320e999ab1222d0",
+      "answers_sha256": "0278737b1a47e2c0f8c0fde86886c4c65fd2e185a8425a7117812c79058bccc7",
+      "vectors_sha256": "40bd3cc42095928eb971851337691aa194004078f7a06de14b6f1866e387c235",
+      "steps": 16,
+      "compared_logits": 32768,
+      "latency_sum": 257338,
+      "max_latency": 16111,
+      "min_rom_spacing": 10,
+      "overwrites": 0,
+      "code_mask": "8431",
+      "bin_mask": "ff",
+      "tied_peaks": 5,
+      "high_bank_selections": 7,
+      "outputs_at_high_limit": 12962,
+      "outputs_at_low_limit": 2316
+    }
+  },
+  "mapping": {
+    "corner": "sky130_fd_sc_hd__tt_025C_1v80",
+    "lib_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "mapped_sha256": "b2cf7f35dd659bf16ad354ca0b29cc815e137dd57b57b3ff3bec8b9ecd03944b",
+    "cell_count": 6866,
+    "cell_area_um2": 82068.7104,
+    "sequential_um2": 53791.5904,
+    "flip_flops": 1803,
+    "period_ns": 25,
+    "setup_slack_ns": 17.4,
+    "hold_slack_ns": 0.4075,
+    "conditions": "Ideal clock, 2 ns port delays, 0.15 ns input transition, 10 fF load. No wires or memory macros."
+  },
+  "source_sha256": {
+    "synthetic.py": "b6a18a8217fa3da192e7d5007c1702da5248c504899f2a2a748ade56d144f382",
+    "selected.py": "cd8d5a1ff24ed812258d448bcd564023e71350217d7030bb963f5315068940cd",
+    "gate.sv": "70a2a19d2387e0468722f01867ed5a8ccbb7aa098a3944ef43519a1ec88a483b",
+    "bench.sv": "7521b61cffdf06daa8659591551acf89e5323ee76a3efa3a4cbd05351b51500c",
+    "oracle.cpp": "d7967c72a6386ecc233bc100adbbd3b994cb1f283afcfb0f6a27d1a539f22fe8",
+    "../gate.hpp": "9c0a1ae37fb42a29c2b70be5267ac992b787a8b2671c57dfcaed80f214b298ed",
+    "../rtl/report.py": "29001a6c75a1b87ff6cb64a2760cfd09b35b1f81e0925ed1884860c5ea1e6d2d",
+    "../rtl/vectors.py": "290299a5167d2620fd2aea51eecb489de0e6cabef57c07507d4fa079277c33cc",
+    "map.sh": "6fb44f7a2deeba37d9377d3f28aca91b4a60c2ccddbc7c313d02b73ba5152d45",
+    "timing.tcl": "5d1f12f5de01a38aa271f6c2c503d73850fc4a158d7b34794ccced0abe31131e",
+    "../../rtl/helpers/fanout.py": "1c9448df5205baeb4a5e7631fbb07cf0515df94953fb3fad7ecdd90b0b9ad5af"
+  }
+}
