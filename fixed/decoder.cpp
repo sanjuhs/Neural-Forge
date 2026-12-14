@@ -10,6 +10,12 @@
 #include <stdexcept>
 #include <vector>
 #include <string>
+#if defined(NF_KV4) && defined(NF_KV6)
+#error "Select only one KV cache precision"
+#endif
+#if defined(NF_KV4) || defined(NF_KV6)
+#include "../lab/kv.hpp"
+#endif
 
 namespace {
 using i8 = int8_t;
@@ -77,11 +83,24 @@ struct Matrix {
     }
 };
 
+#ifdef NF_KV4
+using KV = nf_kv4::Slot;
+// 585/4096 approximates 1/7. The 42-bit numerator bound keeps the
+// worst-case reciprocal within the original 25-bit multiplier input.
+constexpr int KV_SCALE=7, KEY_FACTOR=585, KEY_SHIFT=26, RECIP_BITS=42;
+#elif defined(NF_KV6)
+using KV = nf_kv6::Slot;
+// 1057/32768 approximates 1/31. Two fewer reciprocal bits keep the
+// reciprocal in 25 bits even for a single key, where den == 32768.
+constexpr int KV_SCALE=31, KEY_FACTOR=1057, KEY_SHIFT=29, RECIP_BITS=44;
+#else
 struct KV {
     i8 k[D], v[D];
     u16 key_peak, value_peak;
 };
 static_assert(sizeof(KV) == 36);
+constexpr int KV_SCALE=127, KEY_FACTOR=129, KEY_SHIFT=28, RECIP_BITS=46;
+#endif
 struct Copy {
     int mix = 0;
     int tickets[4]{};
@@ -167,9 +186,17 @@ class Decoder {
     static u16 quantize(const i16* v, i8* dst) {
         int peak = 1;
         for (int j=0; j<D; j++) peak = std::max(peak,std::abs(int(v[j])));
-        for (int j=0; j<D; j++) dst[j] = i8(div_near(127*v[j],peak));
-        return u16(peak); // implicit scale peak/(127*1024)
+        for (int j=0; j<D; j++) dst[j] = i8(div_near(KV_SCALE*v[j],peak));
+        return u16(peak); // implicit scale peak/(KV_SCALE*1024)
     }
+#if defined(NF_KV4) || defined(NF_KV6)
+    static u16 quantize(const i16* v, decltype(KV::k) &dst) {
+        i8 lanes[D];
+        auto peak = quantize(v,lanes);
+        dst.pack(lanes);
+        return peak;
+    }
+#endif
     // Nearest 1/128 octave. 47274 is log2(e) in Q15.
     int exp_neg(int delta, bool output) const {
         int u = int(rs(i64{delta}*47274,output ? 17 : 16));
@@ -184,8 +211,8 @@ class Decoder {
         for (int i=0; i<seen; i++) for (int a=0; a<count; a++) {
             int dot=0;
             for (int j=0; j<D; j++) dot += q[D*a+j]*ring[i].k[j];
-            // 129/16384 approximates 1/127; /4 for sqrt(D), Q20 -> Q8.
-            int s=clamp(rs(i64{dot}*ring[i].key_peak*129,28),SCORES);
+            // Approximate 1/KV_SCALE, divide by sqrt(D), convert Q20 to Q8.
+            int s=clamp(rs(i64{dot}*ring[i].key_peak*KEY_FACTOR,KEY_SHIFT),SCORES);
             tmp[i*count+a]=i16(s);
             peak[a]=std::max(peak[a],s);
         }
@@ -197,13 +224,13 @@ class Decoder {
             for (int j=0; j<D; j++) sums[a][j] += alpha*ring[i].v[j];
         }
         for (int a=0; a<count; a++) {
-            // Numerator below 2^46, hence a truncated reciprocal needs at
-            // most one remainder correction. This exactly matches div_near.
-            i64 divisor=127*den[a], inv=(i64{1}<<46)/divisor;
+            // Biased numerator < 2^RECIP_BITS, so one correction suffices.
+            static_assert(256LL*32768*KV_SCALE*32769 < (i64{1}<<RECIP_BITS));
+            i64 divisor=KV_SCALE*den[a], inv=(i64{1}<<RECIP_BITS)/divisor;
             for (int j=0; j<D; j++) {
                 auto v=sums[a][j];
                 i64 n=std::abs(v)+(v<0 ? (divisor-1)/2 : divisor/2);
-                i64 result=(n*inv)>>46;
+                i64 result=(n*inv)>>RECIP_BITS;
                 result += n-result*divisor >= divisor;
                 y[a*D+j]=clamp(v<0 ? -result : result,ATTENDED);
             }

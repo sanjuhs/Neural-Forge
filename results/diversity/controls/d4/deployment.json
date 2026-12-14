@@ -1,0 +1,81 @@
+{
+  "name": "d4",
+  "variant": "agecopy",
+  "kv": 8,
+  "config": {
+    "vocab": 2048,
+    "width": 224,
+    "depth": 5,
+    "heads": 12,
+    "kv_dim": 16,
+    "ff": 1184,
+    "context": 140,
+    "bits": 2,
+    "embed_bits": 4,
+    "attention_bits": 4,
+    "down_bits": 2
+  },
+  "budget": {
+    "rom_bytes": 1176409,
+    "sram_bytes": 32304,
+    "cycles": 378259,
+    "rom_banks": 72,
+    "sram_banks": 8,
+    "macro_mm2": 5.624710554,
+    "memory_ok": true,
+    "cycles_ok": true,
+    "engines": 4,
+    "base_cycles": 355038,
+    "stall_cycles": 5301,
+    "detail": {
+      "rom_bytes": 5136,
+      "sram_bytes": 2048,
+      "cycles": 17920,
+      "assumptions": "Four-bit evidence per token, 384 ID ring, 12 clocks per history slot, ten-clock ROM reads with paired candidate rows and staged group LUT. In-place Q9 logits. Excludes common token decoder and sampling."
+    }
+  },
+  "model_sha256": "fe0908bc7be8f9dbdec21bd096447e9459e99a59949262a1034a87b8a08390e2",
+  "rom_sha256": "c91c916522070dabe7bc1ca995dc1db4657013cab250a316774e8c0695228ade",
+  "side_sha256": "5498adbb5ce05eb374553252600ab13b8fabb191e0b6a675ad8e8c5ad9a6c4c0",
+  "policy": {
+    "q08": [
+      2,
+      3,
+      11,
+      19,
+      0,
+      0,
+      7,
+      9,
+      21,
+      0,
+      8,
+      3,
+      11,
+      3,
+      0,
+      0,
+      12,
+      0,
+      0,
+      9,
+      0,
+      9,
+      0,
+      0,
+      10,
+      39,
+      0,
+      46,
+      0,
+      0
+    ],
+    "temperature": 0.9846153846153847,
+    "calibration_range": [
+      6500,
+      6596
+    ],
+    "calibration_targets": 20768,
+    "calibration_sha256": "239276542bfd92bb398909921ea62c48622e1f5510133369e14dff21a96b8ff7"
+  }
+}

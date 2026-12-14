@@ -23,8 +23,13 @@ def residual(x):
     return np.clip(x,-131072,131071)
 
 
-def dense(rom, ids):
-    """Compute all cache writes, logits and masses from complete causal histories."""
+def dense(rom, ids, *, kv_bits=8):
+    """Compute causal histories. Trace codes stay unpacked for each precision."""
+    if kv_bits not in (4, 6, 8):
+        raise ValueError("Expected 4, 6 or 8 bits per cache code")
+    magnitude = (1 << (kv_bits-1)) - 1
+    qbits = {4:12, 6:15, 8:14}[kv_bits]
+    reciprocal = (1 << qbits) // magnitude
     _, w, h, ff, layers, span, emb, att, up, down, temp, root_w, copy, _, vocab, adj = struct.unpack_from("<16H",rom)
     cursor = 32
     inputs = np.asarray(ids[:-1],dtype=np.int64)
@@ -89,17 +94,17 @@ def dense(rom, ids):
         z[:,:h+1] = rotate(z[:,:h+1])
         value = z[:,h:]
         peaks = np.maximum(abs(value).max(-1,keepdims=True),1)
-        codes = (value*127+peaks//2)//peaks
+        codes = (value*magnitude+peaks//2)//peaks
         trace["kv"]["codes"][:,l]=codes
         trace["kv"]["peaks"][:,l]=peaks[:,:,0]
         y = np.empty_like(z[:,:h])
         for head in range(h):
             dots = z[:,head] @ codes[:,0].T
-            scores = clamp(shift(dots * peaks[:,0,0] * 129,28))
+            scores = clamp(shift(dots * peaks[:,0,0] * reciprocal,14+qbits))
             top = np.where(visible,scores,-32768).max(1,keepdims=True)
             delta = np.where(visible,top-scores,0)
             probs = np.where(visible,exp_neg(delta,False),0)
-            den = probs.sum(1,keepdims=True)*127
+            den = probs.sum(1,keepdims=True)*magnitude
             tmp = probs @ (peaks[:,1]*codes[:,1])
             y[:,head] = clamp((tmp+den//2)//den)
         x = residual(x + project(y.reshape(n,-1),out,8))
