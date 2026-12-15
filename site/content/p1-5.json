@@ -1,0 +1,87 @@
+[
+  {
+    "id": "P1",
+    "title": "Low-bit attention",
+    "teaser": "Smaller numbers let the model keep more of a story in view at once.",
+    "simple": [
+      "Imagine a story that starts with “Mia lost her blue hat.” A page later, Mia finds something under a tree. To guess the color, it helps to look back at that first line.",
+      "The model keeps a short row of notes about what it just read. We made each note smaller so more would fit. Then we let the model practice with those smaller notes and adjust how much weight it gives each clue."
+    ],
+    "technical": [
+      "D82 is a five-layer transformer. Each layer caches a key and a value for every token in its attention window. Reducing each element from eight to six bits shrinks a cache entry from 36 to 28 bytes, including both scale factors.",
+      "We started from D82’s weights and trained a scale for each matrix row. Further runs let training change the four-bit embedding and attention weights, then the two-bit feed-forward weights as well. The packed matrices kept their original size.",
+      "Three runs used the same seed, a 180-token window and 12,000 updates. Each used a different learning rate. We scored their exported weights with the integer decoder on 192 development stories."
+    ],
+    "finding": "With scales and normalization gains alone, the model scored 0.537206 BPC. Allowing four-bit weight changes brought that to 0.531182, and updating both weight sizes reached 0.527493. The original D82 scored 0.544922 on the same development stories.",
+    "source": "lab/SCALE.md",
+    "caption": "Packing each attention entry into 28 bytes lets 180 tokens fit in less cache space than the original 144."
+  },
+  {
+    "id": "P2",
+    "title": "Context mixing",
+    "teaser": "Seven predictors look for different patterns and earn more influence when their guesses pay off.",
+    "simple": [
+      "Suppose a story says “the red ball rolled.” Later we read “the blue ball …” One predictor looks for the whole phrase. Another skips the color and finds a clue for “rolled.”",
+      "We gave seven predictors their own rules for spotting repeats. They all get a say. Once the next word appears, the ones that gave it a better chance get a bigger say next time."
+    ],
+    "technical": [
+      "Each predictor counts what followed a pattern in the last 128 or 384 tokens. One counts every token, three match exact endings of one to three tokens, and three ignore selected positions. Training-set token frequencies supply a starting distribution when matches are scarce.",
+      "The mixer averages the seven distributions. After observing a token, it gives half the new weight to the Bayesian update, 15/32 to the old weight and 1/32 to the starting weight. A new story resets both history and weights.",
+      "A separate 64-entry table fitted on 512 stories blends this mixture with D82 according to each model’s confidence. We evaluated the blend in software on 192 development stories."
+    ],
+    "finding": "Expanding the history from 128 to 384 tokens improved the mixer’s development score from 2.027361 to 2.004685 BPC. Pairing the larger mixer with D82 nudged D82’s score from 0.544922 to 0.544409. The pair exceeded both the memory and clock budgets.",
+    "source": "lab/STAT.md",
+    "caption": "A predictor that skips the middle token can match “the red ball” with “the blue ball.”"
+  },
+  {
+    "id": "P3",
+    "title": "Partial matching",
+    "teaser": "When a whole phrase is new, its last few words can still suggest what comes next.",
+    "simple": [
+      "A duck “ran to the pond.” Later, the duck “flew to the …” The story has never said “flew to the” before. But we’ve seen “to the,” and last time it led to “pond.”",
+      "We taught the predictor to count what came after endings of different lengths. It keeps the clues from short endings even when it finds a longer match. That leaves room for a surprise."
+    ],
+    "technical": [
+      "Prediction by partial matching (PPM) starts with token frequencies from the training text. Order zero adds counts from the current story. Orders one through six each blend in the tokens that followed an exact match of that length.",
+      "For a context with N observed followers, the shorter-order distribution gets a weight of α + 0.625N against N for the new counts. With no matches, the shorter-order prediction passes through unchanged. A token can contribute at several orders.",
+      "We tested histories of 128 and 384 tokens. A confidence table fitted on 512 separate stories combined PPM with either the full D82 or a version with only 108 attention slots."
+    ],
+    "finding": "On 192 development stories, the 384-token PPM scored 1.996468 BPC alone and 0.544150 with D82. The full pair exceeded the hardware limits. The 108-slot pair fit the estimated budget at 0.548657 BPC, with the gate still running in software.",
+    "source": "lab/STAT.md",
+    "caption": "The ending “to the” can carry a clue from “ran to the pond” into “flew to the …”"
+  },
+  {
+    "id": "P4",
+    "title": "Story counters",
+    "teaser": "A tiny tally for each piece of text helps the model spot a story’s favorite words.",
+    "simple": [
+      "A frog jumps into a pond. A girl spots the frog. Her brother tries to catch the frog. By the time someone asks “Where did the …,” we’ve heard “frog” three times.",
+      "We gave the model a counter for every word or word piece it knows. It learns how much a repeat should change its guess. When the next story begins, every counter goes back to zero."
+    ],
+    "technical": [
+      "Each of the 2,048 token IDs gets a one-byte counter that stops at 255. The decoder increments the latest visible token before predicting the next one. It converts each count to the integer part of log₂(count + 1), so the level rises at 1, 3, 7, 15 and so on.",
+      "Each token has a learned bias and slope. The decoder adds the bias plus the slope times the level to that token’s neural score. The two signed bytes per token take 4,096 bytes of ROM, and the counters use 2,048 bytes of SRAM.",
+      "Adding counters to D82’s original 144-slot cache put the design 256 bytes over the SRAM limit. We trained the counters alongside row gains for 8,500 updates and compared two cache configurations that fit."
+    ],
+    "finding": "With a six-bit cache and 160 slots, counters lowered integer development loss from 0.536886 to 0.534053 BPC. An eight-bit cache with 140 slots scored 0.534055 with counters. The two results were effectively tied on these 192 stories.",
+    "source": "lab/models.py",
+    "caption": "The third mention of “frog” raises its count level from one to two."
+  },
+  {
+    "id": "P5",
+    "title": "Finite-state memory",
+    "teaser": "A small memory can recover a familiar phrase after it slips beyond the model’s attention window.",
+    "simple": [
+      "“Ben took the red kite to the park.” Many sentences later, we read “Ben looked up at the red …” By now the first mention of the kite has slipped out of view.",
+      "We kept a longer list of the story’s words and word pieces. The model checks what came just before each possible answer wherever it appears on the list. Finding “the red” again gives the model a clue to “kite.”"
+    ],
+    "technical": [
+      "We first trained 128 independent memory cells. Each token tells each cell to keep its state or write a positive or negative sign. A small neural network reads the cells to predict the next token. We also tried eight cells as a correction to D82.",
+      "A second design, agecopy, keeps 384 token IDs in a circular buffer. It scans up to 382 past occurrences, reserving two positions for context. Each candidate gets a four-bit code for its strongest suffix match and recency. A two-token match outranks any one-token match.",
+      "A learned table converts each code into a score correction. We compared separately trained models with and without agecopy using the same D82 starting weights, six-bit cache, 160 slots, seed and 14,000 updates."
+    ],
+    "finding": "The standalone 128-cell predictor scored 1.083990 BPC on 192 development stories. In the matched integer comparison, agecopy lowered loss from 0.527796 to 0.522277 BPC. It also helped in all three other matched training runs.",
+    "source": "lab/FASTSTATE.md",
+    "caption": "A four-bit code records the strongest match and how recently the candidate appeared in that context."
+  }
+]

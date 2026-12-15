@@ -1,0 +1,87 @@
+[
+  {
+    "id": "P6",
+    "title": "Gated delta memory",
+    "teaser": "A small grid learns how much to forget and how strongly to correct its last guess.",
+    "simple": [
+      "Mia has a blue hat. Then she paints it red. If you had a note about the color of Mia’s hat, you’d know which part to change.",
+      "We gave the model a grid of numbers it can revise as it reads. Each new piece of text points to a pattern in the grid. Two little controls decide how much of the old grid to keep and how strongly to write a correction."
+    ],
+    "technical": [
+      "We replaced the middle attention layer, layers 1, 3 and 5, or all five layers of D82. Each replacement uses eight independent heads. Each head starts every story with a blank 8 × 16 matrix.",
+      "A forget gate scales the matrix. The head reads it with the current key, subtracts that prediction from the incoming value and writes a fraction of the difference back along the key. A separate query reads the updated matrix.",
+      "The remaining attention layers kept a 144-token window. We scored low-bit weights with floating-point memory and normalization, so these runs stayed outside the integer ranking."
+    ],
+    "finding": "On 192 development stories, the best run with one replacement scored 0.555739 BPC. Three replacements reached 0.572141 and five reached 0.581424. All three trailed D82 at 0.544922 BPC.",
+    "source": "lab/DELTA.md",
+    "caption": "Each head fades its memory, writes a correction and reads the updated grid."
+  },
+  {
+    "id": "P7",
+    "title": "Characters and roles",
+    "teaser": "A small cast list helps the model remember who owns the ball and who is speaking.",
+    "simple": [
+      "Lily had a red ball. She gave the ball to Tom. When the story reaches “Tom picked up his red…” the ball is a good guess, even if the gift happened a page ago.",
+      "We wrote rules that spot names, colors and clues like “gave” and “to.” One version can change the owner on the ball’s record. Another keeps track of who’s talking, even when the speaker mentions someone else by name."
+    ],
+    "technical": [
+      "The rule-based predictor tracks up to 16 names and 24 objects. It gives extra votes to likely partners, possessions and color matches, then blends those votes with token frequencies from training.",
+      "Two RoleNet variants store up to 320 records linking a token, a character and a relation. The cast variant tracks partners and objects. The dialogue variant holds the likely speaker fixed throughout a quote. Handwritten rules propose the links, and a learned table adjusts each neural score.",
+      "We trained both variants for 8,500 steps with a 152-token attention window and a six-bit cache. A name can span several tokens, so two characters with the same first piece can share an entry by mistake."
+    ],
+    "finding": "On the 192 development stories, the role rules alone scored 2.184554 BPC. With the neural model, the cast and dialogue variants reached 0.534389 and 0.533835 BPC respectively. That small gap comes from a single training seed.",
+    "source": "lab/ROLE_NET.md",
+    "caption": "A character’s name brings earlier objects, partners or conversations back into the prediction."
+  },
+  {
+    "id": "P8",
+    "title": "Phrase templates",
+    "teaser": "Can a dictionary make better guesses by letting similar words share the same phrase?",
+    "simple": [
+      "Imagine reading “a red ball” and “a blue ball” hundreds of times. We built one dictionary that keeps separate guesses for what comes after each phrase. A second can file both phrases together.",
+      "We let the model group words by the neighbors they usually have. It put “red” and “blue” together, just as you might expect. It also put “round” in the same group. All three fit nicely before “ball.”"
+    ],
+    "technical": [
+      "We counted phrases up to eight tokens long across 24 million training targets. At each step, the predictor starts with overall token frequencies and adds evidence from successively longer matching endings. Shorter matches still contribute when the longest entry lacks a continuation.",
+      "The template version keeps the newest token exact and replaces earlier tokens with class IDs. It reserves separate IDs for the story boundary and 63 common tokens, then learns 192 groups from each remaining token’s left and right neighbors.",
+      "We gave each large dictionary 1,146,880 bytes. The literal version stored 48,349 contexts and the template version stored 43,840. Both predicted all 40,676 development targets."
+    ],
+    "finding": "The literal dictionary scored 1.048629 BPC on 192 development stories, ahead of the templates at 1.068432. Mixing the literal dictionary with D82 through a confidence gate moved D82 from 0.544922 to 0.544778 BPC in software.",
+    "source": "lab/PHRASE.md",
+    "caption": "The template dictionary groups older words by their neighbors and keeps the last token exact."
+  },
+  {
+    "id": "P9",
+    "title": "Binary fingerprints",
+    "teaser": "Patterns of ones and zeros let the model spot a familiar phrase with one word changed.",
+    "simple": [
+      "“First Lily ran to the park. Then Tom ran to the…” You might guess “park” because you’ve heard almost the same line before.",
+      "We turned the last four pieces of text into a row of 128 tiny switches. For “Lily ran to the” and “Tom ran to the” in this example, only 13 switches change. The model can find that near match and give “park” a vote."
+    ],
+    "technical": [
+      "Each token ID generates a fixed binary fingerprint. We rotate the older fingerprints to mark their positions and combine bits by majority vote. A quarter of the resulting key comes directly from the latest token.",
+      "Once the next token arrives, the model stores it alongside the previous key. A circular buffer holds 224 such pairs at 128 bits per key, or 144 at 256 bits. It resets for each story.",
+      "XOR marks the bits that differ. Counting them gives the Hamming distance. The four closest keys vote for their observed successors, with ties favoring recent examples. Weak matches leave more weight on ordinary token frequencies."
+    ],
+    "finding": "On 192 development stories, the 128-bit and 256-bit versions scored 2.057605 and 2.064886 BPC alone. A software gate paired the 128-bit version with D82 for 0.544360 BPC, a small gain over D82’s 0.544922.",
+    "source": "lab/SYMBOLIC.md",
+    "caption": "The four closest fingerprints vote for the tokens that followed them earlier in the story."
+  },
+  {
+    "id": "P10",
+    "title": "Confidence and coding",
+    "teaser": "The model weighs clues against its own confidence, then uses its guesses to compress a story.",
+    "simple": [
+      "Lily lost her red kite. Later, at “Lily found her red…” the model remembers “kite.” How much should that clue help if “kite” is already the favorite? What if “ball” is just ahead?",
+      "We taught a small table to use the gap between guesses. Then we put those guesses to work. A likely word usually takes fewer bits to store. A reader with the same model can repeat every guess and unpack the story letter for letter."
+    ],
+    "technical": [
+      "We fitted a 64-entry table on 512 separate stories to mix two predictors using their confidence before each answer. A larger software experiment fitted fixed weights for 28 predictors. Choosing the best predictor after seeing the answer would give the decoder information it never receives.",
+      "The compact neural gate uses one network. It combines repeat evidence from a 384-token history with each candidate’s distance from the leading score. A second version also checks whether the leader beats the runner-up by at least one logit.",
+      "On 192 development stories, the primary decoder’s integer probabilities drove a lossless arithmetic coder on the host. Its 9,738-byte payload grew to 10,154 bytes with framing, or 0.542038 BPC. With a shared model, decoding restored all 149,912 original UTF-8 bytes."
+    ],
+    "finding": "The 28-model mixture reached 0.509949 development BPC but exceeded the chip’s memory budget. In matched runs, the margin gate improved development BPC from 0.523555 to 0.521443. The frozen primary used the runner-up check and scored 0.538237 BPC on 2,000 unseen stories and 0.541836 on another 1,000.",
+    "source": "lab/GATE.md",
+    "caption": "The gap between neural scores guides a memory correction before the coder stores the next token."
+  }
+]

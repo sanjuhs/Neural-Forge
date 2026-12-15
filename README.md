@@ -1,5 +1,7 @@
 # Neural Forge
 
+[Illustrated experiment archive](site/) · 12 guides, 432 individual records and an offline edition.
+
 **The latest SKY130-screened decoder scored 0.538237 bits per character on 2,000 held-out TinyStories and 0.541836 on another 1,000.** It combines a five-layer low-bit network with a 384-token history and a learned confidence gate. On the same text it reduced loss by 4.51% and 4.59% against D82. The 0.40 target remains open.
 
 [Results and hardware trade-offs](results/diversity/) · [All ten predictor families](results/diversity/EXPERIMENTS.md) · [Reproduce or sample](lab/) · [Checkpoints](results/diversity/checkpoints/) · [Offline dashboard](https://github.com/sanjuhs/Neural-Forge/raw/refs/heads/main/results/diversity/dashboard.html)

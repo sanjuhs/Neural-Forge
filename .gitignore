@@ -10,3 +10,6 @@ runs/
 *.bin
 night-cache/
 *.partial
+
+# Rebuild with python3 site/build.py
+/site/dist/

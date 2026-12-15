@@ -1,0 +1,36 @@
+[
+  {
+    "id": "A1",
+    "title": "CPU pilot",
+    "teaser": "Six tiny networks tried to guess the next byte using different amounts of memory.",
+    "simple": [
+      "Which letter would you put after “Once upon a t”? Our first models played that game with bytes, the little numbers that computers use to store text. For ordinary English letters, one byte holds one letter.",
+      "We gave each layer a short memory. One layer could look back a single step, the next could look back two, then four, then eight. We tried giving every layer just one step of memory and checked how well the whole stack could still guess."
+    ],
+    "technical": [
+      "Each layer mixes the current vector with a delayed one, applies a leaky rectifier and adds the result back to the current vector. The network rounds that sum to eight bits. The two starting designs used either ternary or signed four-bit mixer weights.",
+      "We picked promising designs by comparing prediction quality, packed weight storage (ROM) and estimated working memory (SRAM). Each child changed one design choice and trained from scratch. All six trials used seed 17 and scored the same 819,200 training bytes over 400 CPU updates.",
+      "We reset the delay buffers before each of 192 TinyStories development stories and scored every UTF-8 byte once. Dividing total prediction loss in bits by the original character count gives bits per character (BPC). Lower scores mean better predictions. These stories also guided selection, so the pilot has no independent test score."
+    ],
+    "finding": "The widest ternary model led at 1.877116 BPC and required the most storage. In the five-layer pair, changing all delays to one step cut BPC from 2.236547 to 2.107911 and saved 1,664 bytes of working memory. Both versions still required one SRAM bank.",
+    "source": "README.md#earlier-cpu-byte-pilot",
+    "caption": "Each layer combines a fresh signal with one it saved a few bytes earlier."
+  },
+  {
+    "id": "A2",
+    "title": "Architecture search",
+    "teaser": "We tested how much recent text a small chip could remember while predicting a story.",
+    "simple": [
+      "Imagine a story about a dog called Pepper. When the dog comes back, it helps to see the part where the author gave it a name. We split stories into pieces called tokens and gave the model a rolling list of clues about recent tokens.",
+      "Several parts of the model could search the same list for different clues. To see how much space the list really needed, we kept everything the winning model had learned and shortened the list from 144 tokens to 108. Then we gave both versions new stories."
+    ],
+    "technical": [
+      "We ran 93 training jobs, including one for a teacher, and tested 30 versions with averaged weights and 75 changes to the attention window. Most candidates used multi-query attention, where several query heads share one set of keys and values. Five tried recurrent states that fade at different rates.",
+      "We fitted temperature and copy settings on 96 calibration stories and ranked candidates on 192 development stories. The paged scorer used floating-point projections with packed weights. The shift-state scorer used integer state updates and floating-point projections. An independent integer decoder verified 156 candidates for the final ranking.",
+      "The winning network uses five layers, 12 query heads per layer, two-bit feed-forward weights and a shared four-bit table for 2,048 tokens. Before testing on unseen stories, we chose the best integer model and the smallest estimated layout within 0.005 BPC of its score. Chip area and timing remain estimates."
+    ],
+    "finding": "D82 scored 0.544922 BPC on development, 0.561879 on 5,000 held-out stories and 0.563378 on 1,000 more. D82w108 needed six SRAM banks instead of eight and scored 0.565989 and 0.567538 BPC on the same two holdouts.",
+    "source": "results/overnight/README.md",
+    "caption": "Several attention heads search one shared cache, whose oldest entry drops out as each new token arrives."
+  }
+]
